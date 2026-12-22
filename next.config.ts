@@ -1,8 +1,20 @@
 import type { NextConfig } from "next";
 
+const isGithubPages = process.env.GITHUB_PAGES === "true";
+const pagesBasePath = process.env.NEXT_PUBLIC_BASE_PATH || "/maryana-cartomancia";
+
 const nextConfig: NextConfig = {
-  cacheComponents: true,
-  partialPrefetching: true,
+  ...(isGithubPages
+    ? {
+        output: "export",
+        trailingSlash: true,
+        basePath: pagesBasePath,
+        assetPrefix: `${pagesBasePath}/`,
+      }
+    : {
+        cacheComponents: true,
+        partialPrefetching: true,
+      }),
   // Allow real mobile devices on local LAN / dev tunnels to load Next.js 16 dev JS chunks
   allowedDevOrigins: [
     "192.168.*.*",
@@ -13,6 +25,7 @@ const nextConfig: NextConfig = {
     "*.trycloudflare.com",
   ],
   images: {
+    ...(isGithubPages ? { unoptimized: true } : {}),
     remotePatterns: [
       {
         protocol: "https",

@@ -15,7 +15,9 @@ type HeroSectionProps = {
 
 export function HeroSection({ settings }: HeroSectionProps) {
   const paragraphs = splitParagraphs(settings.hero_intro);
-  const portraitSrc = settings.hero_image_url?.trim() || "/images/maryana.jpg";
+  const basePath = process.env.NEXT_PUBLIC_BASE_PATH || "";
+  const portraitSrc =
+    settings.hero_image_url?.trim() || `${basePath}/images/maryana.jpg`;
   const heroWaUrl = buildWhatsAppUrl(
     settings.hero_wa_message,
     settings.whatsapp_wa_me,
