@@ -37,7 +37,7 @@ export function renderInlineBold(text: string): ReactNode[] {
   return parts.map((part, index) => {
     if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
       return (
-        <strong key={index} className="font-semibold text-[#f2f1f6]">
+        <strong key={index} className="font-semibold text-[#efefef]">
           {part.slice(2, -2)}
         </strong>
       );
@@ -106,7 +106,7 @@ function parseSimpleMarkdown(content: string): MarkdownBlock[] {
 export function RichMarkdownText({
   content,
   className = "",
-  justifyParagraphs = false,
+  justifyParagraphs = true,
 }: {
   content: string;
   className?: string;
@@ -121,7 +121,7 @@ export function RichMarkdownText({
           return (
             <h4
               key={index}
-              className="prose-left pt-3 font-label text-sm font-semibold tracking-[0.16em] text-[#e7dff8] uppercase"
+              className="prose-reading pt-3 font-label text-sm font-semibold tracking-[0.18em] text-[#e4e4e4] uppercase"
             >
               {block.text}
             </h4>
@@ -130,15 +130,15 @@ export function RichMarkdownText({
 
         if (block.type === "list") {
           return (
-            <ul key={index} className="prose-left space-y-3 pl-0.5">
+            <ul key={index} className="prose-reading space-y-3 pl-0.5">
               {block.items.map((item, itemIndex) => (
                 <li
                   key={itemIndex}
-                  className="flex items-start gap-3 text-[1.05rem] leading-[1.7] text-[#d6d4dc] sm:text-[1.1rem]"
+                  className="flex items-start gap-3 text-[1.08rem] leading-[1.72] text-[#d4d4d4] sm:text-[1.14rem]"
                 >
                   <span
                     aria-hidden="true"
-                    className="mt-1.5 shrink-0 text-[11px] text-[#b39de6]"
+                    className="mt-1.5 shrink-0 text-[10px] text-[#b39de6]"
                   >
                     ✦
                   </span>
@@ -153,8 +153,8 @@ export function RichMarkdownText({
           <p
             key={index}
             className={`${
-              justifyParagraphs ? "prose-book" : "prose-left"
-            } text-[1.125rem] leading-[1.74] text-[#dad8e0] sm:text-[1.1875rem]`}
+              justifyParagraphs ? "prose-book" : "prose-reading"
+            } max-w-[58ch] text-[1.125rem] leading-[1.76] text-[#d4d4d4] sm:text-[1.1875rem]`}
           >
             {renderInlineBold(block.text)}
           </p>

@@ -1,4 +1,8 @@
-import { LeafyBranchDivider, LunarChapterMark } from "@/components/ornaments";
+import {
+  CelestialMarginStars,
+  LeafyBranchDivider,
+  LunarChapterMark,
+} from "@/components/ornaments";
 import { Reveal } from "@/components/site/Reveal";
 import type { AboutBlock } from "@/types/database";
 
@@ -12,37 +16,40 @@ export function AboutSection({ roman, title, blocks }: AboutSectionProps) {
   return (
     <section
       id="sobre"
-      className="scroll-mt-[76px] px-4 py-16 sm:px-6 sm:py-22 lg:scroll-mt-[84px] lg:px-8"
+      className="relative scroll-mt-[80px] border-b border-[#c9c9c9]/15 bg-[#090909]/70 px-4 py-16 sm:px-6 sm:py-22 lg:scroll-mt-[88px] lg:px-8"
     >
-      <div className="mx-auto max-w-6xl">
+      <CelestialMarginStars />
+
+      <div className="relative z-10 mx-auto max-w-6xl">
         <Reveal className="mx-auto max-w-2xl text-center">
           <LunarChapterMark roman={roman} />
-          <h2 className="font-display text-[2.15rem] leading-tight text-[#f2f1f6] sm:text-[2.75rem]">
+          <h2 className="font-display text-[1.95rem] leading-tight tracking-[0.08em] text-[#efefef] uppercase sm:text-[2.5rem]">
             {title}
           </h2>
         </Reveal>
 
         <div className="mt-10 grid grid-cols-1 gap-6 md:mt-13 md:grid-cols-2 md:gap-8">
           {blocks.map((block, index) => (
-            <Reveal key={`${block.heading}-${index}`} delayMs={index * 70}>
-              <article className="relative h-full rounded-xl border border-white/[0.11] bg-[#08080b]/92 p-6 shadow-[0_12px_34px_rgba(0,0,0,0.42)] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#b39de6]/35 sm:p-8">
+            <Reveal key={`${block.heading}-${index}`} delayMs={index * 65}>
+              <article className="relative h-full rounded-[8px] border border-[#c9c9c9]/28 bg-[#0c0c0c] p-6 outline outline-1 -outline-offset-[7px] outline-[#c9c9c9]/12 transition-colors duration-300 hover:border-[#b39de6]/45 sm:p-8">
                 <div
                   aria-hidden="true"
-                  className="mb-4 flex items-center gap-2.5 text-[#c8b6f5]"
+                  className="pointer-events-none mb-4 flex items-center gap-2.5 text-[#b39de6]"
                 >
-                  <span className="text-xs">✦</span>
-                  <span className="h-px w-12 bg-gradient-to-r from-[#b39de6]/65 to-transparent" />
+                  <span className="text-[10px]">✦</span>
+                  <span className="h-px w-12 bg-gradient-to-r from-[#b39de6]/65 via-[#c9c9c9]/40 to-transparent" />
                 </div>
 
-                <h3 className="prose-left font-label text-[0.95rem] font-semibold tracking-[0.14em] text-[#f2f1f6] uppercase sm:text-base">
+                <h3 className="prose-reading font-label text-[0.95rem] font-semibold tracking-[0.16em] text-[#efefef] uppercase sm:text-base">
                   {block.heading}
                 </h3>
 
-                <div className="mt-4 space-y-4">
+                {/* Left-aligned on narrow mobile cards to avoid rivers; justified editorial on sm+ */}
+                <div className="prose-reading sm:prose-book about-narrative mt-4 max-w-[58ch] space-y-3.5">
                   {block.paragraphs.map((paragraph, pIndex) => (
                     <p
                       key={pIndex}
-                      className="prose-book text-[1.125rem] leading-[1.74] text-[#dad8e0] sm:text-[1.1875rem]"
+                      className="text-[1.125rem] leading-[1.76] text-[#d4d4d4] sm:text-[1.1875rem]"
                     >
                       {paragraph}
                     </p>

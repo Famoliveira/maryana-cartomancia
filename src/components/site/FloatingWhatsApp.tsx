@@ -10,10 +10,9 @@ type FloatingWhatsAppProps = {
 };
 
 /**
- * Mobile floating WhatsApp CTA.
+ * Mobile floating WhatsApp CTA in pure onyx & silver.
  * Appears only on editorial reading sections (never over Hero, Consultas, Jogo Anual,
- * Métodos, Feedbacks, Contato, Footer, or any open modal/drawer) so it never covers
- * card buttons, form buttons, or footer links.
+ * Métodos, Feedbacks, Contato, Footer, or any open modal/drawer).
  */
 export function FloatingWhatsApp({
   message,
@@ -102,10 +101,10 @@ export function FloatingWhatsApp({
         tabIndex={visible ? 0 : -1}
         aria-hidden={!visible}
         aria-label="Agendar consulta pelo WhatsApp"
-        className="inline-flex h-11 touch-manipulation items-center gap-2 rounded-full border border-[#b39de6]/60 bg-[#0d0b15]/95 px-4 font-label text-xs font-medium tracking-[0.14em] text-[#f2f1f6] uppercase shadow-[0_10px_30px_rgba(0,0,0,0.75),0_0_22px_rgba(179,157,230,0.24)] backdrop-blur-md transition-all duration-200 hover:border-[#b39de6] hover:bg-[#171226] active:scale-95"
+        title="Chamar no WhatsApp"
+        className="inline-flex h-12 w-12 touch-manipulation items-center justify-center rounded-[8px] border border-[#c9c9c9]/50 bg-[#0c0c0c]/95 text-[#efefef] shadow-[0_10px_28px_rgba(0,0,0,0.82)] backdrop-blur-md transition-colors duration-200 hover:border-[#b39de6]/80 hover:bg-[#141418] active:scale-95"
       >
-        <MessageCircle className="h-4 w-4 text-[#c8b6f5]" />
-        <span>WhatsApp</span>
+        <MessageCircle className="h-5 w-5 text-[#b39de6]" />
       </a>
     </div>
   );

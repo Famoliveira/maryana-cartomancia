@@ -3,15 +3,15 @@
 :root {
   color-scheme: dark;
   --bg-obsidian: #050505;
-  --bg-surface: #080808;
-  --bg-elevated: #0d0c11;
-  --ink-heading: #f2f1f6;
-  --ink-body: #dad8e0;
-  --ink-muted: #bcbac4;
-  --silver: #d2d1d9;
-  --silver-bright: #ededf2;
-  --lilac: #b39de6;
-  --lilac-soft: #d5c7f7;
+  --bg-surface: #090909;
+  --bg-elevated: #0d0d0d;
+  --ink-heading: #efefef;
+  --ink-body: #d4d4d4;
+  --ink-muted: #ababab;
+  --silver: #c9c9c9;
+  --silver-bright: #e4e4e4;
+  --amethyst: #b39de6;
+  --amethyst-deep: #7f68b8;
   --ease-grimoire: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -24,13 +24,13 @@
   --color-muted: var(--ink-muted);
   --color-silver: var(--silver);
   --color-silver-bright: var(--silver-bright);
-  --color-lilac: var(--lilac);
+  --color-amethyst: var(--amethyst);
 
   --font-logo: var(--font-im-fell), Georgia, serif;
   --font-cormorant: var(--font-cormorant), Georgia, serif;
   --font-display: var(--font-bodoni), Georgia, serif;
   --font-label: var(--font-cinzel), Georgia, serif;
-  --font-body: var(--font-diphylleia), Georgia, serif;
+  --font-body: var(--font-eb-garamond), Georgia, serif;
   --font-signature: var(--font-splash), cursive;
 }
 
@@ -39,28 +39,18 @@ html {
   color: var(--ink-body);
 }
 
-/* Subtle dark paper grain texture (static, GPU-friendly) */
+/* Monochrome obsidian grimoire canvas with subtle dark paper grain */
 .grimoire-canvas {
+  position: relative;
   background-color: #050505;
   background-image:
-    radial-gradient(ellipse 75% 42% at 50% 0%, rgba(179, 157, 230, 0.085), transparent 70%),
-    radial-gradient(ellipse 60% 35% at 85% 24%, rgba(232, 232, 232, 0.038), transparent 65%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    radial-gradient(ellipse 75% 42% at 50% 0%, rgba(255, 255, 255, 0.028), transparent 72%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
 }
 
-/* Portrait editorial B&W with subtle silver/lilac duotone */
+/* Pure photographic high-contrast B&W portrait (no purple cast on skin) */
 .portrait-editorial {
-  filter: grayscale(100%) contrast(1.12) brightness(0.97);
-}
-
-.portrait-duotone::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background:
-    radial-gradient(ellipse at 50% 42%, rgba(179, 157, 230, 0.13) 0%, rgba(15, 13, 20, 0.24) 68%, rgba(5, 5, 5, 0.72) 100%);
-  mix-blend-mode: soft-light;
+  filter: grayscale(1) contrast(1.08) brightness(0.97);
 }
 
 .portrait-vignette::before {
@@ -69,35 +59,52 @@ html {
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  box-shadow: inset 0 0 38px 12px rgba(5, 5, 5, 0.78);
+  box-shadow: inset 0 0 42px 14px rgba(5, 5, 5, 0.82);
   border-radius: inherit;
 }
 
-/* Clear, aligned, legible price numerals */
+/* Crisp aligned price numerals in living silver */
 .price-numerals {
   font-family: var(--font-cormorant), Georgia, serif;
   font-variant-numeric: lining-nums tabular-nums;
   font-feature-settings: "lnum" 1, "tnum" 1;
 }
 
-@layer components {
-  /* Selective book-style justified typography ONLY for long editorial blocks */
-  .prose-book {
-    text-align: justify;
-    text-justify: inter-word;
-    hyphens: auto;
-    -webkit-hyphens: auto;
-    text-wrap: pretty;
-    overflow-wrap: break-word;
-  }
+/* Subtle diagonal hatching for sealed "Em breve" folios */
+.sealed-hatch {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(201, 201, 201, 0.03) 0px,
+    rgba(201, 201, 201, 0.03) 1px,
+    transparent 1px,
+    transparent 14px
+  );
+}
 
-  /* Clean left-aligned typography for cards, modal, lists, and forms */
-  .prose-left {
-    text-align: left;
-    hyphens: none;
-    -webkit-hyphens: none;
-    text-wrap: pretty;
-    overflow-wrap: break-word;
+@utility prose-book {
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 7 3 3;
+  word-spacing: normal;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+@utility prose-reading {
+  text-align: left;
+  hyphens: none;
+  -webkit-hyphens: none;
+  word-spacing: normal;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+@layer components {
+  /* Editorial book indent for subsequent paragraphs inside #sobre narrative blocks */
+  .about-narrative p + p {
+    text-indent: 1.5em;
   }
 
   /* Symmetrical subtle edge fade for mobile swipeable carousel */
@@ -126,7 +133,7 @@ html {
   }
 }
 
-/* Subtle Hero above-the-fold entrance (never leaves content hidden) */
+/* Subtle Hero above-the-fold entrance */
 @keyframes hero-emerge {
   from {
     opacity: 0.01;
@@ -139,10 +146,10 @@ html {
 }
 
 .animate-hero-emerge {
-  animation: hero-emerge 680ms var(--ease-grimoire) both;
+  animation: hero-emerge 650ms var(--ease-grimoire) both;
 }
 
-/* Hide scrollbars on horizontal snap tracks cleanly */
+/* Hide scrollbars cleanly on horizontal snap tracks */
 .no-scrollbar {
   scrollbar-width: none;
   -ms-overflow-style: none;
@@ -151,7 +158,7 @@ html {
   display: none;
 }
 
-/* Accessible high-contrast focus ring */
+/* Accessible focus ring in amethyst */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,

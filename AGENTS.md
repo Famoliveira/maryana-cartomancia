@@ -12,27 +12,30 @@ Ignorar completamente o `@maryz.cartomancia` da referência antiga. Os contatos 
 - Instagram pessoal: https://www.instagram.com/maryanacenteno/ (@maryanacenteno)
 Todos esses campos permanecem editáveis via `/admin` (`site_settings`).
 
-## Identidade visual base (referência para elevar, não copiar cegamente)
-Manter o DNA de grimório gótico/barroco preto, branco e prata com destaque roxo/lilás pontual, mas elevar o acabamento, a composição, o espaçamento, o contraste e as micro-interações para um nível moderno e sofisticado:
-- Paleta base:
-  - Fundo principal: `#050505` (e superfície secundária `#080808`, podendo usar profundidade/camadas sutis e textura fina de papel escuro)
-  - Títulos: `#ededed`
-  - Texto principal: `#cbcbcb`
-  - Texto secundário: `#a6a6a6` (garantir contraste AA real em textos pequenos)
-  - Prata/ornamentos: `#c9c9c9` e brilho prata `#e8e8e8`
-  - Destaque roxo/lilás pontual (pedido pela Maryana e presente na assinatura da referência): base `#b39de6` e variações refinadas/contidas em detalhes-chave (assinatura, estados ativos, sutilezas de foco/hover), sem virar estética neon genérica.
+## Identidade visual base (grimório gótico/barroco contemporâneo — base monocromática com 10–15% ametista)
+Manter o DNA autêntico de grimório gótico/barroco gravado em prata sobre preto profundo, com acabamento contemporâneo (grimório de 2026, sem cara de template dark SaaS genérico nem réplica quadrada de site antigo):
+- Equilíbrio de paleta (base 85–90% monocromática + 10–15% ametista como identidade):
+  - Fundo principal: `#050505`
+  - Superfícies secundárias (Sobre, pranchas, caixas): `#090909` e `#0d0d0d` com textura sutil de papel escuro (`opacity: 0.035`, `pointer-events-none`)
+  - Títulos: `#efefef`
+  - Texto corrido: `#d4d4d4`
+  - Texto secundário/metadados: `#ababab` (contraste AA confortável)
+  - Prata viva: `#e4e4e4` | Prata envelhecida: `#c9c9c9`
+  - Filetes/bordas: `rgba(201, 201, 201, 0.28)` (sutil) e `rgba(201, 201, 201, 0.55)` (destaque)
+  - Ametista identitária (`#b39de6` e tom fechado `#7f68b8`): presente na medida (~10–15%) para marcar a identidade da Maryana sem dominar o site — usada na assinatura manuscrita sob o retrato, numerais romanos e marcadores `✦`, selo/badge das pastas "Em breve", estados ativos/hover/foco de botões, links e controles interativos, detalhes de ícones, brilho contido em pontos-chave (retrato/Jogo Anual) e aura sutil nas estrelas marcadas. Manter fundos principais, retratos (P&B fotográfico puro) e tipografia base rigorosamente monocromáticos.
+- Geometria gótica contemporânea:
+  - Cantos suaves e discretos (`6px` em botões/inputs/abas e `8px` em cartões/pranchas/modais — sem `rounded-xl`/`2xl` genérico e sem cantos quadradões secos), combinados com molduras duplas, filigranas barrocas e filetes duplos (`border-double`) com respiro e hierarquia limpa.
 - Tipografia (via `next/font/google`):
   - Logo nome: `IM Fell English SC`
-  - Logo subtítulo: `Cormorant Garamond`
-  - Títulos de seção e cartões: `Bodoni Moda`
+  - Logo subtítulo e preços: `Cormorant Garamond` (preços com `lining-nums tabular-nums` e peso firme)
+  - Títulos de seção e cartões: `Bodoni Moda` (caixa alta com tracking elegante)
   - Rótulos, menu, capítulos em numerais romanos e botões: `Cinzel`
-  - Texto corrido / estilo livro: `Diphylleia`
+  - Texto corrido / estilo livro: `EB Garamond` (`17.5px–18px` mobile / `18.5px–19px` desktop, `line-height` ~`1.75`, medida confortável `max-w-[58ch]`). Textos editoriais longos (Hero, Sobre, Jogo Anual, respostas longas do FAQ e lembrete) usam justificado editorial com `lang="pt-BR"` e hifenização controlada (`hyphenate-limit-chars: 7 3 3`) onde a coluna comporta sem abrir rios; cartões, modal, listas e blocos estreitos ficam alinhados à esquerda sem hifenização.
   - Assinatura manuscrita sob o retrato: `Splash`
-  - Preços: garantir leitura cristalina com `tabular-nums` / `lining-nums` e peso/fonte bem legível (corrigindo a dificuldade de leitura da referência).
 - Elementos icônicos a preservar e refinar:
-  - Monograma MQ em SVG (M dentro do Q, lua crescente na cauda e estrela de 4 pontas).
-  - Moldura oval barroca no retrato do Hero (a foto oficial é colorida; aplicar tratamento P&B com leve duotone prata/roxo via CSS para que trocas futuras no painel mantenham o visual).
-  - Lua tripla em prata entre Hero e Sobre, divisores de ramo folhoso em prata, cantoneiras ornamentais no Jogo Anual e estrelas em formato de pentagrama nas avaliações.
+  - Monograma MQ em SVG prata com toque ametista sutil na cauda lunar.
+  - Moldura oval barroca em prata no retrato do Hero com foto em P&B fotográfico puro (`grayscale(1) contrast(1.08) brightness(0.97)`) e vinheta radial preta (sem tint roxo sobre o rosto).
+  - Lua tripla elaborada em prata entre Hero e Sobre, divisores de ramo folhoso assimétrico em prata, cantoneiras barrocas + xilogravura noturna (montanhas, pinheiros, lua crescente e estrelas) no Jogo Anual e estrelas em formato de pentagrama invertido nas avaliações.
 
 ## Régua de acabamento e performance
 - Visual de alto nível primeiro: entregar um site bonito, moderno, atmosférico e muito bem acabado, com transições suaves, hierarquia limpa e detalhes gráficos cuidados.
@@ -47,7 +50,7 @@ Manter o DNA de grimório gótico/barroco preto, branco e prata com destaque rox
 1. Modal "Saiba mais" estreito e difícil de ler dentro do card (usar modal/sheet amplo, confortável e com boa rolagem interna).
 2. Botão flutuante de WhatsApp cobrindo texto, botões ou rodapé no celular.
 3. Menu mobile cortado ou em rolagem horizontal sem indicação (usar drawer limpo e acessível).
-4. Texto justificado gerando hifenização excessiva e rios de espaço (sempre alinhado à esquerda, sem hifenização automática agressiva).
+4. Texto justificado gerando hifenização excessiva e rios de espaço (usar justificado editorial controlado com `lang="pt-BR"` e `hyphenate-limit-chars` apenas onde a coluna comporta sem rios; cair para esquerda em blocos estreitos no mobile, cartões, modal e listas).
 5. Contraste baixo em textos pequenos.
 6. Fonte/estilização dos preços confusa ou difícil de ler.
 

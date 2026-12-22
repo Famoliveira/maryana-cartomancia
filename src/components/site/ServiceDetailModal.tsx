@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Clock, MessageCircle, X } from "lucide-react";
+import { LeafyBranchDivider } from "@/components/ornaments";
 import type { NormalizedService } from "@/lib/queries/public-site";
 import { splitParagraphs } from "@/lib/text-format";
 import { buildWhatsAppUrl, formatPriceBRL } from "@/lib/whatsapp";
@@ -26,7 +27,6 @@ export function ServiceDetailModal({
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const prevActiveRef = useRef<HTMLElement | null>(null);
 
-  // Sync mount & smooth enter/exit transitions
   useEffect(() => {
     if (service) {
       prevActiveRef.current = document.activeElement as HTMLElement | null;
@@ -53,7 +53,6 @@ export function ServiceDetailModal({
     };
   }, [service]);
 
-  // Body scroll lock & Esc close tied to visible so scroll unlocks immediately on close
   useEffect(() => {
     if (!visible) return;
 
@@ -101,20 +100,20 @@ export function ServiceDetailModal({
       aria-modal="true"
       aria-labelledby="service-modal-title"
     >
-      {/* Backdrop fade (button guarantees reliable iOS Safari tap-to-close) */}
+      {/* Backdrop fade */}
       <button
         type="button"
         tabIndex={-1}
         aria-label="Fechar detalhes ao tocar fora"
         onClick={onClose}
-        className={`fixed inset-0 cursor-pointer touch-manipulation bg-black/82 backdrop-blur-sm transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        className={`fixed inset-0 cursor-pointer touch-manipulation bg-black/84 backdrop-blur-sm transition-opacity duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
           visible ? "opacity-100" : "opacity-0"
         }`}
       />
 
-      {/* Mobile slide-up sheet / Desktop scale+fade modal */}
+      {/* Open Grimoire Page modal / bottom sheet — pure obsidian & double silver frame */}
       <div
-        className={`relative z-10 flex max-h-[86dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-white/16 bg-[#0a090f] shadow-[0_24px_70px_rgba(0,0,0,0.88)] transition-[opacity,transform] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] sm:max-w-2xl sm:rounded-2xl ${
+        className={`relative z-10 flex max-h-[86dvh] w-full flex-col overflow-hidden rounded-t-[10px] border border-[#c9c9c9]/42 bg-[#080808] shadow-[0_24px_70px_rgba(0,0,0,0.92)] outline outline-1 -outline-offset-[6px] outline-[#c9c9c9]/14 transition-[opacity,transform] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] sm:max-w-2xl sm:rounded-[8px] ${
           visible
             ? "translate-y-0 scale-100 opacity-100"
             : "translate-y-8 opacity-0 sm:translate-y-2 sm:scale-[0.97]"
@@ -123,21 +122,21 @@ export function ServiceDetailModal({
         {/* Subtle handle bar on mobile */}
         <div
           aria-hidden="true"
-          className="mx-auto mt-2.5 h-1 w-11 rounded-full bg-white/25 sm:hidden"
+          className="pointer-events-none mx-auto mt-3 h-0.5 w-12 bg-[#c9c9c9]/35 sm:hidden"
         />
 
         {/* Sticky modal header */}
-        <div className="flex items-start justify-between gap-4 border-b border-white/12 px-5 py-4 sm:px-7 sm:py-5">
+        <div className="flex items-start justify-between gap-4 border-b border-[#c9c9c9]/22 px-6 py-5 sm:px-8 sm:py-6">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2.5">
               {renderedService.group_label && (
-                <span className="font-label text-xs font-medium tracking-[0.18em] text-[#c8b6f5] uppercase">
+                <span className="font-label text-xs font-medium tracking-[0.2em] text-[#cbbaf1] uppercase">
                   {renderedService.group_label}
                 </span>
               )}
               {renderedService.duration_label && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-[#b39de6]/40 bg-[#b39de6]/12 px-3 py-0.5 font-label text-xs tracking-[0.12em] text-[#e8defd] uppercase">
-                  <Clock className="h-3.5 w-3.5" />
+                <span className="inline-flex items-center gap-1 rounded-[6px] border border-[#c9c9c9]/35 bg-[#0e0e0e] px-2.5 py-0.5 font-label text-xs tracking-[0.14em] text-[#e4e4e4] uppercase">
+                  <Clock className="h-3.5 w-3.5 text-[#b39de6]" />
                   {renderedService.duration_label}
                 </span>
               )}
@@ -145,15 +144,15 @@ export function ServiceDetailModal({
 
             <h3
               id="service-modal-title"
-              className="mt-1.5 font-display text-[1.75rem] leading-tight text-[#f2f1f6] sm:text-[2.1rem]"
+              className="mt-2 font-display text-[1.65rem] leading-tight tracking-[0.05em] text-[#efefef] uppercase sm:text-[2rem]"
             >
               {renderedService.title}
             </h3>
 
-            <p className="price-numerals mt-1.5 text-[1.9rem] leading-none font-semibold text-[#f2f1f6] sm:text-[2.1rem]">
+            <p className="price-numerals mt-2 text-[2rem] leading-none font-semibold text-[#efefef] sm:text-[2.2rem]">
               {formatPriceBRL(renderedService.price_cents)}
               {renderedService.price_note && (
-                <span className="ml-2 font-body text-sm font-normal text-[#c2c0ca]">
+                <span className="ml-2 font-body text-sm font-normal text-[#ababab]">
                   — {renderedService.price_note}
                 </span>
               )}
@@ -165,20 +164,20 @@ export function ServiceDetailModal({
             type="button"
             onClick={onClose}
             aria-label="Fechar detalhes"
-            className="inline-flex h-11 w-11 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-lg border border-white/14 bg-[#14121d] text-[#ededf2] transition-colors hover:border-[#b39de6]/70 hover:text-white active:scale-95"
+            className="inline-flex h-12 w-12 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-[6px] border border-[#c9c9c9]/38 bg-[#0e0e0e] text-[#efefef] transition-colors hover:border-[#b39de6]/75 hover:bg-white/[0.06] active:scale-95"
           >
             <X className="h-5 w-5" />
           </button>
         </div>
 
-        {/* Scrollable reading area — strictly left-aligned */}
-        <div className="prose-left flex-1 space-y-5 overflow-y-auto px-5 py-5 sm:px-7 sm:py-6">
+        {/* Scrollable reading area — strictly left-aligned EB Garamond */}
+        <div className="prose-reading flex-1 space-y-5 overflow-y-auto px-6 py-6 sm:px-8 sm:py-7">
           {descriptionParagraphs.length > 0 && (
-            <div className="space-y-4">
+            <div className="max-w-[58ch] space-y-4">
               {descriptionParagraphs.map((paragraph, index) => (
                 <p
                   key={index}
-                  className="text-[1.0625rem] leading-[1.74] text-[#dad8e0] sm:text-[1.125rem]"
+                  className="text-[1.125rem] leading-[1.76] text-[#d4d4d4] sm:text-[1.1875rem]"
                 >
                   {paragraph}
                 </p>
@@ -187,15 +186,15 @@ export function ServiceDetailModal({
           )}
 
           {exampleParagraphs.length > 0 && (
-            <div className="rounded-xl border border-[#b39de6]/28 bg-[#120f1c]/85 p-4.5 sm:p-5.5">
-              <p className="mb-2.5 font-label text-xs font-semibold tracking-[0.18em] text-[#d5c7f7] uppercase">
+            <div className="rounded-[6px] border border-[#c9c9c9]/22 border-l-2 border-l-[#b39de6]/75 bg-[#0d0d0d] p-5 sm:p-6">
+              <p className="mb-2.5 font-label text-xs font-semibold tracking-[0.2em] text-[#cbbaf1] uppercase">
                 Exemplo prático
               </p>
-              <div className="space-y-3">
+              <div className="max-w-[56ch] space-y-3">
                 {exampleParagraphs.map((paragraph, index) => (
                   <p
                     key={index}
-                    className="text-[1.03rem] leading-[1.72] text-[#dad8e0] sm:text-[1.08rem]"
+                    className="text-[1.08rem] leading-[1.74] text-[#d4d4d4] sm:text-[1.14rem]"
                   >
                     {paragraph}
                   </p>
@@ -206,14 +205,14 @@ export function ServiceDetailModal({
 
           {renderedService.positions.length > 0 && (
             <div>
-              <p className="mb-3 font-label text-xs font-semibold tracking-[0.18em] text-[#e8e3f6] uppercase">
+              <p className="mb-3 font-label text-xs font-semibold tracking-[0.2em] text-[#e4e4e4] uppercase">
                 Pontos investigados
               </p>
-              <ul className="space-y-2.5">
+              <ul className="max-w-[58ch] space-y-2.5">
                 {renderedService.positions.map((item, index) => (
                   <li
                     key={index}
-                    className="flex items-start gap-2.5 text-[1.03rem] leading-[1.68] text-[#d6d4dc]"
+                    className="flex items-start gap-2.5 text-[1.08rem] leading-[1.7] text-[#d4d4d4]"
                   >
                     <span
                       aria-hidden="true"
@@ -229,21 +228,25 @@ export function ServiceDetailModal({
           )}
 
           {renderedService.note_text && (
-            <div className="rounded-xl border border-white/14 bg-white/[0.03] p-4 text-[0.98rem] leading-[1.7] text-[#cac8d2]">
+            <div className="rounded-[6px] border border-[#c9c9c9]/25 bg-[#0c0c0c] p-4.5 text-[1.03rem] leading-[1.72] text-[#c9c9c9]">
               {renderedService.note_text}
             </div>
           )}
+
+          <div className="pt-1">
+            <LeafyBranchDivider compact />
+          </div>
         </div>
 
-        {/* Sticky footer CTA */}
-        <div className="border-t border-white/12 bg-[#08070d] px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-7">
+        {/* Sticky footer CTA in onyx & silver */}
+        <div className="border-t border-[#c9c9c9]/22 bg-[#070707] px-6 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-8">
           <a
             href={waUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-12 w-full items-center justify-center gap-2.5 rounded-lg border border-[#e8e8e8]/50 bg-gradient-to-b from-[#211c2e] to-[#12101a] px-6 py-3.5 font-label text-[13px] font-medium tracking-[0.16em] text-[#f2f1f6] uppercase transition-all duration-200 hover:border-[#b39de6] hover:text-white"
+            className="inline-flex min-h-12 w-full touch-manipulation items-center justify-center gap-2.5 rounded-[6px] border border-[#c9c9c9]/55 bg-[#0e0e0e] px-6 py-3.5 font-label text-[13px] font-medium tracking-[0.18em] text-[#efefef] uppercase transition-colors duration-200 hover:border-[#b39de6]/80 hover:bg-white/[0.06]"
           >
-            <MessageCircle className="h-4 w-4 text-[#c8b6f5]" />
+            <MessageCircle className="h-4 w-4 text-[#b39de6]" />
             <span>{renderedService.cta_label || "Agendar pelo WhatsApp"}</span>
           </a>
         </div>

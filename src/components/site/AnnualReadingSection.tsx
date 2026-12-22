@@ -39,7 +39,7 @@ export function AnnualReadingSection({
     <section
       id={id}
       data-hide-floating-wa="true"
-      className="scroll-mt-[76px] px-4 py-16 sm:px-6 sm:py-22 lg:scroll-mt-[84px] lg:px-8"
+      className="scroll-mt-[80px] px-4 py-16 sm:px-6 sm:py-22 lg:scroll-mt-[88px] lg:px-8"
     >
       <div className="mx-auto max-w-4xl">
         <Reveal className="mb-8 text-center">
@@ -47,33 +47,34 @@ export function AnnualReadingSection({
         </Reveal>
 
         <Reveal delayMs={60}>
-          <div className="relative overflow-hidden rounded-2xl border border-white/20 bg-gradient-to-b from-[#100e18] via-[#09080e] to-[#060608] p-7 shadow-[0_24px_70px_rgba(0,0,0,0.68)] transition-colors duration-300 hover:border-[#b39de6]/45 sm:p-11 lg:p-14">
-            {/* Inner double border */}
+          <div className="relative overflow-hidden rounded-[8px] border border-[#c9c9c9]/44 bg-[#080808] p-7 shadow-[0_24px_70px_rgba(0,0,0,0.78)] transition-colors duration-300 hover:border-[#b39de6]/55 sm:p-11 lg:p-14">
+            {/* Inner double hairline frame */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute inset-[9px] rounded-xl border border-white/[0.085]"
+              className="pointer-events-none absolute inset-[9px] rounded-[5px] border border-[#c9c9c9]/18"
+            />
+            {/* Restrained amethyst crown aura */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-x-0 top-0 h-44 bg-[radial-gradient(ellipse_at_50%_0%,rgba(179,157,230,0.11),transparent_72%)]"
             />
 
-            {/* Subtle moonlit glow & nocturnal engraving */}
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-x-0 top-0 h-56 bg-[radial-gradient(ellipse_at_50%_0%,rgba(179,157,230,0.17),transparent_70%)]"
-            />
+            {/* Nocturnal woodcut engraving (mountains, pines, crescent moon, stars) */}
             <AnnualNightEngraving />
 
-            {/* Baroque corners */}
+            {/* 4 silver baroque corners */}
             <BaroqueCorner position="tl" />
             <BaroqueCorner position="tr" />
             <BaroqueCorner position="bl" />
             <BaroqueCorner position="br" />
 
             <div className="relative z-10 mx-auto max-w-2xl text-center">
-              <h2 className="font-display text-[2.3rem] leading-tight text-[#f2f1f6] sm:text-5xl">
+              <h2 className="font-display text-[2.05rem] leading-tight tracking-[0.09em] text-[#efefef] uppercase sm:text-[2.85rem]">
                 {category.name}
               </h2>
 
               {category.subtitle && (
-                <p className="price-numerals mt-2 inline-block bg-gradient-to-b from-[#f6f4fc] via-[#dcd1f8] to-[#b39de6] bg-clip-text pl-[0.14em] text-[2.75rem] leading-none font-semibold tracking-[0.14em] text-transparent sm:text-[3.4rem]">
+                <p className="price-numerals mt-2 inline-block bg-gradient-to-b from-[#efefef] via-[#e4e4e4] to-[#cbbaf1] bg-clip-text pl-[0.18em] text-[2.8rem] leading-none font-semibold tracking-[0.18em] text-transparent sm:text-[3.5rem]">
                   {category.subtitle}
                 </p>
               )}
@@ -82,25 +83,25 @@ export function AnnualReadingSection({
                 <LeafyBranchDivider />
               </div>
 
-              {/* Price & note */}
+              {/* Price & note in living silver */}
               <div className="mb-7 flex flex-col items-center">
-                <p className="price-numerals text-[2.75rem] leading-none font-semibold text-[#f7f6fb] sm:text-[3.1rem]">
+                <p className="price-numerals text-[2.8rem] leading-none font-semibold text-[#efefef] sm:text-[3.15rem]">
                   {formatPriceBRL(featured.price_cents)}
                 </p>
                 {featured.price_note && (
-                  <p className="mt-2.5 font-label text-xs font-medium tracking-[0.18em] text-[#d5c7f7] uppercase sm:text-[13px]">
+                  <p className="mt-2.5 font-label text-xs font-medium tracking-[0.2em] text-[#cbbaf1] uppercase sm:text-[13px]">
                     {featured.price_note}
                   </p>
                 )}
               </div>
 
-              {/* Long-form editorial description (selective book-style justified) */}
+              {/* Editorial justified book description */}
               {paragraphs.length > 0 && (
-                <div className="mx-auto max-w-xl space-y-4">
+                <div className="prose-book mx-auto max-w-[54ch] space-y-4">
                   {paragraphs.map((paragraph, index) => (
                     <p
                       key={index}
-                      className="prose-book text-[1.125rem] leading-[1.76] text-[#dad8e0] sm:text-[1.1875rem]"
+                      className="text-[1.125rem] leading-[1.76] text-[#d4d4d4] sm:text-[1.1875rem]"
                     >
                       {renderInlineBold(paragraph)}
                     </p>
@@ -109,11 +110,11 @@ export function AnnualReadingSection({
               )}
 
               {featured.positions.length > 0 && (
-                <ul className="prose-left mx-auto mt-6 max-w-xl space-y-2.5">
+                <ul className="prose-reading mx-auto mt-6 max-w-[54ch] space-y-2.5">
                   {featured.positions.map((item, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-2.5 text-[1.03rem] leading-relaxed text-[#d6d4dc]"
+                      className="flex items-start gap-2.5 text-[1.06rem] leading-relaxed text-[#d4d4d4]"
                     >
                       <span
                         aria-hidden="true"
@@ -132,9 +133,9 @@ export function AnnualReadingSection({
                   href={waUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg border border-[#e8e8e8]/55 bg-gradient-to-b from-[#231e31] to-[#13101c] px-8 py-3.5 font-label text-[13px] font-medium tracking-[0.16em] text-[#f2f1f6] uppercase shadow-[0_0_28px_rgba(179,157,230,0.2)] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#b39de6] hover:bg-[#29223a] hover:text-white active:translate-y-0"
+                  className="inline-flex min-h-12 touch-manipulation items-center justify-center gap-2.5 rounded-[6px] border border-[#c9c9c9]/60 bg-[#0e0e0e] px-8 py-3.5 font-label text-[13px] font-medium tracking-[0.18em] text-[#efefef] uppercase shadow-[0_0_24px_rgba(179,157,230,0.1)] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#b39de6]/85 hover:bg-white/[0.06] active:translate-y-0"
                 >
-                  <MessageCircle className="h-4 w-4 text-[#c8b6f5]" />
+                  <MessageCircle className="h-4 w-4 text-[#b39de6]" />
                   <span>{featured.cta_label || "Quero meu Jogo Anual"}</span>
                 </a>
               </div>

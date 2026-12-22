@@ -1,5 +1,6 @@
 import { MessageCircle } from "lucide-react";
 import {
+  BaroqueCorner,
   InstagramIcon,
   LunarChapterMark,
   MonogramMQ,
@@ -23,46 +24,54 @@ export function ContactFooter({ roman, settings }: ContactFooterProps) {
     <>
       <section
         id="contato"
-        className="scroll-mt-[76px] px-4 pt-16 pb-20 sm:px-6 sm:pt-22 sm:pb-24 lg:scroll-mt-[84px] lg:px-8"
+        data-hide-floating-wa="true"
+        className="scroll-mt-[80px] px-4 pt-16 pb-20 sm:px-6 sm:pt-22 sm:pb-24 lg:scroll-mt-[88px] lg:px-8"
       >
         <Reveal>
-          <div className="mx-auto max-w-3xl rounded-2xl border border-white/15 bg-gradient-to-b from-[#0f0d17] to-[#07070a] p-7 text-center shadow-[0_18px_50px_rgba(0,0,0,0.55)] transition-colors duration-300 hover:border-[#b39de6]/40 sm:p-12">
-            <LunarChapterMark roman={roman} />
+          <div className="relative mx-auto max-w-3xl rounded-[8px] border border-[#c9c9c9]/36 bg-[#090909] p-8 text-center outline outline-1 -outline-offset-[7px] outline-[#c9c9c9]/12 transition-colors duration-300 hover:border-[#b39de6]/45 sm:p-12">
+            <BaroqueCorner position="tl" size="sm" />
+            <BaroqueCorner position="tr" size="sm" />
+            <BaroqueCorner position="bl" size="sm" />
+            <BaroqueCorner position="br" size="sm" />
 
-            <h2 className="font-display text-[2.15rem] leading-tight text-[#f2f1f6] sm:text-[2.75rem]">
-              {settings.contact_title}
-            </h2>
+            <div className="relative z-10">
+              <LunarChapterMark roman={roman} />
 
-            {settings.contact_body && (
-              <p className="mx-auto mt-4 max-w-xl text-center text-[1.08rem] leading-[1.74] text-[#dad8e0] sm:text-[1.14rem]">
-                {settings.contact_body}
+              <h2 className="font-display text-[1.95rem] leading-tight tracking-[0.08em] text-[#efefef] uppercase sm:text-[2.5rem]">
+                {settings.contact_title}
+              </h2>
+
+              {settings.contact_body && (
+                <p className="mx-auto mt-4 max-w-[54ch] text-center text-[1.125rem] leading-[1.76] text-[#d4d4d4] sm:text-[1.1875rem]">
+                  {settings.contact_body}
+                </p>
+              )}
+
+              <p className="mt-4 font-label text-sm tracking-[0.2em] text-[#c9c9c9]">
+                {settings.whatsapp_display}
               </p>
-            )}
 
-            <p className="mt-4 font-label text-sm tracking-[0.18em] text-[#c8c6d0]">
-              {settings.whatsapp_display}
-            </p>
+              <div className="mt-8 flex flex-col items-stretch justify-center gap-3.5 sm:flex-row sm:items-center sm:gap-4">
+                <a
+                  href={contactWaUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 touch-manipulation items-center justify-center gap-2.5 rounded-[6px] border border-[#c9c9c9]/60 bg-[#0e0e0e] px-7 py-3.5 font-label text-[13px] font-medium tracking-[0.18em] text-[#efefef] uppercase transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#b39de6]/85 hover:bg-white/[0.06] active:translate-y-0"
+                >
+                  <MessageCircle className="h-4 w-4 text-[#b39de6]" />
+                  <span>Chamar no WhatsApp</span>
+                </a>
 
-            <div className="mt-8 flex flex-col items-stretch justify-center gap-3.5 sm:flex-row sm:items-center sm:gap-4">
-              <a
-                href={contactWaUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg border border-[#e8e8e8]/55 bg-gradient-to-b from-[#231e31] to-[#13101c] px-7 py-3.5 font-label text-[13px] font-medium tracking-[0.16em] text-[#f2f1f6] uppercase shadow-[0_0_24px_rgba(179,157,230,0.18)] transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:-translate-y-0.5 hover:border-[#b39de6] hover:text-white active:translate-y-0"
-              >
-                <MessageCircle className="h-4 w-4 text-[#c8b6f5]" />
-                <span>Chamar no WhatsApp</span>
-              </a>
-
-              <a
-                href={settings.instagram_pro_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-2.5 rounded-lg border border-white/18 bg-transparent px-6 py-3.5 font-label text-[13px] tracking-[0.12em] text-[#e4e2ec] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#b39de6]/65 hover:bg-[#b39de6]/10 hover:text-white active:translate-y-0"
-              >
-                <InstagramIcon className="h-4 w-4 text-[#b39de6]" />
-                <span>{settings.instagram_pro_handle}</span>
-              </a>
+                <a
+                  href={settings.instagram_pro_url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 touch-manipulation items-center justify-center gap-2.5 rounded-[6px] border border-[#c9c9c9]/32 bg-[#0b0b0b] px-6 py-3.5 font-label text-[13px] tracking-[0.14em] text-[#d4d4d4] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#b39de6]/70 hover:bg-white/[0.06] hover:text-[#efefef] active:translate-y-0"
+                >
+                  <InstagramIcon className="h-4 w-4 text-[#b39de6]" />
+                  <span>{settings.instagram_pro_handle}</span>
+                </a>
+              </div>
             </div>
           </div>
         </Reveal>
@@ -70,39 +79,34 @@ export function ContactFooter({ roman, settings }: ContactFooterProps) {
 
       <footer
         id="site-footer"
-        className="relative border-t border-white/16 bg-[#040406] px-4 py-11 sm:px-6 lg:px-8"
+        data-hide-floating-wa="true"
+        className="border-t-4 border-double border-[#c9c9c9]/32 bg-[#040404] px-4 py-11 sm:px-6 lg:px-8"
       >
-        {/* Double silver top hairline */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-[4px] h-px bg-white/[0.07]"
-        />
-
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 text-center md:flex-row md:justify-between md:text-left">
           <div className="flex items-center gap-3">
             <MonogramMQ className="h-10 w-10 shrink-0 opacity-95" />
             <div className="leading-tight">
-              <p className="font-logo text-lg text-[#f2f1f6]">
+              <p className="font-logo text-lg text-[#efefef]">
                 {settings.brand_name}
               </p>
-              <p className="font-cormorant text-sm tracking-[0.18em] text-[#c2c0ca] uppercase">
+              <p className="font-cormorant text-sm tracking-[0.18em] text-[#ababab] uppercase">
                 {settings.brand_subtitle}
               </p>
             </div>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-sm text-[#c8c6d0]">
+          <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2.5 text-sm text-[#c9c9c9]">
             <a
               href={settings.instagram_pro_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 underline-offset-4 transition-colors hover:text-white hover:underline"
+              className="inline-flex touch-manipulation items-center gap-2 underline-offset-4 transition-colors hover:text-[#efefef] hover:underline"
             >
-              <InstagramIcon className="h-4 w-4 text-[#c8b6f5]" />
+              <InstagramIcon className="h-4 w-4 text-[#b39de6]" />
               <span>Profissional: {settings.instagram_pro_handle}</span>
             </a>
 
-            <span aria-hidden="true" className="hidden text-white/25 sm:inline">
+            <span aria-hidden="true" className="hidden text-[#c9c9c9]/35 sm:inline">
               ✦
             </span>
 
@@ -110,9 +114,9 @@ export function ContactFooter({ roman, settings }: ContactFooterProps) {
               href={settings.instagram_personal_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 underline-offset-4 transition-colors hover:text-white hover:underline"
+              className="inline-flex touch-manipulation items-center gap-2 underline-offset-4 transition-colors hover:text-[#efefef] hover:underline"
             >
-              <InstagramIcon className="h-4 w-4 text-[#d2d1d9]" />
+              <InstagramIcon className="h-4 w-4 text-[#c9c9c9]" />
               <span>Pessoal: {settings.instagram_personal_handle}</span>
             </a>
           </div>

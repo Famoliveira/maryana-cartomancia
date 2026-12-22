@@ -3,7 +3,7 @@ import {
   Bodoni_Moda,
   Cinzel,
   Cormorant_Garamond,
-  Diphylleia,
+  EB_Garamond,
   IM_Fell_English_SC,
   Splash,
 } from "next/font/google";
@@ -39,10 +39,11 @@ const cinzel = Cinzel({
   display: "swap",
 });
 
-const diphylleia = Diphylleia({
-  weight: "400",
-  subsets: ["latin"],
-  variable: "--font-diphylleia",
+const ebGaramond = EB_Garamond({
+  weight: ["400", "500", "600"],
+  style: ["normal", "italic"],
+  subsets: ["latin", "latin-ext"],
+  variable: "--font-eb-garamond",
   display: "swap",
 });
 
@@ -90,12 +91,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         cormorantGaramond.variable,
         bodoniModa.variable,
         cinzel.variable,
-        diphylleia.variable,
+        ebGaramond.variable,
         splash.variable,
         "dark scroll-smooth",
       ].join(" ")}
     >
-      <body className="min-h-dvh bg-[#050505] font-body text-[#dad8e0] antialiased selection:bg-[#b39de6]/25 selection:text-[#f2f1f6]">
+      <body className="min-h-dvh bg-[#050505] font-body text-[#d4d4d4] antialiased selection:bg-white/20 selection:text-[#efefef]">
         {children}
       </body>
     </html>

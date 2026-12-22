@@ -97,8 +97,8 @@ export default async function HomePage() {
       <main className="overflow-x-clip">
         <HeroSection settings={settings} />
 
-        {/* Silver Triple Moon transition band */}
-        <Reveal className="mx-auto max-w-5xl px-4 py-2 sm:px-6 lg:px-8">
+        {/* Silver Triple Moon double-ruled transition band */}
+        <Reveal>
           <TripleMoonDivider />
         </Reveal>
 

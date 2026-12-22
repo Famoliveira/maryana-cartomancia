@@ -148,7 +148,7 @@ export function SiteHeader({
         return;
       }
 
-      const headerOffset = window.innerWidth >= 1024 ? 120 : 108;
+      const headerOffset = window.innerWidth >= 1024 ? 124 : 112;
       let current = ids[0];
 
       for (const id of ids) {
@@ -234,7 +234,6 @@ export function SiteHeader({
   ) => {
     event.preventDefault();
     closeDrawer(false);
-    // Scroll unlocks immediately when drawerVisible flips false; slight delay lets drawer glide out smoothly
     window.setTimeout(() => {
       scrollToSection(id);
     }, 120);
@@ -242,22 +241,22 @@ export function SiteHeader({
 
   return (
     <>
-      {/* Fixed header avoids iOS Safari sticky hit-test drift when address bar resizes */}
-      <header className="fixed inset-x-0 top-0 z-40 border-b border-white/[0.1] bg-[#050505]/92 backdrop-blur-md">
+      {/* Fixed header with classic double silver rule */}
+      <header className="fixed inset-x-0 top-0 z-50 border-b-4 border-double border-[#c9c9c9]/32 bg-[#050505]/94 backdrop-blur-md">
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:h-[80px] lg:gap-4 lg:px-8">
           <a
             href="#inicio"
             onClick={(e) =>
               handleDesktopNavClick(e, navItems[0]?.id ?? "inicio")
             }
-            className="group flex min-w-0 touch-manipulation items-center gap-2.5 focus-visible:rounded-md lg:shrink-0 lg:gap-3"
+            className="group flex min-w-0 touch-manipulation items-center gap-2.5 lg:shrink-0 lg:gap-3"
           >
             <MonogramMQ className="h-10 w-10 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 sm:h-11 sm:w-11" />
             <div className="min-w-0 leading-tight lg:shrink-0">
-              <span className="block truncate font-logo text-[1.15rem] tracking-[0.02em] text-[#f2f1f6] sm:text-[1.28rem] lg:overflow-visible lg:whitespace-nowrap">
+              <span className="block truncate font-logo text-[1.15rem] tracking-[0.02em] text-[#efefef] sm:text-[1.28rem] lg:overflow-visible lg:whitespace-nowrap">
                 {brandName}
               </span>
-              <span className="block truncate font-cormorant text-[0.78rem] font-medium tracking-[0.16em] text-[#c2c0ca] uppercase sm:text-[0.82rem] lg:overflow-visible lg:whitespace-nowrap">
+              <span className="block truncate font-cormorant text-[0.78rem] font-medium tracking-[0.18em] text-[#b8b8b8] uppercase sm:text-[0.82rem] lg:overflow-visible lg:whitespace-nowrap">
                 {brandSubtitle}
               </span>
             </div>
@@ -276,19 +275,20 @@ export function SiteHeader({
                   href={`#${item.id}`}
                   onClick={(e) => handleDesktopNavClick(e, item.id)}
                   aria-current={isActive ? "location" : undefined}
-                  className={`group relative shrink-0 touch-manipulation whitespace-nowrap px-2 py-2.5 font-label text-[12px] font-medium tracking-[0.09em] uppercase transition-colors duration-200 xl:px-2.5 xl:text-[13px] xl:tracking-[0.12em] ${
+                  className={`group relative shrink-0 touch-manipulation whitespace-nowrap px-2 py-2.5 font-label text-[12px] font-medium tracking-[0.1em] uppercase transition-colors duration-200 xl:px-2.5 xl:text-[13px] xl:tracking-[0.12em] ${
                     isActive
-                      ? "text-[#f2f1f6]"
-                      : "text-[#c2c0ca] hover:text-[#f2f1f6]"
+                      ? "text-[#efefef]"
+                      : "text-[#bababa] hover:text-[#efefef]"
                   }`}
                 >
                   {item.label}
+                  {/* Permitted amethyst point #3: minimal 2px active marker line */}
                   <span
                     aria-hidden="true"
-                    className={`absolute inset-x-2.5 bottom-1 h-[1.5px] origin-center bg-gradient-to-r from-transparent via-[#b39de6] to-transparent transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    className={`pointer-events-none absolute inset-x-2.5 bottom-1 h-[2px] origin-center transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       isActive
-                        ? "scale-x-100 opacity-100"
-                        : "scale-x-0 opacity-0 group-hover:scale-x-75 group-hover:opacity-60"
+                        ? "scale-x-100 bg-[#b39de6] opacity-100"
+                        : "scale-x-0 bg-[#c9c9c9]/70 opacity-0 group-hover:scale-x-75 group-hover:opacity-70"
                     }`}
                   />
                 </a>
@@ -296,13 +296,18 @@ export function SiteHeader({
             })}
           </nav>
 
-          {/* Animated hamburger trigger (mobile — 48x48 touch target) */}
+          {/* Animated hamburger trigger (mobile — 48x48px touch target, onyx & silver) */}
           <button
             ref={menuButtonRef}
             type="button"
-            onClick={() =>
-              drawerMounted && drawerVisible ? closeDrawer(true) : openDrawer()
-            }
+            onClick={(e) => {
+              e.stopPropagation();
+              if (drawerMounted && drawerVisible) {
+                closeDrawer(true);
+              } else {
+                openDrawer();
+              }
+            }}
             aria-label={
               drawerVisible
                 ? "Fechar menu de navegação"
@@ -310,23 +315,23 @@ export function SiteHeader({
             }
             aria-expanded={drawerVisible}
             aria-controls="mobile-nav-drawer"
-            className="relative z-10 inline-flex h-12 w-12 shrink-0 cursor-pointer touch-manipulation select-none flex-col items-center justify-center gap-[5px] rounded-lg border border-white/16 bg-[#0c0b12] text-[#ededf2] transition-colors duration-200 hover:border-[#b39de6]/65 hover:text-white active:scale-95 lg:hidden"
+            className="relative z-10 inline-flex h-12 w-12 shrink-0 cursor-pointer touch-manipulation select-none flex-col items-center justify-center gap-[5px] rounded-[6px] border border-[#c9c9c9]/40 bg-[#0e0e0e] text-[#efefef] transition-colors duration-200 hover:border-[#b39de6]/75 hover:bg-white/[0.06] active:scale-95 lg:hidden"
           >
             <span
               aria-hidden="true"
-              className={`pointer-events-none block h-[1.5px] w-5 rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`pointer-events-none block h-[1.5px] w-5 bg-current transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 drawerVisible ? "translate-y-[6.5px] rotate-45" : ""
               }`}
             />
             <span
               aria-hidden="true"
-              className={`pointer-events-none block h-[1.5px] w-5 rounded-full bg-current transition-all duration-200 ${
+              className={`pointer-events-none block h-[1.5px] w-5 bg-current transition-all duration-200 ${
                 drawerVisible ? "scale-x-0 opacity-0" : "opacity-100"
               }`}
             />
             <span
               aria-hidden="true"
-              className={`pointer-events-none block h-[1.5px] w-5 rounded-full bg-current transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`pointer-events-none block h-[1.5px] w-5 bg-current transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 drawerVisible ? "-translate-y-[6.5px] -rotate-45" : ""
               }`}
             />
@@ -335,7 +340,7 @@ export function SiteHeader({
       </header>
 
       {/* Fixed header spacer */}
-      <div aria-hidden="true" className="h-[72px] lg:h-[80px]" />
+      <div aria-hidden="true" className="h-[76px] lg:h-[84px]" />
 
       {/* Mobile Drawer rendered in Portal above all stacking contexts */}
       {drawerMounted &&
@@ -353,24 +358,24 @@ export function SiteHeader({
               tabIndex={-1}
               aria-label="Fechar menu ao tocar fora"
               onClick={() => closeDrawer(true)}
-              className={`fixed inset-0 cursor-pointer touch-manipulation bg-black/80 backdrop-blur-sm transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`fixed inset-0 cursor-pointer touch-manipulation bg-black/82 backdrop-blur-sm transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 drawerVisible ? "opacity-100" : "opacity-0"
               }`}
             />
 
             <div
-              className={`fixed inset-y-0 right-0 z-10 flex w-full max-w-[330px] flex-col border-l border-white/14 bg-[#08070c] shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`fixed inset-y-0 right-0 z-10 flex w-full max-w-[330px] flex-col border-l border-[#c9c9c9]/32 bg-[#080808] shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 drawerVisible ? "translate-x-0" : "translate-x-full"
               }`}
             >
-              <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
+              <div className="flex items-center justify-between border-b border-[#c9c9c9]/22 px-5 py-4">
                 <div className="flex items-center gap-3">
                   <MonogramMQ className="h-9 w-9 shrink-0" />
                   <div className="leading-tight">
-                    <p className="font-logo text-[1.1rem] text-[#f2f1f6]">
+                    <p className="font-logo text-[1.1rem] text-[#efefef]">
                       {brandName}
                     </p>
-                    <p className="font-cormorant text-xs tracking-[0.2em] text-[#bcbac4] uppercase">
+                    <p className="font-cormorant text-xs tracking-[0.2em] text-[#ababab] uppercase">
                       Índice do Grimório
                     </p>
                   </div>
@@ -380,7 +385,7 @@ export function SiteHeader({
                   type="button"
                   onClick={() => closeDrawer(true)}
                   aria-label="Fechar menu"
-                  className="inline-flex h-11 w-11 cursor-pointer touch-manipulation items-center justify-center rounded-lg border border-white/14 bg-[#12101a] text-[#ededf2] transition-colors hover:border-[#b39de6]/65 hover:text-white active:scale-95"
+                  className="inline-flex h-12 w-12 cursor-pointer touch-manipulation items-center justify-center rounded-[6px] border border-[#c9c9c9]/38 bg-[#0e0e0e] text-[#efefef] transition-colors hover:border-[#b39de6]/75 hover:bg-white/[0.06] active:scale-95"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -390,7 +395,7 @@ export function SiteHeader({
                 aria-label="Seções do site"
                 className="flex-1 overflow-y-auto px-5 py-6"
               >
-                <ul className="space-y-1.5">
+                <ul className="divide-y divide-[#c9c9c9]/12">
                   {navItems.map((item, index) => {
                     const isActive = activeId === item.id;
                     return (
@@ -398,7 +403,7 @@ export function SiteHeader({
                         key={item.id}
                         style={{
                           transitionDelay: drawerVisible
-                            ? `${40 + index * 30}ms`
+                            ? `${40 + index * 28}ms`
                             : "0ms",
                         }}
                         className={`transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -411,17 +416,25 @@ export function SiteHeader({
                           href={`#${item.id}`}
                           onClick={(e) => handleMobileNavClick(e, item.id)}
                           aria-current={isActive ? "location" : undefined}
-                          className={`flex min-h-12 touch-manipulation items-center justify-between rounded-lg px-4 py-3 font-label text-sm font-medium tracking-[0.16em] uppercase transition-colors ${
+                          className={`flex min-h-12 touch-manipulation items-center justify-between rounded-[6px] px-3 py-3.5 font-label text-sm font-medium tracking-[0.16em] uppercase transition-colors ${
                             isActive
-                              ? "border border-[#b39de6]/45 bg-[#b39de6]/14 text-[#f2f1f6]"
-                              : "border border-transparent text-[#d4d2dc] hover:border-white/12 hover:bg-white/[0.04] hover:text-[#f2f1f6]"
+                              ? "bg-white/[0.05] text-[#efefef]"
+                              : "text-[#c9c9c9] hover:bg-white/[0.04] hover:text-[#efefef]"
                           }`}
                         >
-                          <span>{item.label}</span>
+                          <span className="flex items-center gap-3">
+                            <span
+                              aria-hidden="true"
+                              className={`h-1.5 w-1.5 rounded-full transition-colors ${
+                                isActive ? "bg-[#b39de6]" : "bg-[#c9c9c9]/30"
+                              }`}
+                            />
+                            <span>{item.label}</span>
+                          </span>
                           <span
                             aria-hidden="true"
-                            className={`text-xs ${
-                              isActive ? "text-[#c8b6f5]" : "text-[#8e8b9a]"
+                            className={`text-[10px] ${
+                              isActive ? "text-[#b39de6]" : "text-[#ababab]"
                             }`}
                           >
                             ✦
@@ -433,8 +446,8 @@ export function SiteHeader({
                 </ul>
               </nav>
 
-              <div className="border-t border-white/10 px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-center">
-                <p className="font-cormorant text-sm tracking-[0.2em] text-[#bcbac4] uppercase">
+              <div className="border-t-4 border-double border-[#c9c9c9]/25 px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-center">
+                <p className="font-cormorant text-sm tracking-[0.2em] text-[#ababab] uppercase">
                   {brandSubtitle}
                 </p>
               </div>

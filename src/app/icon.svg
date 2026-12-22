@@ -1,21 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
   <defs>
     <linearGradient id="mq-silver" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#f2f1f6" />
-      <stop offset="50%" stop-color="#c9c9cf" />
-      <stop offset="100%" stop-color="#9b98a6" />
-    </linearGradient>
-    <linearGradient id="mq-lilac" x1="36" y1="38" x2="58" y2="58" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#d5c7f7" />
-      <stop offset="100%" stop-color="#9e85db" />
+      <stop offset="0%" stop-color="#f2f2f2" />
+      <stop offset="50%" stop-color="#c9c9c9" />
+      <stop offset="100%" stop-color="#8c8c8c" />
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="#060608" />
-  <rect x="2.5" y="2.5" width="59" height="59" rx="11.5" stroke="url(#mq-silver)" stroke-opacity="0.32" stroke-width="1" />
-  <!-- Outer Q ring -->
-  <circle cx="31" cy="30" r="19" stroke="url(#mq-silver)" stroke-width="2.1" />
-  <circle cx="31" cy="30" r="16" stroke="url(#mq-silver)" stroke-opacity="0.35" stroke-width="0.75" />
-  <!-- Serif M inside Q -->
+  <rect width="64" height="64" rx="10" fill="#050505" />
+  <rect x="3" y="3" width="58" height="58" rx="7" stroke="url(#mq-silver)" stroke-opacity="0.35" stroke-width="1" />
+  <circle cx="31" cy="30" r="19" stroke="url(#mq-silver)" stroke-width="2" />
+  <circle cx="31" cy="30" r="16" stroke="url(#mq-silver)" stroke-opacity="0.38" stroke-width="0.75" />
   <path
     d="M21.5 39V22.5L31 33.8L40.5 22.5V39M19.5 39H23.8M38.2 39H42.5M19.8 22.5H23.2M38.8 22.5H42.2"
     stroke="url(#mq-silver)"
@@ -23,14 +17,12 @@
     stroke-linecap="round"
     stroke-linejoin="round"
   />
-  <!-- Crescent moon tail of Q -->
   <path
     d="M39.5 45.2C43.8 49.4 50.8 49.2 54.4 44.8C50.7 46.6 46.2 45.5 43.9 42.3C42.3 43.6 41 44.5 39.5 45.2Z"
-    fill="url(#mq-lilac)"
+    fill="#b39de6"
   />
-  <!-- 4-point star -->
   <path
     d="M50 13.5L51.1 16.9L54.5 18L51.1 19.1L50 22.5L48.9 19.1L45.5 18L48.9 16.9L50 13.5Z"
-    fill="#e8e8ee"
+    fill="#efefef"
   />
 </svg>

@@ -4,11 +4,35 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="d5c84dd9-c035-49e1-9c7f-f4cab4c41559" name="Changes" comment="" />
+    <list default="true" id="d5c84dd9-c035-49e1-9c7f-f4cab4c41559" name="Changes" comment="">
+      <change beforePath="$PROJECT_DIR$/AGENTS.md" beforeDir="false" afterPath="$PROJECT_DIR$/AGENTS.md" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/globals.css" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/globals.css" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/icon.svg" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/icon.svg" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/layout.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/layout.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/app/page.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/app/page.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/ornaments/index.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/ornaments/index.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/site/AboutSection.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/site/AboutSection.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/site/AnnualReadingSection.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/site/AnnualReadingSection.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/site/ComingSoonSection.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/site/ComingSoonSection.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/site/ConsultationsSection.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/site/ConsultationsSection.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/site/ContactFooter.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/site/ContactFooter.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/site/FaqSection.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/site/FaqSection.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/site/FeedbacksSection.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/site/FeedbacksSection.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/site/FloatingWhatsApp.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/site/FloatingWhatsApp.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/site/HeroSection.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/site/HeroSection.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/site/MethodsSection.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/site/MethodsSection.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/site/Reveal.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/site/Reveal.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/site/ServiceDetailModal.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/site/ServiceDetailModal.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/components/site/SiteHeader.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/components/site/SiteHeader.tsx" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/lib/text-format.tsx" beforeDir="false" afterPath="$PROJECT_DIR$/src/lib/text-format.tsx" afterDir="false" />
+    </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
     <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
     <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
   </component>
   <component name="ProjectColorInfo"><![CDATA[{
   "associatedIndex": 8,
@@ -25,6 +49,7 @@
     "ModuleVcsDetector.initialDetectionPerformed": "true",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.typescript.service.memoryLimit.init": "true",
+    "git-widget-placeholder": "master",
     "ignore.virus.scanning.warn.message": "true",
     "javascript.preferred.runtime.type.id": "node",
     "last_opened_file_path": "C:/Users/Gustavo/WebstormProjects/maryana-cartomancia",
@@ -50,7 +75,7 @@
       <option name="number" value="Default" />
       <option name="presentableId" value="Default" />
       <updated>1797962390682</updated>
-      <workItem from="1797962392148" duration="3841000" />
+      <workItem from="1797962392148" duration="5678000" />
     </task>
     <servers />
   </component>

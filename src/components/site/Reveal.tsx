@@ -10,8 +10,8 @@ type RevealProps = {
 
 /**
  * Lightweight IntersectionObserver scroll reveal (once: true).
- * Respects prefers-reduced-motion, uses a minimal threshold (0.01) so tall sections
- * never get stuck hidden, and never applies pointer-events-none.
+ * Never hides above-the-fold or already-passed content, includes a scroll fallback,
+ * respects prefers-reduced-motion, and never uses pointer-events-none.
  */
 export function Reveal({
   children,
@@ -30,32 +30,52 @@ export function Reveal({
     }
 
     const rect = el.getBoundingClientRect();
-    // Already above or inside viewport: keep visible immediately
-    if (rect.top < window.innerHeight * 0.96 || rect.bottom <= window.innerHeight) {
+    // Only hide if strictly below the current viewport
+    if (rect.top < window.innerHeight) {
       return;
     }
+
+    let revealed = false;
+    const reveal = () => {
+      if (revealed) return;
+      revealed = true;
+      setState("visible");
+      observer.disconnect();
+      window.removeEventListener("scroll", onScrollFallback);
+    };
 
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
-          setState("visible");
-          observer.disconnect();
+          reveal();
         }
       },
       {
         threshold: 0.01,
-        rootMargin: "0px 0px 0px 0px",
+        rootMargin: "0px 0px 40px 0px",
       },
     );
 
+    const onScrollFallback = () => {
+      const currentRect = el.getBoundingClientRect();
+      if (currentRect.top < window.innerHeight + 40) {
+        reveal();
+      }
+    };
+
     const frame = requestAnimationFrame(() => {
+      if (el.getBoundingClientRect().top < window.innerHeight) {
+        return;
+      }
       setState("hidden");
       observer.observe(el);
+      window.addEventListener("scroll", onScrollFallback, { passive: true });
     });
 
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
+      window.removeEventListener("scroll", onScrollFallback);
     };
   }, []);
 
