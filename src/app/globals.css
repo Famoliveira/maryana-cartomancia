@@ -2,30 +2,34 @@
 
 :root {
   color-scheme: dark;
-  --bg-obsidian: #050505;
-  --bg-surface: #090909;
-  --bg-elevated: #0d0d0d;
-  --ink-heading: #efefef;
-  --ink-body: #d4d4d4;
-  --ink-muted: #ababab;
-  --silver: #c9c9c9;
-  --silver-bright: #e4e4e4;
-  --amethyst: #b39de6;
-  --amethyst-deep: #7f68b8;
+  /* Fólio Claro (pergaminho editorial) */
+  --paper-bg: #f3efe7;
+  --paper-surface: #eae4d8;
+  --paper-heading: #16141a;
+  --paper-text: #26232b;
+  --paper-muted: #595261;
+  --paper-ornament: #2a2630;
+  --paper-rule: #857f8c;
+  --paper-amethyst: #664a91;
+  --paper-amethyst-soft: #8568b0;
+
+  /* Fólio Escuro (linho noturno) */
+  --linen-bg: #08080a;
+  --linen-surface: #111016;
+  --linen-elevated: #17151f;
+  --linen-heading: #f1eef6;
+  --linen-text: #d7d3de;
+  --linen-muted: #a7a1b3;
+  --linen-silver: #e4e1ea;
+  --linen-silver-aged: #c6c1ce;
+  --linen-amethyst: #b39de6;
+  --linen-amethyst-mid: #8a6ec4;
+  --linen-amethyst-deep: #211833;
+
   --ease-grimoire: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 @theme inline {
-  --color-obsidian: var(--bg-obsidian);
-  --color-surface: var(--bg-surface);
-  --color-elevated: var(--bg-elevated);
-  --color-heading: var(--ink-heading);
-  --color-body: var(--ink-body);
-  --color-muted: var(--ink-muted);
-  --color-silver: var(--silver);
-  --color-silver-bright: var(--silver-bright);
-  --color-amethyst: var(--amethyst);
-
   --font-logo: var(--font-im-fell), Georgia, serif;
   --font-cormorant: var(--font-cormorant), Georgia, serif;
   --font-display: var(--font-bodoni), Georgia, serif;
@@ -34,64 +38,77 @@
   --font-signature: var(--font-splash), cursive;
 }
 
+/* Never use overflow-x: hidden on html/body (breaks sticky/fixed hit-tests in mobile WebViews) */
 html {
-  background-color: var(--bg-obsidian);
-  color: var(--ink-body);
+  background-color: #08080a;
+  color: #d7d3de;
 }
 
-/* Monochrome obsidian grimoire canvas with subtle dark paper grain */
-.grimoire-canvas {
+/* Fólio Claro: warm parchment with subtle 3.5% organic paper grain */
+.folio-light {
   position: relative;
-  background-color: #050505;
+  background-color: #f3efe7;
+  color: #26232b;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23p)' opacity='0.036'/%3E%3C/svg%3E");
+}
+
+/* Fólio Escuro: deep obsidian linen with subtle 5% woven texture (zero neon glows) */
+.folio-dark {
+  position: relative;
+  background-color: #08080a;
+  color: #d7d3de;
   background-image:
-    radial-gradient(ellipse 75% 42% at 50% 0%, rgba(255, 255, 255, 0.028), transparent 72%),
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.78' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    repeating-linear-gradient(
+      0deg,
+      rgba(228, 225, 234, 0.022) 0px,
+      rgba(228, 225, 234, 0.022) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(228, 225, 234, 0.018) 0px,
+      rgba(228, 225, 234, 0.018) 1px,
+      transparent 1px,
+      transparent 4px
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='l'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23l)' opacity='0.045'/%3E%3C/svg%3E");
 }
 
-/* Pure photographic high-contrast B&W portrait (no purple cast on skin) */
+/* Pure photographic high-contrast B&W portrait */
 .portrait-editorial {
-  filter: grayscale(1) contrast(1.08) brightness(0.97);
+  filter: grayscale(1) contrast(1.08) brightness(0.98);
 }
 
-.portrait-vignette::before {
+.portrait-vignette-light::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: 1;
   pointer-events: none;
-  box-shadow: inset 0 0 42px 14px rgba(5, 5, 5, 0.82);
+  box-shadow: inset 0 0 28px 8px rgba(22, 20, 26, 0.42);
   border-radius: inherit;
 }
 
-/* Crisp aligned price numerals in living silver */
+/* Crisp aligned price numerals (Cormorant 600 lining tabular) */
 .price-numerals {
   font-family: var(--font-cormorant), Georgia, serif;
   font-variant-numeric: lining-nums tabular-nums;
   font-feature-settings: "lnum" 1, "tnum" 1;
 }
 
-/* Subtle diagonal hatching for sealed "Em breve" folios */
+/* Subtle engraving hatch for Páginas Seladas */
 .sealed-hatch {
   background-image: repeating-linear-gradient(
     -45deg,
-    rgba(201, 201, 201, 0.03) 0px,
-    rgba(201, 201, 201, 0.03) 1px,
+    rgba(215, 211, 222, 0.032) 0px,
+    rgba(215, 211, 222, 0.032) 1px,
     transparent 1px,
-    transparent 14px
+    transparent 13px
   );
 }
 
-@utility prose-book {
-  text-align: justify;
-  text-justify: inter-word;
-  hyphens: auto;
-  -webkit-hyphens: auto;
-  hyphenate-limit-chars: 7 3 3;
-  word-spacing: normal;
-  text-wrap: pretty;
-  overflow-wrap: break-word;
-}
-
+/* Mobile always left-aligned with hyphens: none; desktop wide columns (>=45ch) justify cleanly without hyphens */
 @utility prose-reading {
   text-align: left;
   hyphens: none;
@@ -101,52 +118,57 @@ html {
   overflow-wrap: break-word;
 }
 
+@utility prose-book-desktop {
+  text-align: left;
+  hyphens: none;
+  -webkit-hyphens: none;
+  word-spacing: normal;
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+
+  @media (min-width: 768px) {
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: none;
+    -webkit-hyphens: none;
+  }
+}
+
 @layer components {
-  /* Editorial book indent for subsequent paragraphs inside #sobre narrative blocks */
+  /* Editorial book indent (1.6em) from the 2nd paragraph onward in #sobre blocks */
   .about-narrative p + p {
-    text-indent: 1.5em;
+    clear: left;
+    text-indent: 1.6em;
   }
 
-  /* Symmetrical subtle edge fade for mobile swipeable carousel */
-  .carousel-edge-mask {
-    mask-image: linear-gradient(
-      to right,
-      transparent 0%,
-      black 6%,
-      black 94%,
-      transparent 100%
-    );
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent 0%,
-      black 6%,
-      black 94%,
-      transparent 100%
-    );
+  /* Woodcut drop-cap box for #sobre narrative blocks */
+  .woodcut-dropcap {
+    float: left;
+    margin: 0.16em 0.55em 0.08em 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.35rem;
+    height: 2.35rem;
+    border: 1px solid rgba(42, 38, 48, 0.65);
+    outline: 1px solid rgba(42, 38, 48, 0.25);
+    outline-offset: -4px;
+    border-radius: 4px;
+    background-color: #eae4d8;
+    font-family: var(--font-bodoni), Georgia, serif;
+    font-size: 1.65rem;
+    line-height: 1;
+    font-weight: 600;
+    color: #664a91;
   }
 
-  @media (min-width: 1024px) {
-    .carousel-edge-mask {
-      mask-image: none;
-      -webkit-mask-image: none;
+  @media (min-width: 640px) {
+    .woodcut-dropcap {
+      width: 2.65rem;
+      height: 2.65rem;
+      font-size: 1.85rem;
     }
   }
-}
-
-/* Subtle Hero above-the-fold entrance */
-@keyframes hero-emerge {
-  from {
-    opacity: 0.01;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-.animate-hero-emerge {
-  animation: hero-emerge 650ms var(--ease-grimoire) both;
 }
 
 /* Hide scrollbars cleanly on horizontal snap tracks */
@@ -158,23 +180,23 @@ html {
   display: none;
 }
 
-/* Accessible focus ring in amethyst */
+/* Accessible focus rings calibrated for dark & light folios */
 a:focus-visible,
 button:focus-visible,
 input:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid rgba(179, 157, 230, 0.9);
+  outline: 2px solid #b39de6;
   outline-offset: 2px;
+}
+
+.folio-light a:focus-visible,
+.folio-light button:focus-visible {
+  outline-color: #664a91;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto !important;
-  }
-  .animate-hero-emerge {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
   }
   *,
   *::before,

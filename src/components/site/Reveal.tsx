@@ -9,9 +9,10 @@ type RevealProps = {
 };
 
 /**
- * Lightweight IntersectionObserver scroll reveal (once: true).
- * Never hides above-the-fold or already-passed content, includes a scroll fallback,
- * respects prefers-reduced-motion, and never uses pointer-events-none.
+ * WebView-safe scroll reveal:
+ * - threshold 0.01, rootMargin "0px 0px -24px 0px"
+ * - scroll fallback + 900ms hard safety fallback so nothing can ever stay at opacity: 0
+ * - respects prefers-reduced-motion and never applies pointer-events-none
  */
 export function Reveal({
   children,
@@ -30,18 +31,23 @@ export function Reveal({
     }
 
     const rect = el.getBoundingClientRect();
-    // Only hide if strictly below the current viewport
     if (rect.top < window.innerHeight) {
       return;
     }
 
     let revealed = false;
+    let fallbackTimer: number | null = null;
+
     const reveal = () => {
       if (revealed) return;
       revealed = true;
       setState("visible");
       observer.disconnect();
       window.removeEventListener("scroll", onScrollFallback);
+      if (fallbackTimer !== null) {
+        window.clearTimeout(fallbackTimer);
+        fallbackTimer = null;
+      }
     };
 
     const observer = new IntersectionObserver(
@@ -52,13 +58,13 @@ export function Reveal({
       },
       {
         threshold: 0.01,
-        rootMargin: "0px 0px 40px 0px",
+        rootMargin: "0px 0px -24px 0px",
       },
     );
 
     const onScrollFallback = () => {
       const currentRect = el.getBoundingClientRect();
-      if (currentRect.top < window.innerHeight + 40) {
+      if (currentRect.top < window.innerHeight + 60) {
         reveal();
       }
     };
@@ -70,12 +76,17 @@ export function Reveal({
       setState("hidden");
       observer.observe(el);
       window.addEventListener("scroll", onScrollFallback, { passive: true });
+      // Hard 900ms safety fallback guarantees no block ever remains invisible in mobile WebViews
+      fallbackTimer = window.setTimeout(reveal, 900);
     });
 
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
       window.removeEventListener("scroll", onScrollFallback);
+      if (fallbackTimer !== null) {
+        window.clearTimeout(fallbackTimer);
+      }
     };
   }, []);
 
@@ -89,7 +100,7 @@ export function Reveal({
           ? { transitionDelay: `${delayMs}ms` }
           : undefined
       }
-      className={`transition-[opacity,transform] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+      className={`min-w-0 transition-[opacity,transform] duration-600 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         isHidden ? "translate-y-4 opacity-0" : "translate-y-0 opacity-100"
       } ${className}`}
     >

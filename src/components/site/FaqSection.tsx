@@ -2,11 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Plus } from "lucide-react";
-import {
-  CelestialMarginStars,
-  LeafyBranchDivider,
-  LunarChapterMark,
-} from "@/components/ornaments";
+import { LeafyBranchDivider, LunarChapterMark } from "@/components/ornaments";
 import { Reveal } from "@/components/site/Reveal";
 import { RichMarkdownText, splitParagraphs } from "@/lib/text-format";
 import type { FaqItem } from "@/types/database";
@@ -51,20 +47,20 @@ export function FaqSection({
   return (
     <section
       id="perguntas"
-      className="relative scroll-mt-[80px] border-t border-[#c9c9c9]/14 bg-[#090909]/70 px-4 py-16 sm:px-6 sm:py-22 lg:scroll-mt-[88px] lg:px-8"
+      data-hide-floating-wa="true"
+      className="relative scroll-mt-[80px] px-4 py-16 sm:px-6 sm:py-22 lg:scroll-mt-[88px] lg:px-10"
     >
-      <CelestialMarginStars />
-
-      <div className="relative z-10 mx-auto max-w-4xl">
+      <div className="mx-auto max-w-4xl min-w-0">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <LunarChapterMark roman={roman} />
-          <h2 className="font-display text-[1.95rem] leading-tight tracking-[0.08em] text-[#efefef] uppercase sm:text-[2.5rem]">
+          <LunarChapterMark roman={roman} tone="light" />
+          <h2 className="font-display text-[1.95rem] leading-tight tracking-[0.08em] text-[#16141a] uppercase sm:text-[2.5rem]">
             Perguntas frequentes
           </h2>
         </Reveal>
 
+        {/* Parchment accordion with crisp graphite dividers and plum amethyst accents */}
         <Reveal delayMs={60}>
-          <div className="mt-10 divide-y divide-[#c9c9c9]/20 overflow-hidden rounded-[8px] border border-[#c9c9c9]/30 bg-[#080808] sm:mt-12">
+          <div className="mt-10 divide-y divide-[#2a2630]/20 border-y border-[#2a2630]/30 sm:mt-12">
             {items.map((item, index) => {
               const number = index + 1;
               const isOpen = openId === item.id;
@@ -76,7 +72,7 @@ export function FaqSection({
                   key={item.id}
                   id={`faq-item-${number}`}
                   className={`scroll-mt-24 transition-colors duration-300 ${
-                    isOpen ? "bg-white/[0.03]" : "bg-transparent"
+                    isOpen ? "bg-[#eae4d8]/65" : "bg-transparent"
                   }`}
                 >
                   <h3>
@@ -86,23 +82,23 @@ export function FaqSection({
                       aria-expanded={isOpen}
                       aria-controls={panelId}
                       onClick={() => setOpenId(isOpen ? null : item.id)}
-                      className="group flex w-full cursor-pointer touch-manipulation items-start justify-between gap-4 px-5 py-5.5 text-left transition-colors duration-200 hover:bg-white/[0.04] sm:px-7 sm:py-6"
+                      className="group flex min-h-14 w-full cursor-pointer touch-manipulation items-start justify-between gap-4 px-3 py-5 text-left transition-colors duration-200 hover:bg-[#eae4d8]/55 sm:px-5 sm:py-6"
                     >
-                      <span className="flex items-start gap-3.5 sm:gap-4">
-                        <span className="mt-1 shrink-0 font-label text-xs font-semibold tracking-[0.14em] text-[#cbbaf1] sm:text-sm">
+                      <span className="flex min-w-0 items-start gap-3.5 sm:gap-4">
+                        <span className="mt-1 shrink-0 font-label text-xs font-semibold tracking-[0.14em] text-[#664a91] sm:text-sm">
                           {String(number).padStart(2, "0")}
                         </span>
-                        <span className="font-display text-[1.28rem] leading-snug text-[#efefef] sm:text-[1.42rem]">
+                        <span className="min-w-0 font-display text-[1.24rem] leading-snug text-[#16141a] sm:text-[1.4rem]">
                           {item.question}
                         </span>
                       </span>
 
                       <span
                         aria-hidden="true"
-                        className={`mt-1 inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[6px] border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                        className={`mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           isOpen
-                            ? "rotate-45 border-[#b39de6]/70 bg-[#b39de6]/12 text-[#e6dcfa]"
-                            : "rotate-0 border-[#c9c9c9]/32 bg-[#0e0e0e] text-[#c9c9c9] group-hover:border-[#b39de6]/60 group-hover:text-[#efefef]"
+                            ? "rotate-45 border-[#664a91] bg-[#664a91] text-[#f3efe7]"
+                            : "rotate-0 border-[#2a2630]/35 bg-[#eae4d8] text-[#664a91] group-hover:border-[#664a91]"
                         }`}
                       >
                         <Plus className="h-4 w-4" />
@@ -124,12 +120,16 @@ export function FaqSection({
                   >
                     <div className="overflow-hidden">
                       <div
-                        className={`px-5 pt-1 pb-6 transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-7 sm:pb-7 ${
+                        className={`px-3 pt-1 pb-6 transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-5 sm:pb-7 ${
                           isOpen ? "translate-y-0" : "-translate-y-1.5"
                         }`}
                       >
-                        <div className="border-t border-[#c9c9c9]/16 pt-4.5 sm:pl-10">
-                          <RichMarkdownText content={item.answer} />
+                        <div className="border-t border-[#2a2630]/16 pt-4.5 sm:pl-10">
+                          <RichMarkdownText
+                            content={item.answer}
+                            tone="light"
+                            justifyDesktop
+                          />
                         </div>
                       </div>
                     </div>
@@ -140,34 +140,40 @@ export function FaqSection({
           </div>
         </Reveal>
 
-        {/* Editorial reminder plate */}
+        {/* Full-width parchment epigraph box (double rules, balanced full width, no empty half) */}
         {(reminderTitle || reminderParagraphs.length > 0) && (
-          <Reveal delayMs={75}>
-            <aside className="mt-9 rounded-[8px] border border-[#c9c9c9]/35 bg-[#0c0c0c] p-6 outline outline-1 -outline-offset-[6px] outline-[#c9c9c9]/12 sm:mt-11 sm:p-8">
-              <div className="flex items-center gap-2.5">
-                <span aria-hidden="true" className="text-xs text-[#b39de6]">
-                  ✦
-                </span>
-                <h3 className="font-label text-sm font-semibold tracking-[0.2em] text-[#efefef] uppercase">
-                  {reminderTitle}
-                </h3>
-              </div>
-              <div className="prose-book mt-4 max-w-[58ch] space-y-4">
-                {reminderParagraphs.map((paragraph, idx) => (
-                  <p
-                    key={idx}
-                    className="text-[1.125rem] leading-[1.76] text-[#d4d4d4] sm:text-[1.1875rem]"
-                  >
-                    {paragraph}
-                  </p>
-                ))}
+          <Reveal delayMs={70}>
+            <aside className="mt-12 rounded-[8px] border-x border-[#2a2630]/18 border-y-4 border-y-[#2a2630]/45 border-double bg-[#eae4d8] px-6 py-8 sm:mt-14 sm:px-10 sm:py-10">
+              <div className="mx-auto max-w-[68ch] text-center">
+                <div className="flex items-center justify-center gap-2.5">
+                  <span aria-hidden="true" className="text-xs text-[#664a91]">
+                    ✦
+                  </span>
+                  <h3 className="font-label text-sm font-semibold tracking-[0.2em] text-[#16141a] uppercase">
+                    {reminderTitle}
+                  </h3>
+                  <span aria-hidden="true" className="text-xs text-[#664a91]">
+                    ✦
+                  </span>
+                </div>
+
+                <div className="mt-5 space-y-4">
+                  {reminderParagraphs.map((paragraph, idx) => (
+                    <p
+                      key={idx}
+                      className="prose-book-desktop text-[1.125rem] leading-[1.74] text-[#26232b] sm:text-[1.1875rem]"
+                    >
+                      {paragraph}
+                    </p>
+                  ))}
+                </div>
               </div>
             </aside>
           </Reveal>
         )}
 
-        <Reveal className="mt-15 sm:mt-18">
-          <LeafyBranchDivider />
+        <Reveal className="mt-14 sm:mt-16">
+          <LeafyBranchDivider tone="light" />
         </Reveal>
       </div>
     </section>

@@ -5,7 +5,7 @@ type SvgProps = {
 };
 
 /**
- * Authorial MQ Monogram in pure aged & living silver.
+ * Authorial MQ Monogram in silver with restrained amethyst crescent tail.
  */
 export function MonogramMQ({ className = "h-10 w-10" }: SvgProps) {
   const uid = useId();
@@ -27,9 +27,9 @@ export function MonogramMQ({ className = "h-10 w-10" }: SvgProps) {
           y2="58"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0%" stopColor="#f2f2f2" />
-          <stop offset="50%" stopColor="#c9c9c9" />
-          <stop offset="100%" stopColor="#8c8c8c" />
+          <stop offset="0%" stopColor="#f1eef6" />
+          <stop offset="50%" stopColor="#c6c1ce" />
+          <stop offset="100%" stopColor="#8c8696" />
         </linearGradient>
       </defs>
       <circle
@@ -47,7 +47,6 @@ export function MonogramMQ({ className = "h-10 w-10" }: SvgProps) {
         strokeOpacity="0.38"
         strokeWidth="0.75"
       />
-      {/* Serif M nestled inside Q */}
       <path
         d="M20.2 39.2V21.5L30 33.4L39.8 21.5V39.2M18.2 39.2H22.6M37.4 39.2H41.8M18.6 21.5H22M38 21.5H41.4"
         stroke={`url(#${silverId})`}
@@ -55,28 +54,30 @@ export function MonogramMQ({ className = "h-10 w-10" }: SvgProps) {
         strokeLinecap="round"
         strokeLinejoin="round"
       />
-      {/* Crescent moon tail of Q with restrained amethyst sheen */}
       <path
         d="M38.8 46.8C43.4 51.6 51.2 51.3 55.2 46.2C51.2 48.2 46.2 46.9 43.7 43.3C42 44.8 40.5 45.9 38.8 46.8Z"
         fill="#b39de6"
       />
-      {/* 4-point star */}
       <path
         d="M50.5 11.5L51.7 15.1L55.3 16.3L51.7 17.5L50.5 21.1L49.3 17.5L45.7 16.3L49.3 15.1L50.5 11.5Z"
-        fill="#efefef"
+        fill="#f1eef6"
       />
     </svg>
   );
 }
 
 /**
- * Rich gothic/baroque silver oval portrait frame with symmetrical acanthus volutes,
- * crescent & 4-point star crown, beaded inner ring, and side filigree clasps.
+ * Heavy black baroque oval portrait frame engraved for the cream parchment Light Folio 1.
  */
-export function BaroqueOvalFrame({ className = "" }: SvgProps) {
+export function BaroqueOvalFrame({
+  className = "",
+  variant = "ink",
+}: SvgProps & { variant?: "ink" | "silver" }) {
   const uid = useId();
-  const silverId = `bof-s-${uid}`;
-  const silverSoftId = `bof-ss-${uid}`;
+  const mainId = `bof-m-${uid}`;
+  const isInk = variant === "ink";
+  const accent = isInk ? "#664a91" : "#b39de6";
+  const fillBg = isInk ? "#f3efe7" : "#08080a";
 
   return (
     <svg
@@ -87,291 +88,364 @@ export function BaroqueOvalFrame({ className = "" }: SvgProps) {
     >
       <defs>
         <linearGradient
-          id={silverId}
-          x1="36"
+          id={mainId}
+          x1="30"
           y1="20"
-          x2="344"
+          x2="350"
           y2="460"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0%" stopColor="#f2f2f2" />
-          <stop offset="32%" stopColor="#b8b8b8" />
-          <stop offset="65%" stopColor="#ebebeb" />
-          <stop offset="100%" stopColor="#858585" />
-        </linearGradient>
-        <linearGradient
-          id={silverSoftId}
-          x1="190"
-          y1="0"
-          x2="190"
-          y2="480"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0%" stopColor="#e4e4e4" />
-          <stop offset="50%" stopColor="#a6a6a6" />
-          <stop offset="100%" stopColor="#d8d8d8" />
+          {isInk ? (
+            <>
+              <stop offset="0%" stopColor="#16141a" />
+              <stop offset="45%" stopColor="#2e2936" />
+              <stop offset="75%" stopColor="#121016" />
+              <stop offset="100%" stopColor="#352f3d" />
+            </>
+          ) : (
+            <>
+              <stop offset="0%" stopColor="#f1eef6" />
+              <stop offset="50%" stopColor="#c6c1ce" />
+              <stop offset="100%" stopColor="#8d8799" />
+            </>
+          )}
         </linearGradient>
       </defs>
 
-      {/* Outer hairline oval */}
+      {/* Outer heavy engraved molding */}
       <ellipse
         cx="190"
         cy="240"
-        rx="161"
-        ry="203"
-        stroke={`url(#${silverSoftId})`}
-        strokeWidth="1"
-        strokeOpacity="0.58"
+        rx="163"
+        ry="205"
+        stroke={`url(#${mainId})`}
+        strokeWidth={isInk ? "2.4" : "1.2"}
+        strokeOpacity={isInk ? "0.78" : "0.6"}
       />
-      {/* Main engraved silver molding */}
+      {/* Sculptural primary baroque oval band */}
       <ellipse
         cx="190"
         cy="240"
-        rx="153"
-        ry="194"
-        stroke={`url(#${silverId})`}
-        strokeWidth="2.4"
+        rx="154"
+        ry="195"
+        stroke={`url(#${mainId})`}
+        strokeWidth={isInk ? "5.2" : "2.4"}
       />
-      {/* Secondary inner molding */}
+      {/* Inner recessed hairline */}
       <ellipse
         cx="190"
         cy="240"
-        rx="148"
-        ry="189"
-        stroke={`url(#${silverSoftId})`}
-        strokeWidth="0.85"
-        strokeOpacity="0.6"
-      />
-      {/* Delicate pearl/beaded inner border */}
-      <ellipse
-        cx="190"
-        cy="240"
-        rx="143.5"
-        ry="184.5"
-        stroke="#d8d8d8"
-        strokeWidth="1.2"
-        strokeDasharray="1.5 5"
-        strokeLinecap="round"
+        rx="147.5"
+        ry="188.5"
+        stroke={`url(#${mainId})`}
+        strokeWidth="1.15"
         strokeOpacity="0.72"
       />
+      {/* Pearl/beaded inner filigree */}
+      <ellipse
+        cx="190"
+        cy="240"
+        rx="143"
+        ry="184"
+        stroke={isInk ? "#2a2630" : "#e4e1ea"}
+        strokeWidth="1.5"
+        strokeDasharray="1.5 5.2"
+        strokeLinecap="round"
+        strokeOpacity="0.82"
+      />
 
-      {/* Top baroque crest, scrollwork volutes, crescent moon & star */}
+      {/* Heavy baroque crown crest, sweeping acanthus volutes & crescent */}
       <g
-        stroke={`url(#${silverId})`}
+        stroke={`url(#${mainId})`}
         strokeLinecap="round"
         strokeLinejoin="round"
       >
         <path
-          d="M190 22C177 35 160 40 138 38C151 48 166 51 178 46C183 44 187 41 190 36C193 41 197 44 202 46C214 51 229 48 242 38C220 40 203 35 190 22Z"
-          strokeWidth="1.45"
-          fill="#070707"
-        />
-        {/* Outer sweeping acanthus tendrils */}
-        <path
-          d="M138 38C118 39 101 49 88 66C106 57 123 55 142 58M124 44C116 36 105 35 98 42C94 46 97 52 103 51"
-          strokeWidth="1.15"
-          strokeOpacity="0.85"
+          d="M190 19C175 34 157 40 132 37C147 49 164 53 178 47C183 45 187 41 190 36C193 41 197 45 202 47C216 53 233 49 248 37C223 40 205 34 190 19Z"
+          strokeWidth={isInk ? "2.4" : "1.45"}
+          fill={fillBg}
         />
         <path
-          d="M242 38C262 39 279 49 292 66C274 57 257 55 238 58M256 44C264 36 275 35 282 42C286 46 283 52 277 51"
-          strokeWidth="1.15"
-          strokeOpacity="0.85"
+          d="M132 37C111 38 94 49 80 68C100 58 119 56 140 60M120 44C111 34 99 33 91 41C87 46 91 53 98 51"
+          strokeWidth={isInk ? "2.1" : "1.15"}
         />
-        {/* Crown arch */}
         <path
-          d="M156 32C166 21 178 16 190 14C202 16 214 21 224 32"
-          strokeWidth="0.95"
-          strokeOpacity="0.7"
+          d="M248 37C269 38 286 49 300 68C280 58 261 56 240 60M260 44C269 34 281 33 289 41C293 46 289 53 282 51"
+          strokeWidth={isInk ? "2.1" : "1.15"}
+        />
+        <path
+          d="M152 31C163 19 176 14 190 12C204 14 217 19 228 31"
+          strokeWidth={isInk ? "1.6" : "0.95"}
         />
       </g>
-      {/* Top 4-point star */}
+      {/* 4-point crown star */}
       <path
-        d="M190 4L191.9 10.1L198 12L191.9 13.9L190 20L188.1 13.9L182 12L188.1 10.1L190 4Z"
-        fill="#efefef"
+        d="M190 3L192.2 9.8L199 12L192.2 14.2L190 21L187.8 14.2L181 12L187.8 9.8L190 3Z"
+        fill={isInk ? "#16141a" : "#f1eef6"}
       />
-      {/* Small crescent inside top crest */}
+      {/* Amethyst crescent inside top crest */}
       <path
         d="M183.5 32.5C185.6 36.8 194.4 36.8 196.5 32.5C193 34.4 187 34.4 183.5 32.5Z"
-        fill="#e4e4e4"
+        fill={accent}
       />
 
-      {/* Bottom baroque symmetrical cartouche & volutes */}
+      {/* Heavy bottom baroque cartouche & volutes */}
       <g
-        stroke={`url(#${silverId})`}
+        stroke={`url(#${mainId})`}
         strokeLinecap="round"
         strokeLinejoin="round"
       >
         <path
-          d="M190 458C177 445 160 440 138 442C151 432 166 429 178 434C183 436 187 439 190 444C193 439 197 436 202 434C214 429 229 432 242 442C220 440 203 445 190 458Z"
-          strokeWidth="1.45"
-          fill="#070707"
+          d="M190 461C175 446 157 440 132 443C147 431 164 427 178 433C183 435 187 439 190 444C193 439 197 435 202 433C216 427 233 431 248 443C223 440 205 446 190 461Z"
+          strokeWidth={isInk ? "2.4" : "1.45"}
+          fill={fillBg}
         />
         <path
-          d="M138 442C118 441 101 431 88 414C106 423 123 425 142 422M124 436C116 444 105 445 98 438C94 434 97 428 103 429"
-          strokeWidth="1.15"
-          strokeOpacity="0.85"
+          d="M132 443C111 442 94 431 80 412C100 422 119 424 140 420M120 436C111 446 99 447 91 439C87 434 91 427 98 429"
+          strokeWidth={isInk ? "2.1" : "1.15"}
         />
         <path
-          d="M242 442C262 441 279 431 292 414C274 423 257 425 238 422M256 436C264 444 275 445 282 438C286 434 283 428 277 429"
-          strokeWidth="1.15"
-          strokeOpacity="0.85"
+          d="M248 443C269 442 286 431 300 412C280 422 261 424 240 420M260 436C269 446 281 447 289 439C293 434 289 427 282 429"
+          strokeWidth={isInk ? "2.1" : "1.15"}
         />
       </g>
-      <path
-        d="M190 461L192.4 466L190 471L187.6 466L190 461Z"
-        fill="#e4e4e4"
-      />
+      <path d="M190 462L193 467.5L190 473L187 467.5L190 462Z" fill={accent} />
 
-      {/* Left & right baroque filigree clasps */}
-      <g stroke={`url(#${silverId})`} strokeWidth="1.15" strokeLinecap="round">
-        <path d="M29 240C18 228 18 208 31 196M29 240C18 252 18 272 31 284M16 240H35" />
-        <path d="M24 222C15 224 12 232 16 240C12 248 15 256 24 258" strokeOpacity="0.7" />
-        <path d="M351 240C362 228 362 208 349 196M351 240C362 252 362 272 349 284M345 240H364" />
-        <path d="M356 222C365 224 368 232 364 240C368 248 365 256 356 258" strokeOpacity="0.7" />
+      {/* Left & right heavy baroque clasps */}
+      <g stroke={`url(#${mainId})`} strokeWidth={isInk ? "2" : "1.15"} strokeLinecap="round">
+        <path d="M27 240C15 227 15 207 29 194M27 240C15 253 15 273 29 286M14 240H34" />
+        <path d="M353 240C365 227 365 207 351 194M353 240C365 253 365 273 351 286M346 240H366" />
       </g>
-      <path d="M26 236L29.5 240L26 244L22.5 240L26 236Z" fill="#e4e4e4" />
-      <path d="M354 236L357.5 240L354 244L350.5 240L354 236Z" fill="#e4e4e4" />
+      <path d="M24 236L28 240L24 244L20 240L24 236Z" fill={accent} />
+      <path d="M356 236L360 240L356 244L352 240L356 236Z" fill={accent} />
     </svg>
   );
 }
 
 /**
- * Elaborate engraved Silver Triple Moon transition band bounded by classic double rules.
+ * Engraved graphite ritual dagger divider between Hero and Sobre (Light Folio 1).
  */
-export function TripleMoonDivider({ className = "w-full" }: SvgProps) {
+export function DaggerDivider({ className = "w-full" }: SvgProps) {
+  return (
+    <div
+      className={`pointer-events-none mx-auto flex max-w-4xl items-center justify-center gap-4 px-4 py-3 select-none sm:gap-6 ${className}`}
+      aria-hidden="true"
+    >
+      <span className="h-px flex-1 bg-gradient-to-r from-transparent via-[#857f8c]/55 to-[#2a2630]/75" />
+      <svg
+        viewBox="0 0 220 42"
+        fill="none"
+        className="h-9 w-44 max-w-full shrink-0 text-[#2a2630] sm:h-10 sm:w-52"
+      >
+        {/* Horizontal engraved ritual dagger */}
+        {/* Blade pointing right */}
+        <path
+          d="M92 21L206 21L192 16.5L92 16.5V21Z"
+          fill="#2a2630"
+          fillOpacity="0.88"
+        />
+        <path
+          d="M92 21L206 21L192 25.5L92 25.5V21Z"
+          fill="#595261"
+          fillOpacity="0.72"
+        />
+        <path d="M94 21H200" stroke="#f3efe7" strokeWidth="0.8" strokeOpacity="0.6" />
+        {/* Engraved crossguard */}
+        <path
+          d="M90 6C87 12 87 16 88 21C87 26 87 30 90 36C93 30 94 26 94 21C94 16 93 12 90 6Z"
+          fill="#16141a"
+        />
+        <path
+          d="M90 8C83 11 79 15 79 21C79 27 83 31 90 34"
+          stroke="#2a2630"
+          strokeWidth="1.2"
+          strokeLinecap="round"
+        />
+        {/* Grip with diagonal leather binding */}
+        <rect x="44" y="18" width="43" height="6" rx="1.5" fill="#2a2630" />
+        <path
+          d="M52 18L56 24M61 18L65 24M70 18L74 24M79 18L83 24"
+          stroke="#f3efe7"
+          strokeOpacity="0.45"
+          strokeWidth="0.9"
+        />
+        {/* Pommel crescent + amethyst stone */}
+        <circle cx="34" cy="21" r="7" stroke="#16141a" strokeWidth="1.6" fill="#eae4d8" />
+        <circle cx="34" cy="21" r="2.6" fill="#664a91" />
+        <path
+          d="M22 15C18 17 16 19 16 21C16 23 18 25 22 27C19.8 25 19 23 19 21C19 19 19.8 17 22 15Z"
+          fill="#2a2630"
+        />
+        {/* Delicate stars above & below crossguard */}
+        <path d="M90 1L90.8 3.2L93 4L90.8 4.8L90 7L89.2 4.8L87 4L89.2 3.2L90 1Z" fill="#664a91" />
+        <path d="M90 35L90.8 37.2L93 38L90.8 38.8L90 41L89.2 38.8L87 38L89.2 37.2L90 35Z" fill="#664a91" />
+      </svg>
+      <span className="h-px flex-1 bg-gradient-to-l from-transparent via-[#857f8c]/55 to-[#2a2630]/75" />
+    </div>
+  );
+}
+
+/**
+ * Engraved Triple Moon divider (supports dark ink on cream parchment & silver on dark linen).
+ */
+export function TripleMoonDivider({
+  className = "w-full",
+  variant = "ink",
+}: SvgProps & { variant?: "ink" | "silver" }) {
   const uid = useId();
-  const silverId = `tm-s-${uid}`;
-  const fullMoonId = `tm-f-${uid}`;
+  const mainId = `tm-m-${uid}`;
+  const fullId = `tm-f-${uid}`;
+  const isInk = variant === "ink";
 
   return (
     <div
-      className={`pointer-events-none select-none border-y-4 border-double border-[#c9c9c9]/30 bg-[#070707]/60 py-5 sm:py-6 ${className}`}
+      className={`pointer-events-none select-none py-6 sm:py-8 ${className}`}
       aria-hidden="true"
     >
       <div className="mx-auto flex max-w-5xl items-center justify-center gap-4 px-4 sm:gap-7">
         <div className="flex flex-1 flex-col gap-[3px]">
-          <div className="h-px w-full bg-gradient-to-r from-transparent via-[#c9c9c9]/45 to-[#e4e4e4]/80" />
-          <div className="h-px w-full bg-gradient-to-r from-transparent via-[#c9c9c9]/20 to-[#c9c9c9]/35" />
+          <div
+            className={`h-px w-full ${
+              isInk
+                ? "bg-gradient-to-r from-transparent via-[#857f8c]/60 to-[#2a2630]/80"
+                : "bg-gradient-to-r from-transparent via-[#c6c1ce]/40 to-[#e4e1ea]/75"
+            }`}
+          />
+          <div
+            className={`h-px w-full ${
+              isInk
+                ? "bg-gradient-to-r from-transparent via-[#857f8c]/25 to-[#2a2630]/35"
+                : "bg-gradient-to-r from-transparent via-[#c6c1ce]/20 to-[#c6c1ce]/35"
+            }`}
+          />
         </div>
 
         <svg
           viewBox="0 0 260 76"
           fill="none"
-          className="h-14 w-48 shrink-0 sm:h-16 sm:w-60"
+          className="h-14 w-48 max-w-full shrink-0 sm:h-16 sm:w-60"
         >
           <defs>
             <linearGradient
-              id={silverId}
+              id={mainId}
               x1="20"
               y1="10"
               x2="240"
               y2="66"
               gradientUnits="userSpaceOnUse"
             >
-              <stop offset="0%" stopColor="#949494" />
-              <stop offset="30%" stopColor="#efefef" />
-              <stop offset="55%" stopColor="#c4c4c4" />
-              <stop offset="80%" stopColor="#e8e8e8" />
-              <stop offset="100%" stopColor="#8c8c8c" />
+              {isInk ? (
+                <>
+                  <stop offset="0%" stopColor="#3a3542" />
+                  <stop offset="50%" stopColor="#16141a" />
+                  <stop offset="100%" stopColor="#3a3542" />
+                </>
+              ) : (
+                <>
+                  <stop offset="0%" stopColor="#9d96a8" />
+                  <stop offset="50%" stopColor="#f1eef6" />
+                  <stop offset="100%" stopColor="#9d96a8" />
+                </>
+              )}
             </linearGradient>
-            <radialGradient id={fullMoonId} cx="42%" cy="38%" r="60%">
-              <stop offset="0%" stopColor="#f5f5f5" />
-              <stop offset="58%" stopColor="#cbcbcb" />
-              <stop offset="100%" stopColor="#7a7a7a" />
+            <radialGradient id={fullId} cx="42%" cy="38%" r="60%">
+              {isInk ? (
+                <>
+                  <stop offset="0%" stopColor="#3c3747" />
+                  <stop offset="65%" stopColor="#1f1c25" />
+                  <stop offset="100%" stopColor="#121016" />
+                </>
+              ) : (
+                <>
+                  <stop offset="0%" stopColor="#f5f3fa" />
+                  <stop offset="60%" stopColor="#c6c1ce" />
+                  <stop offset="100%" stopColor="#7a7485" />
+                </>
+              )}
             </radialGradient>
           </defs>
 
-          {/* Subtle baroque flanking arabesques */}
           <path
             d="M14 38C24 28 36 26 48 30M14 38C24 48 36 50 48 46M246 38C236 28 224 26 212 30M246 38C236 48 224 50 212 46"
-            stroke={`url(#${silverId})`}
-            strokeWidth="0.95"
-            strokeOpacity="0.7"
+            stroke={`url(#${mainId})`}
+            strokeWidth="1.05"
+            strokeOpacity="0.72"
             strokeLinecap="round"
           />
 
-          {/* Waxing crescent (left) */}
+          {/* Waxing crescent */}
           <path
             d="M84 15C69 18 59 27 59 38C59 49 69 58 84 61C76 55 72 47 72 38C72 29 76 21 84 15Z"
-            fill={`url(#${silverId})`}
-          />
-          <path
-            d="M80 19C70 23 65 30 65 38C65 46 70 53 80 57"
-            stroke="#050505"
-            strokeOpacity="0.35"
-            strokeWidth="0.85"
+            fill={`url(#${mainId})`}
           />
 
-          {/* Central Full Moon with filigree halo rings & engraved texture */}
+          {/* Central Full Moon with engraved concentric rings */}
           <circle
             cx="130"
             cy="38"
             r="31"
-            stroke={`url(#${silverId})`}
-            strokeOpacity="0.35"
-            strokeWidth="0.8"
+            stroke={`url(#${mainId})`}
+            strokeOpacity="0.4"
+            strokeWidth="0.9"
           />
           <circle
             cx="130"
             cy="38"
             r="27"
-            stroke={`url(#${silverId})`}
-            strokeOpacity="0.58"
-            strokeWidth="0.9"
+            stroke={`url(#${mainId})`}
+            strokeOpacity="0.65"
+            strokeWidth="1"
             strokeDasharray="2 3.5"
           />
-          <circle cx="130" cy="38" r="21" fill={`url(#${fullMoonId})`} />
+          <circle cx="130" cy="38" r="21" fill={`url(#${fullId})`} />
           <circle
             cx="130"
             cy="38"
-            r="17.5"
-            stroke="#050505"
-            strokeOpacity="0.28"
-            strokeWidth="0.8"
-          />
-          {/* Engraved lunar arcs & central compass star */}
-          <path
-            d="M120 31C123 27 129 26 134 29M124 46C129 49 136 47 139 42"
-            stroke="#050505"
-            strokeOpacity="0.24"
+            r="17.2"
+            stroke={isInk ? "#f3efe7" : "#08080a"}
+            strokeOpacity="0.32"
             strokeWidth="0.85"
-            strokeLinecap="round"
           />
           <path
             d="M130 25L131.9 35.1L142 38L131.9 40.9L130 51L128.1 40.9L118 38L128.1 35.1L130 25Z"
-            fill="#080808"
-            fillOpacity="0.32"
+            fill={isInk ? "#f3efe7" : "#08080a"}
+            fillOpacity={isInk ? "0.42" : "0.32"}
           />
-          {/* Cardinal micro-stars around central halo */}
-          <circle cx="130" cy="7" r="1.4" fill="#e4e4e4" />
-          <circle cx="130" cy="69" r="1.4" fill="#e4e4e4" />
+          <circle cx="130" cy="7" r="1.5" fill={isInk ? "#2a2630" : "#e4e1ea"} />
+          <circle cx="130" cy="69" r="1.5" fill={isInk ? "#2a2630" : "#e4e1ea"} />
 
-          {/* Waning crescent (right) */}
+          {/* Waning crescent */}
           <path
             d="M176 15C191 18 201 27 201 38C201 49 191 58 176 61C184 55 188 47 188 38C188 29 184 21 176 15Z"
-            fill={`url(#${silverId})`}
-          />
-          <path
-            d="M180 19C190 23 195 30 195 38C195 46 190 53 180 57"
-            stroke="#050505"
-            strokeOpacity="0.35"
-            strokeWidth="0.85"
+            fill={`url(#${mainId})`}
           />
 
-          {/* 4-point flanking stars with subtle amethyst accent */}
+          {/* Amethyst flanking 4-point stars */}
           <path
             d="M36 32L37.4 36.6L42 38L37.4 39.4L36 44L34.6 39.4L30 38L34.6 36.6L36 32Z"
-            fill="#b39de6"
+            fill={isInk ? "#664a91" : "#b39de6"}
           />
           <path
             d="M224 32L225.4 36.6L230 38L225.4 39.4L224 44L222.6 39.4L218 38L222.6 36.6L224 32Z"
-            fill="#b39de6"
+            fill={isInk ? "#664a91" : "#b39de6"}
           />
         </svg>
 
         <div className="flex flex-1 flex-col gap-[3px]">
-          <div className="h-px w-full bg-gradient-to-l from-transparent via-[#c9c9c9]/45 to-[#e4e4e4]/80" />
-          <div className="h-px w-full bg-gradient-to-l from-transparent via-[#c9c9c9]/20 to-[#c9c9c9]/35" />
+          <div
+            className={`h-px w-full ${
+              isInk
+                ? "bg-gradient-to-l from-transparent via-[#857f8c]/60 to-[#2a2630]/80"
+                : "bg-gradient-to-l from-transparent via-[#c6c1ce]/40 to-[#e4e1ea]/75"
+            }`}
+          />
+          <div
+            className={`h-px w-full ${
+              isInk
+                ? "bg-gradient-to-l from-transparent via-[#857f8c]/25 to-[#2a2630]/35"
+                : "bg-gradient-to-l from-transparent via-[#c6c1ce]/20 to-[#c6c1ce]/35"
+            }`}
+          />
         </div>
       </div>
     </div>
@@ -379,20 +453,52 @@ export function TripleMoonDivider({ className = "w-full" }: SvgProps) {
 }
 
 /**
- * Asymmetric botanical silver leafy branch divider (organic curved sprig, pure silver).
+ * Bookbinding double rule marking each of the 3 transitions between Light & Dark folios.
+ */
+export function FolioBindingDivider({
+  direction,
+}: {
+  direction: "light-to-dark" | "dark-to-light";
+}) {
+  return (
+    <div
+      aria-hidden="true"
+      className="pointer-events-none relative w-full select-none"
+    >
+      <div
+        className={`h-1 w-full ${
+          direction === "light-to-dark" ? "bg-[#2a2630]/80" : "bg-[#17151f]"
+        }`}
+      />
+      <div className="h-[3px] w-full bg-[#664a91]/35" />
+      <div
+        className={`h-px w-full ${
+          direction === "light-to-dark"
+            ? "bg-[rgba(215,211,222,0.32)]"
+            : "bg-[#2a2630]/50"
+        }`}
+      />
+    </div>
+  );
+}
+
+/**
+ * Asymmetric botanical leafy branch divider (supports light & dark folios).
  */
 export function LeafyBranchDivider({
   className = "",
   compact = false,
-}: SvgProps & { compact?: boolean }) {
+  tone = "dark",
+}: SvgProps & { compact?: boolean; tone?: "light" | "dark" }) {
   const uid = useId();
   const gradId = `lb-${uid}`;
+  const isLight = tone === "light";
 
   return (
     <svg
       viewBox="0 0 240 32"
       fill="none"
-      className={`pointer-events-none mx-auto select-none ${
+      className={`pointer-events-none mx-auto max-w-full select-none ${
         compact ? "h-5 w-32" : "h-7 w-52 sm:w-64"
       } ${className}`}
       aria-hidden="true"
@@ -406,107 +512,109 @@ export function LeafyBranchDivider({
           y2="16"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0%" stopColor="#c9c9c9" stopOpacity="0.2" />
-          <stop offset="45%" stopColor="#efefef" stopOpacity="0.92" />
-          <stop offset="100%" stopColor="#c9c9c9" stopOpacity="0.25" />
+          {isLight ? (
+            <>
+              <stop offset="0%" stopColor="#595261" stopOpacity="0.25" />
+              <stop offset="45%" stopColor="#2a2630" stopOpacity="0.92" />
+              <stop offset="100%" stopColor="#595261" stopOpacity="0.25" />
+            </>
+          ) : (
+            <>
+              <stop offset="0%" stopColor="#c6c1ce" stopOpacity="0.2" />
+              <stop offset="45%" stopColor="#f1eef6" stopOpacity="0.92" />
+              <stop offset="100%" stopColor="#c6c1ce" stopOpacity="0.25" />
+            </>
+          )}
         </linearGradient>
       </defs>
 
-      {/* Organic subtly arched asymmetrical stem */}
       <path
         d="M16 18C62 21 104 12 146 14C178 15.5 204 18 226 13"
         stroke={`url(#${gradId})`}
         strokeWidth="1.05"
         strokeLinecap="round"
       />
-      {/* Alternating botanical leaves along the curved sprig */}
-      <path
-        d="M48 18.5C42 12 34 10 27 12C33 16 40 18.5 48 18.5Z"
-        fill={`url(#${gradId})`}
-        fillOpacity="0.72"
-      />
-      <path
-        d="M70 18C63 24 55 26 48 24C55 20 62 18 70 18Z"
-        fill={`url(#${gradId})`}
-        fillOpacity="0.76"
-      />
-      <path
-        d="M96 15.5C88 8 79 6 71 8.5C79 13 87 15.5 96 15.5Z"
-        fill={`url(#${gradId})`}
-        fillOpacity="0.82"
-      />
-      <path
-        d="M118 14.5C112 22 103 25 95 23C103 18.5 110 15.5 118 14.5Z"
-        fill={`url(#${gradId})`}
-        fillOpacity="0.85"
-      />
-      <path
-        d="M144 14C138 7 129 5.5 121 7.5C129 11.5 136 14 144 14Z"
-        fill={`url(#${gradId})`}
-        fillOpacity="0.84"
-      />
-      <path
-        d="M166 15C160 22 152 24.5 144 23C152 19 158 16 166 15Z"
-        fill={`url(#${gradId})`}
-        fillOpacity="0.78"
-      />
-      <path
-        d="M190 15.5C184 9.5 177 8 170 9.8C176 13 183 15 190 15.5Z"
-        fill={`url(#${gradId})`}
-        fillOpacity="0.72"
-      />
-      <path
-        d="M210 15.2C205 20.5 199 22 192 20.8C198 17.8 204 16 210 15.2Z"
-        fill={`url(#${gradId})`}
-        fillOpacity="0.65"
-      />
-      {/* Tiny silver & amethyst botanical buds */}
-      <circle cx="84" cy="11.5" r="1.35" fill="#e4e4e4" />
-      <circle cx="132" cy="19.5" r="1.6" fill="#b39de6" />
-      <circle cx="178" cy="12" r="1.25" fill="#e4e4e4" />
-      <path
-        d="M226 13C229 10 232 9 235 10C232 12.5 229 13.5 226 13Z"
-        fill="#d4d4d4"
-        fillOpacity="0.68"
-      />
+      <path d="M48 18.5C42 12 34 10 27 12C33 16 40 18.5 48 18.5Z" fill={`url(#${gradId})`} fillOpacity="0.72" />
+      <path d="M70 18C63 24 55 26 48 24C55 20 62 18 70 18Z" fill={`url(#${gradId})`} fillOpacity="0.76" />
+      <path d="M96 15.5C88 8 79 6 71 8.5C79 13 87 15.5 96 15.5Z" fill={`url(#${gradId})`} fillOpacity="0.82" />
+      <path d="M118 14.5C112 22 103 25 95 23C103 18.5 110 15.5 118 14.5Z" fill={`url(#${gradId})`} fillOpacity="0.85" />
+      <path d="M144 14C138 7 129 5.5 121 7.5C129 11.5 136 14 144 14Z" fill={`url(#${gradId})`} fillOpacity="0.84" />
+      <path d="M166 15C160 22 152 24.5 144 23C152 19 158 16 166 15Z" fill={`url(#${gradId})`} fillOpacity="0.78" />
+      <path d="M190 15.5C184 9.5 177 8 170 9.8C176 13 183 15 190 15.5Z" fill={`url(#${gradId})`} fillOpacity="0.72" />
+      <path d="M210 15.2C205 20.5 199 22 192 20.8C198 17.8 204 16 210 15.2Z" fill={`url(#${gradId})`} fillOpacity="0.65" />
+      <circle cx="84" cy="11.5" r="1.35" fill={isLight ? "#2a2630" : "#e4e1ea"} />
+      <circle cx="132" cy="19.5" r="1.6" fill={isLight ? "#664a91" : "#b39de6"} />
+      <circle cx="178" cy="12" r="1.25" fill={isLight ? "#2a2630" : "#e4e1ea"} />
     </svg>
   );
 }
 
 /**
- * Engraved chapter numeral in amethyst flanked by fine silver rules.
+ * Engraved chapter Roman numeral mark calibrated for Light and Dark folios.
  */
-export function LunarChapterMark({ roman }: { roman: string }) {
+export function LunarChapterMark({
+  roman,
+  tone = "dark",
+}: {
+  roman: string;
+  tone?: "light" | "dark";
+}) {
+  const isLight = tone === "light";
+
   return (
     <div className="pointer-events-none mb-4 flex items-center justify-center gap-4 select-none">
       <div className="flex items-center gap-2">
-        <span className="block h-px w-10 bg-gradient-to-r from-transparent to-[#c9c9c9]/65 sm:w-14" />
-        <span className="text-[9px] text-[#b39de6]" aria-hidden="true">
+        <span
+          className={`block h-px w-10 sm:w-14 ${
+            isLight
+              ? "bg-gradient-to-r from-transparent to-[#2a2630]/65"
+              : "bg-gradient-to-r from-transparent to-[#c6c1ce]/65"
+          }`}
+        />
+        <span
+          className={`text-[9px] ${isLight ? "text-[#664a91]" : "text-[#b39de6]"}`}
+          aria-hidden="true"
+        >
           ✦
         </span>
       </div>
-      <span className="pl-[0.34em] font-label text-xs font-medium tracking-[0.34em] text-[#cbbaf1] uppercase sm:text-sm">
+      <span
+        className={`pl-[0.34em] font-label text-xs font-semibold tracking-[0.34em] uppercase sm:text-sm ${
+          isLight ? "text-[#664a91]" : "text-[#b39de6]"
+        }`}
+      >
         {roman}
       </span>
       <div className="flex items-center gap-2">
-        <span className="text-[9px] text-[#b39de6]" aria-hidden="true">
+        <span
+          className={`text-[9px] ${isLight ? "text-[#664a91]" : "text-[#b39de6]"}`}
+          aria-hidden="true"
+        >
           ✦
         </span>
-        <span className="block h-px w-10 bg-gradient-to-l from-transparent to-[#c9c9c9]/65 sm:w-14" />
+        <span
+          className={`block h-px w-10 sm:w-14 ${
+            isLight
+              ? "bg-gradient-to-l from-transparent to-[#2a2630]/65"
+              : "bg-gradient-to-l from-transparent to-[#c6c1ce]/65"
+          }`}
+        />
       </div>
     </div>
   );
 }
 
 /**
- * Pure silver baroque corner ornament (zero purple).
+ * Baroque engraving corner piece (supports Light & Dark folios).
  */
 export function BaroqueCorner({
   position,
   size = "md",
+  tone = "dark",
 }: {
   position: "tl" | "tr" | "bl" | "br";
   size?: "sm" | "md";
+  tone?: "light" | "dark";
 }) {
   const posClasses: Record<"tl" | "tr" | "bl" | "br", string> = {
     tl: "top-2 left-2",
@@ -514,14 +622,17 @@ export function BaroqueCorner({
     bl: "bottom-2 left-2 -scale-y-100",
     br: "bottom-2 right-2 -scale-x-100 -scale-y-100",
   };
+  const isLight = tone === "light";
 
   return (
     <svg
       viewBox="0 0 52 52"
       fill="none"
-      className={`pointer-events-none absolute select-none text-[#c9c9c9]/80 ${
-        size === "sm" ? "h-8 w-8" : "h-11 w-11 sm:h-14 sm:w-14"
-      } ${posClasses[position]}`}
+      className={`pointer-events-none absolute select-none ${
+        isLight ? "text-[#2a2630]/55" : "text-[#c6c1ce]/75"
+      } ${size === "sm" ? "h-8 w-8" : "h-11 w-11 sm:h-13 sm:w-13"} ${
+        posClasses[position]
+      }`}
       aria-hidden="true"
     >
       <path d="M2 50V10C2 5.6 5.6 2 10 2H50" stroke="currentColor" strokeWidth="1.25" />
@@ -540,7 +651,7 @@ export function BaroqueCorner({
       />
       <path
         d="M11 8.5L13.5 11L11 13.5L8.5 11L11 8.5Z"
-        fill="#b39de6"
+        fill={isLight ? "#664a91" : "#b39de6"}
       />
     </svg>
   );
@@ -549,12 +660,12 @@ export function BaroqueCorner({
 /**
  * Top & bottom centered silver filigree crest for Consultations vertical plates.
  */
-export function PlateCrest({ className = "h-4 w-28" }: SvgProps) {
+export function PlateCrest({ className = "h-3.5 w-28" }: SvgProps) {
   return (
     <svg
       viewBox="0 0 120 18"
       fill="none"
-      className={`pointer-events-none mx-auto select-none text-[#c9c9c9]/75 ${className}`}
+      className={`pointer-events-none mx-auto max-w-full select-none text-[#c6c1ce]/75 ${className}`}
       aria-hidden="true"
     >
       <path
@@ -569,122 +680,135 @@ export function PlateCrest({ className = "h-4 w-28" }: SvgProps) {
         strokeWidth="0.9"
         strokeOpacity="0.78"
       />
-      <path d="M60 4L62.5 9L60 14L57.5 9L60 4Z" fill="#e4e4e4" />
+      <path d="M60 4L62.5 9L60 14L57.5 9L60 4Z" fill="#e4e1ea" />
     </svg>
   );
 }
 
 /**
- * Monochrome nocturnal woodcut engraving for Jogo Anual 2027:
- * mountains with diagonal etching, pine silhouettes, crescent moon, and stars (opacity 0.14).
+ * Dedicated nocturnal woodcut engraving panel for Jogo Anual 2027:
+ * etched mountains, pine forest silhouettes, crescent moon, celestial rings & stars.
+ * Designed as a crisp framed illustration (side panel on desktop, top band on mobile).
  */
 export function AnnualNightEngraving({ className = "" }: SvgProps) {
   return (
     <svg
-      viewBox="0 0 900 440"
+      viewBox="0 0 460 280"
       fill="none"
       preserveAspectRatio="xMidYMax slice"
-      className={`pointer-events-none absolute inset-0 h-full w-full select-none opacity-[0.14] ${className}`}
+      className={`pointer-events-none h-full w-full select-none ${className}`}
       aria-hidden="true"
     >
-      {/* Celestial woodcut arcs */}
+      {/* Subtle night sky hatching lines */}
+      <g stroke="#d7d3de" strokeOpacity="0.06" strokeWidth="0.7">
+        <path d="M0 32H460M0 56H460M0 80H460M0 104H460M0 128H460M0 152H460" />
+      </g>
+
+      {/* Celestial astrolabe arcs */}
       <circle
-        cx="450"
-        cy="170"
-        r="158"
-        stroke="#e4e4e4"
-        strokeOpacity="0.45"
+        cx="230"
+        cy="108"
+        r="92"
+        stroke="#e4e1ea"
+        strokeOpacity="0.18"
         strokeWidth="0.9"
-        strokeDasharray="3 6"
+        strokeDasharray="3 5"
       />
       <circle
-        cx="450"
-        cy="170"
-        r="238"
-        stroke="#c9c9c9"
-        strokeOpacity="0.35"
-        strokeWidth="0.8"
+        cx="230"
+        cy="108"
+        r="128"
+        stroke="#b39de6"
+        strokeOpacity="0.16"
+        strokeWidth="0.85"
       />
 
-      {/* Crescent moon upper right */}
+      {/* Luminous engraved crescent moon (fully framed on both mobile band & desktop panel) */}
       <path
-        d="M736 58C716 63 702 80 704 100C706 120 723 134 743 132C729 125 721 111 722 96C723 81 729 68 736 58Z"
-        fill="#efefef"
-        fillOpacity="0.85"
+        d="M250 42C228 47 214 67 218 89C221 111 241 124 263 121C247 114 237 98 238 81C239 64 243 51 250 42Z"
+        fill="#e4e1ea"
+        fillOpacity="0.9"
+      />
+      <path
+        d="M245 49C229 56 222 72 224 89C227 104 239 114 253 117"
+        stroke="#08080a"
+        strokeOpacity="0.35"
+        strokeWidth="1"
       />
 
-      {/* Constellation lines & 4-point woodcut stars */}
-      <g stroke="#d4d4d4" strokeOpacity="0.45" strokeWidth="0.7">
-        <path d="M126 88L188 124L250 98L298 144" />
-        <path d="M614 114L664 86L716 108" />
+      {/* Constellation threads & 4-point woodcut stars */}
+      <g stroke="#c6c1ce" strokeOpacity="0.3" strokeWidth="0.75">
+        <path d="M72 64L118 90L162 72" />
+        <path d="M308 82L350 58L394 86" />
       </g>
       {[
-        [126, 88],
-        [250, 98],
-        [450, 44],
-        [664, 86],
-        [790, 140],
-      ].map(([x, y], i) => (
-        <path
-          key={i}
-          d={`M${x} ${y - 6}L${x + 1.5} ${y - 1.5}L${x + 6} ${y}L${x + 1.5} ${y + 1.5}L${x} ${y + 6}L${x - 1.5} ${y + 1.5}L${x - 6} ${y}L${x - 1.5} ${y - 1.5}Z`}
-          fill="#efefef"
-        />
-      ))}
+        [72, 64, "#e4e1ea"],
+        [162, 72, "#b39de6"],
+        [350, 58, "#e4e1ea"],
+        [394, 86, "#b39de6"],
+        [136, 46, "#e4e1ea"],
+        [314, 114, "#e4e1ea"],
+      ].map(([x, y, fill], i) => {
+        const nx = Number(x);
+        const ny = Number(y);
+        return (
+          <path
+            key={i}
+            d={`M${nx} ${ny - 6}L${nx + 1.5} ${ny - 1.5}L${nx + 6} ${ny}L${nx + 1.5} ${ny + 1.5}L${nx} ${ny + 6}L${nx - 1.5} ${ny + 1.5}L${nx - 6} ${ny}L${nx - 1.5} ${ny - 1.5}Z`}
+            fill={String(fill)}
+            fillOpacity="0.84"
+          />
+        );
+      })}
       {[
-        [188, 124, 1.8],
-        [298, 144, 1.5],
-        [364, 72, 1.6],
-        [540, 68, 2],
-        [614, 114, 1.7],
-        [96, 166, 1.5],
+        [118, 90, 1.8],
+        [308, 82, 1.7],
+        [184, 116, 1.5],
+        [92, 122, 1.6],
+        [378, 126, 1.5],
       ].map(([cx, cy, r], i) => (
-        <circle key={i} cx={cx} cy={cy} r={r} fill="#e4e4e4" />
+        <circle key={i} cx={cx} cy={cy} r={r} fill="#d7d3de" fillOpacity="0.65" />
       ))}
 
-      {/* Far mountain ridge */}
+      {/* Back mountain range with diagonal woodcut hatching */}
       <path
-        d="M0 368L130 256L242 312L386 220L522 302L656 238L784 306L900 250V440H0V368Z"
-        fill="#d4d4d4"
-        fillOpacity="0.16"
-        stroke="#e4e4e4"
-        strokeOpacity="0.65"
-        strokeWidth="1.1"
+        d="M0 226L86 146L164 188L244 132L326 186L402 142L460 182V280H0V226Z"
+        fill="#17151f"
+        stroke="#c6c1ce"
+        strokeOpacity="0.58"
+        strokeWidth="1.2"
       />
-      {/* Woodcut diagonal hatching on far mountain slopes */}
-      <g stroke="#e4e4e4" strokeOpacity="0.4" strokeWidth="0.85">
-        <path d="M130 256L108 338M146 270L128 342M386 220L352 332M404 234L374 336M420 246L396 338M656 238L624 336M674 252L648 340" />
+      <g stroke="#c6c1ce" strokeOpacity="0.34" strokeWidth="0.9">
+        <path d="M86 146L66 206M98 156L80 210M110 166L94 212M244 132L218 206M258 144L236 208M272 154L254 210M402 142L378 208M416 152L396 210" />
       </g>
 
       {/* Foreground mountain ridge */}
       <path
-        d="M0 398L164 306L308 358L458 282L616 352L764 294L900 356V440H0V398Z"
-        fill="#050505"
-        fillOpacity="0.72"
-        stroke="#e4e4e4"
-        strokeOpacity="0.75"
-        strokeWidth="1.1"
+        d="M0 248L112 184L216 226L324 176L460 230V280H0V248Z"
+        fill="#0b0a0f"
+        stroke="#e4e1ea"
+        strokeOpacity="0.65"
+        strokeWidth="1.25"
       />
 
-      {/* Silhouetted pine trees along lower woodcut ridge */}
-      <g fill="#e4e4e4" fillOpacity="0.58">
+      {/* Silhouetted pine forest along lower ridge */}
+      <g fill="#d7d3de" fillOpacity="0.74">
         {[
-          [58, 390, 1],
-          [86, 376, 1.2],
-          [116, 384, 0.9],
-          [214, 372, 1.1],
-          [242, 380, 0.85],
-          [328, 382, 1],
-          [582, 378, 1.05],
-          [614, 386, 0.9],
-          [706, 368, 1.15],
-          [738, 378, 0.95],
-          [818, 376, 1.15],
-          [852, 388, 0.9],
+          [32, 250, 0.85],
+          [58, 240, 1.05],
+          [86, 248, 0.78],
+          [138, 242, 0.96],
+          [166, 252, 0.74],
+          [246, 248, 0.86],
+          [278, 238, 1.05],
+          [310, 248, 0.84],
+          [364, 240, 1.0],
+          [396, 248, 0.86],
+          [428, 244, 0.95],
         ].map(([x, y, s], idx) => (
           <path
             key={idx}
-            d={`M${x} ${y - 26 * s}L${x - 8 * s} ${y - 10 * s}H${x - 4 * s}L${x - 11 * s} ${y + 4 * s}H${x - 6 * s}L${x - 13 * s} ${y + 18 * s}H${x + 13 * s}L${x + 6 * s} ${y + 4 * s}H${x + 11 * s}L${x + 4 * s} ${y - 10 * s}H${x + 8 * s}Z`}
+            d={`M${x} ${y - 26 * s}L${x - 7.5 * s} ${y - 9 * s}H${x - 3.8 * s}L${x - 10.5 * s} ${y + 5 * s}H${x - 5.5 * s}L${x - 12.5 * s} ${y + 18 * s}H${x + 12.5 * s}L${x + 5.5 * s} ${y + 5 * s}H${x + 10.5 * s}L${x + 3.8 * s} ${y - 9 * s}H${x + 7.5 * s}Z`}
           />
         ))}
       </g>
@@ -693,8 +817,7 @@ export function AnnualNightEngraving({ className = "" }: SvgProps) {
 }
 
 /**
- * Grimoire wax-seal / ornate antique padlock icon in silver.
- * Permitted amethyst point #2: restrained amethyst gem at the exact center of the seal.
+ * Grimoire wax-seal / ornate antique silver padlock with amethyst wax gem.
  */
 export function GrimoireSealIcon({ className = "h-14 w-14" }: SvgProps) {
   return (
@@ -704,12 +827,11 @@ export function GrimoireSealIcon({ className = "h-14 w-14" }: SvgProps) {
       className={`pointer-events-none select-none ${className}`}
       aria-hidden="true"
     >
-      {/* Outer wax-seal scalloped ring */}
       <circle
         cx="30"
         cy="30"
         r="27"
-        stroke="#c9c9c9"
+        stroke="#c6c1ce"
         strokeOpacity="0.34"
         strokeWidth="1"
         strokeDasharray="2 3"
@@ -718,38 +840,29 @@ export function GrimoireSealIcon({ className = "h-14 w-14" }: SvgProps) {
         cx="30"
         cy="30"
         r="22.5"
-        fill="#0b0b0b"
-        stroke="#c9c9c9"
-        strokeOpacity="0.62"
+        fill="#17151f"
+        stroke="#8a6ec4"
+        strokeOpacity="0.65"
         strokeWidth="1.25"
       />
-      {/* Antique silver shackle */}
       <path
         d="M23.5 27V22C23.5 18.4 26.4 15.5 30 15.5C33.6 15.5 36.5 18.4 36.5 22V27"
-        stroke="#e4e4e4"
+        stroke="#e4e1ea"
         strokeWidth="1.6"
         strokeLinecap="round"
       />
-      {/* Engraved padlock body */}
       <rect
         x="19.5"
         y="27"
         width="21"
         height="15.5"
-        rx="1.5"
-        fill="#111111"
-        stroke="#d4d4d4"
+        rx="2"
+        fill="#111016"
+        stroke="#d7d3de"
         strokeWidth="1.35"
       />
-      {/* Restrained amethyst gem ONLY at the center of the seal */}
-      <circle
-        cx="30"
-        cy="33.5"
-        r="3.2"
-        fill="#7f68b8"
-        fillOpacity="0.35"
-      />
-      <circle cx="30" cy="33.5" r="2" fill="#b39de6" />
+      <circle cx="30" cy="33.5" r="3.4" fill="#8a6ec4" fillOpacity="0.35" />
+      <circle cx="30" cy="33.5" r="2.1" fill="#b39de6" />
       <path
         d="M30 35.5V39"
         stroke="#b39de6"
@@ -762,7 +875,7 @@ export function GrimoireSealIcon({ className = "h-14 w-14" }: SvgProps) {
 
 /**
  * Inverted pentagram star (point facing DOWN).
- * Empty: thin muted silver outline. Filled: living silver star with subtle amethyst halo ring.
+ * Empty: muted silver outline. Filled: living silver star with subtle amethyst halo ring.
  */
 export function PentagramStar({
   filled,
@@ -782,64 +895,20 @@ export function PentagramStar({
         cx="14"
         cy="14"
         r="12"
-        stroke={filled ? "#b39de6" : "#8a8a8a"}
-        strokeOpacity={filled ? 0.85 : 0.45}
+        stroke={filled ? "#b39de6" : "#a7a1b3"}
+        strokeOpacity={filled ? 0.85 : 0.4}
         strokeWidth={filled ? 1.25 : 0.9}
         fill={filled ? "rgba(179, 157, 230, 0.14)" : "transparent"}
       />
-      {/* Inverted 5-point pentagram (bottom apex at 14, 24) */}
       <path
         d="M14 24L8.1 5.9L23.5 17.1H4.5L19.9 5.9L14 24Z"
-        stroke={filled ? "#efefef" : "#8a8a8a"}
-        strokeOpacity={filled ? 1 : 0.65}
+        stroke={filled ? "#f1eef6" : "#a7a1b3"}
+        strokeOpacity={filled ? 1 : 0.6}
         strokeWidth={filled ? 1.8 : 1.0}
         strokeLinejoin="round"
-        fill={filled ? "rgba(239, 239, 239, 0.16)" : "none"}
+        fill={filled ? "rgba(241, 238, 246, 0.16)" : "none"}
       />
     </svg>
-  );
-}
-
-/**
- * Static antique star-chart 4-point silver margin stars (pointer-events-none).
- */
-export function CelestialMarginStars() {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-0 overflow-hidden select-none"
-    >
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        className="hidden lg:block absolute top-14 left-6 h-5 w-5 text-[#c9c9c9]/30"
-      >
-        <path
-          d="M12 2L13.8 10.2L22 12L13.8 13.8L12 22L10.2 13.8L2 12L10.2 10.2L12 2Z"
-          fill="currentColor"
-        />
-      </svg>
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        className="hidden lg:block absolute top-24 right-8 h-3.5 w-3.5 text-[#e4e4e4]/25"
-      >
-        <path
-          d="M12 2L13.8 10.2L22 12L13.8 13.8L12 22L10.2 13.8L2 12L10.2 10.2L12 2Z"
-          fill="currentColor"
-        />
-      </svg>
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        className="hidden lg:block absolute bottom-16 right-10 h-4 w-4 text-[#c9c9c9]/25"
-      >
-        <path
-          d="M12 2L13.8 10.2L22 12L13.8 13.8L12 22L10.2 13.8L2 12L10.2 10.2L12 2Z"
-          fill="currentColor"
-        />
-      </svg>
-    </div>
   );
 }
 

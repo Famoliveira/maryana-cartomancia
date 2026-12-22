@@ -19,18 +19,18 @@ export function ComingSoonSection({
 
   return (
     <section
-      id="em-breve"
-      className="scroll-mt-[80px] px-4 py-16 sm:px-6 sm:py-22 lg:scroll-mt-[88px] lg:px-8"
+      id="paginas-seladas"
+      className="scroll-mt-[80px] border-t border-[rgba(215,211,222,0.14)] px-4 py-16 sm:px-6 sm:py-22 lg:scroll-mt-[88px] lg:px-8"
     >
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto max-w-5xl min-w-0">
         <Reveal className="mx-auto flex max-w-2xl flex-col items-center text-center">
-          <LunarChapterMark roman={roman} />
-          <h2 className="w-full text-center font-display text-[1.95rem] leading-tight tracking-[0.08em] text-[#efefef] uppercase sm:text-[2.5rem]">
-            Novos capítulos do grimório
+          <LunarChapterMark roman={roman} tone="dark" />
+          <h2 className="w-full text-center font-display text-[1.95rem] leading-tight tracking-[0.08em] text-[#f1eef6] uppercase sm:text-[2.5rem]">
+            Páginas Seladas
           </h2>
-          <p className="mx-auto mt-4 max-w-[52ch] text-center text-[1.08rem] leading-[1.72] text-[#c4c4c4] sm:text-[1.14rem]">
-            Páginas ainda seladas, preparadas com cuidado para as próximas
-            aberturas deste espaço.
+          <p className="mx-auto mt-4 max-w-[52ch] text-center text-[1.08rem] leading-[1.72] text-[#c6c1ce] sm:text-[1.14rem]">
+            Capítulos reservados deste grimório, mantidos lacrados até o momento
+            de sua abertura.
           </p>
         </Reveal>
 
@@ -40,32 +40,41 @@ export function ComingSoonSection({
           }`}
         >
           {categories.map((category, index) => (
-            <Reveal key={category.id} delayMs={index * 80}>
-              <article className="sealed-hatch relative h-full overflow-hidden rounded-[8px] border border-[#c9c9c9]/30 bg-[#080808] p-8 text-center outline outline-1 -outline-offset-[7px] outline-[#c9c9c9]/12 transition-colors duration-300 hover:border-[#b39de6]/45 sm:p-10">
-                <BaroqueCorner position="tl" size="sm" />
-                <BaroqueCorner position="tr" size="sm" />
-                <BaroqueCorner position="bl" size="sm" />
-                <BaroqueCorner position="br" size="sm" />
+            <Reveal key={category.id} delayMs={index * 70}>
+              <article className="sealed-hatch relative flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-[8px] border border-[rgba(215,211,222,0.28)] bg-[#111016] p-7 text-center outline outline-1 -outline-offset-[7px] outline-[rgba(215,211,222,0.12)] transition-colors duration-300 hover:border-[#8a6ec4]/75 sm:p-9">
+                <BaroqueCorner position="tl" size="sm" tone="dark" />
+                <BaroqueCorner position="tr" size="sm" tone="dark" />
+                <BaroqueCorner position="bl" size="sm" tone="dark" />
+                <BaroqueCorner position="br" size="sm" tone="dark" />
 
                 <div className="relative z-10 flex flex-col items-center text-center">
                   <GrimoireSealIcon className="h-15 w-15" />
 
-                  <span className="mt-4 inline-flex items-center gap-1.5 rounded-[6px] border border-[#b39de6]/45 bg-[#b39de6]/10 px-4 py-1 pl-[calc(1rem+0.2em)] font-label text-xs font-medium tracking-[0.2em] text-[#e6dcfa] uppercase">
-                    <span aria-hidden="true" className="text-[10px] text-[#b39de6]">
+                  <span className="mt-4 inline-flex items-center gap-1.5 rounded-[6px] border border-[#8a6ec4]/60 bg-[#211833] px-4 py-1.5 pl-[calc(1rem+0.16em)] font-label text-xs font-medium tracking-[0.16em] text-[#e4e1ea] uppercase">
+                    <span
+                      aria-hidden="true"
+                      className="text-[10px] text-[#b39de6]"
+                    >
                       ✦
                     </span>
-                    Em breve
+                    Capítulo selado
                   </span>
 
-                  <h3 className="mt-4 text-center font-display text-[1.6rem] tracking-[0.07em] text-[#efefef] uppercase sm:text-[1.8rem]">
+                  <h3 className="mt-4 text-center font-display text-[1.5rem] tracking-[0.07em] text-[#f1eef6] uppercase sm:text-[1.7rem]">
                     {category.name}
                   </h3>
 
                   {category.coming_soon_note && (
-                    <p className="mx-auto mt-3 max-w-md text-center text-[1.08rem] leading-[1.72] text-[#d4d4d4]">
+                    <p className="mx-auto mt-3 max-w-[40ch] text-center text-[1.08rem] leading-[1.72] text-[#d7d3de]">
                       {category.coming_soon_note}
                     </p>
                   )}
+                </div>
+
+                <div className="relative z-10 mt-7 border-t border-[rgba(215,211,222,0.16)] pt-3.5 text-center">
+                  <p className="font-label text-xs tracking-[0.22em] text-[#a7a1b3] uppercase">
+                    Abertura futura
+                  </p>
                 </div>
               </article>
             </Reveal>

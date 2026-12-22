@@ -4,7 +4,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight, Clock, MessageCircle } from "lucide-react";
 import {
   BaroqueCorner,
-  CelestialMarginStars,
   LeafyBranchDivider,
   LunarChapterMark,
   PlateCrest,
@@ -138,24 +137,22 @@ export function ConsultationsSection({
       data-hide-floating-wa="true"
       className="relative scroll-mt-[80px] px-4 py-16 sm:px-6 sm:py-22 lg:scroll-mt-[88px] lg:px-8"
     >
-      <CelestialMarginStars />
-
-      <div className="relative z-10 mx-auto max-w-6xl">
+      <div className="mx-auto max-w-6xl min-w-0">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <LunarChapterMark roman={roman} />
-          <h2 className="font-display text-[1.95rem] leading-tight tracking-[0.08em] text-[#efefef] uppercase sm:text-[2.5rem]">
+          <LunarChapterMark roman={roman} tone="dark" />
+          <h2 className="font-display text-[1.95rem] leading-tight tracking-[0.08em] text-[#f1eef6] uppercase sm:text-[2.5rem]">
             {title}
           </h2>
           {lede && (
-            <p className="mx-auto mt-4 max-w-[56ch] text-center text-[1.08rem] leading-[1.72] text-[#c4c4c4] sm:text-[1.14rem]">
+            <p className="mx-auto mt-4 max-w-[56ch] text-center text-[1.08rem] leading-[1.72] text-[#c6c1ce] sm:text-[1.14rem]">
               {lede}
             </p>
           )}
         </Reveal>
 
-        {/* Engraved group index tabs — onyx & silver with minimal 2px amethyst active marker */}
+        {/* Group index tabs with nocturnal amethyst active highlight */}
         {groups.length > 1 && (
-          <Reveal delayMs={65}>
+          <Reveal delayMs={60}>
             <div
               role="tablist"
               aria-label="Grupos de consulta"
@@ -170,10 +167,10 @@ export function ConsultationsSection({
                     role="tab"
                     aria-selected={isCurrent}
                     onClick={() => scrollToIndex(group.firstIndex)}
-                    className={`relative min-h-11 cursor-pointer touch-manipulation rounded-[6px] border px-4.5 py-2 font-label text-xs font-medium tracking-[0.16em] uppercase transition-all duration-200 active:scale-[0.98] ${
+                    className={`relative min-h-12 cursor-pointer touch-manipulation rounded-[6px] border px-4 py-2 font-label text-xs font-medium tracking-[0.16em] uppercase transition-colors duration-200 active:scale-[0.98] ${
                       isCurrent
-                        ? "border-[#b39de6]/60 bg-[#121116] text-[#efefef]"
-                        : "border-[#c9c9c9]/25 bg-[#090909] text-[#bababa] hover:border-[#b39de6]/55 hover:bg-white/[0.05] hover:text-[#efefef]"
+                        ? "border-[#b39de6] bg-[#211833] text-[#f1eef6]"
+                        : "border-[rgba(215,211,222,0.24)] bg-[#111016] text-[#c6c1ce] hover:border-[#8a6ec4] hover:bg-[#17151f] hover:text-[#f1eef6]"
                     }`}
                   >
                     {group.label}
@@ -190,7 +187,7 @@ export function ConsultationsSection({
           </Reveal>
         )}
 
-        {/* Carousel region with vertical grimoire plates */}
+        {/* Carousel region (zero CSS mask-image for 100% WebView reliability) */}
         <div
           className="relative mt-9 sm:mt-11 lg:px-14"
           role="region"
@@ -206,13 +203,13 @@ export function ConsultationsSection({
             }
           }}
         >
-          {/* Desktop prev/next arrows in onyx & silver */}
+          {/* Desktop prev/next arrows */}
           <button
             type="button"
             onClick={() => scrollToIndex(activeIndex - 1)}
             disabled={activeIndex === 0}
             aria-label="Consulta anterior"
-            className="hidden lg:inline-flex absolute top-1/2 left-0 z-20 h-11 w-11 -translate-y-1/2 cursor-pointer touch-manipulation items-center justify-center rounded-[6px] border border-[#c9c9c9]/38 bg-[#0d0d0d] text-[#efefef] transition-colors duration-200 hover:border-[#b39de6]/75 hover:bg-white/[0.06] active:scale-95 disabled:pointer-events-none disabled:opacity-25"
+            className="hidden lg:inline-flex absolute top-1/2 left-0 z-20 h-12 w-12 -translate-y-1/2 cursor-pointer touch-manipulation items-center justify-center rounded-[6px] border border-[rgba(215,211,222,0.34)] bg-[#111016] text-[#f1eef6] transition-colors duration-200 hover:border-[#b39de6] hover:bg-[#17151f] active:scale-95 disabled:pointer-events-none disabled:opacity-25"
           >
             <ChevronLeft className="h-5 w-5" />
           </button>
@@ -222,15 +219,15 @@ export function ConsultationsSection({
             onClick={() => scrollToIndex(activeIndex + 1)}
             disabled={activeIndex === services.length - 1}
             aria-label="Próxima consulta"
-            className="hidden lg:inline-flex absolute top-1/2 right-0 z-20 h-11 w-11 -translate-y-1/2 cursor-pointer touch-manipulation items-center justify-center rounded-[6px] border border-[#c9c9c9]/38 bg-[#0d0d0d] text-[#efefef] transition-colors duration-200 hover:border-[#b39de6]/75 hover:bg-white/[0.06] active:scale-95 disabled:pointer-events-none disabled:opacity-25"
+            className="hidden lg:inline-flex absolute top-1/2 right-0 z-20 h-12 w-12 -translate-y-1/2 cursor-pointer touch-manipulation items-center justify-center rounded-[6px] border border-[rgba(215,211,222,0.34)] bg-[#111016] text-[#f1eef6] transition-colors duration-200 hover:border-[#b39de6] hover:bg-[#17151f] active:scale-95 disabled:pointer-events-none disabled:opacity-25"
           >
             <ChevronRight className="h-5 w-5" />
           </button>
 
-          {/* Horizontal snap track */}
+          {/* Horizontal snap track — safe on 320/360/375px with zero overflow */}
           <div
             ref={trackRef}
-            className="no-scrollbar carousel-edge-mask flex snap-x snap-mandatory gap-4 overflow-x-auto px-[9vw] pt-2 pb-5 sm:gap-5 sm:px-2 lg:px-1"
+            className="no-scrollbar flex snap-x snap-mandatory gap-4 overflow-x-auto px-2 pt-2 pb-5 sm:gap-5 sm:px-2 lg:px-1"
           >
             {services.map((service, index) => {
               const isFocused = index === activeIndex;
@@ -247,80 +244,74 @@ export function ConsultationsSection({
                   ref={(el) => {
                     cardRefs.current[index] = el;
                   }}
-                  className={`group relative flex w-[82vw] max-w-[336px] shrink-0 snap-center flex-col justify-between rounded-[8px] border bg-[#070707] p-6.5 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] sm:w-[calc((100%-1.25rem)/2)] sm:max-w-none sm:snap-start lg:w-[calc((100%-2.5rem)/3)] lg:p-7 ${
+                  className={`group relative flex w-[min(86vw,324px)] min-w-0 shrink-0 snap-center flex-col justify-between rounded-[8px] border bg-[#111016] p-6 transition-colors duration-300 sm:w-[calc((100%-1.25rem)/2)] sm:snap-start lg:w-[calc((100%-2.5rem)/3)] lg:p-7 ${
                     isFocused
-                      ? "scale-100 border-[#b39de6]/50 opacity-100 shadow-[0_18px_46px_rgba(0,0,0,0.75),0_0_24px_rgba(179,157,230,0.08)]"
-                      : "scale-[0.97] border-[#c9c9c9]/28 opacity-80 shadow-[0_12px_34px_rgba(0,0,0,0.55)] hover:border-[#b39de6]/45 sm:scale-100 sm:opacity-100"
+                      ? "border-[rgba(215,211,222,0.5)]"
+                      : "border-[rgba(215,211,222,0.24)] hover:border-[rgba(215,211,222,0.45)]"
                   }`}
                 >
-                  {/* Engraved inner hairline frame, 4 silver baroque corners, and top/bottom crests */}
                   <div
                     aria-hidden="true"
-                    className="pointer-events-none absolute inset-[8px] rounded-[5px] border border-[#c9c9c9]/15"
+                    className="pointer-events-none absolute inset-[8px] rounded-[5px] border border-[rgba(215,211,222,0.14)]"
                   />
-                  <BaroqueCorner position="tl" size="sm" />
-                  <BaroqueCorner position="tr" size="sm" />
-                  <BaroqueCorner position="bl" size="sm" />
-                  <BaroqueCorner position="br" size="sm" />
+                  <BaroqueCorner position="tl" size="sm" tone="dark" />
+                  <BaroqueCorner position="tr" size="sm" tone="dark" />
+                  <BaroqueCorner position="bl" size="sm" tone="dark" />
+                  <BaroqueCorner position="br" size="sm" tone="dark" />
 
-                  <div className="relative z-10 flex flex-1 flex-col">
+                  <div className="relative z-10 flex min-w-0 flex-1 flex-col">
                     <PlateCrest className="mb-3 h-3.5 w-28" />
 
-                    {/* Roman numeral + group / duration */}
-                    <div className="flex items-center justify-between gap-2">
-                      <span className="font-label text-xs font-medium tracking-[0.26em] text-[#cbbaf1] uppercase">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="font-label text-xs font-semibold tracking-[0.26em] text-[#b39de6] uppercase">
                         {toRoman(index + 1)}
                       </span>
                       <div className="flex items-center gap-2">
                         {service.duration_label && (
-                          <span className="inline-flex items-center gap-1 rounded-[6px] border border-[#b39de6]/40 bg-[#b39de6]/10 px-2.5 py-0.5 font-label text-[11px] tracking-[0.12em] text-[#e6dcfa] uppercase">
+                          <span className="inline-flex items-center gap-1 rounded-[6px] border border-[#8a6ec4]/55 bg-[#211833] px-2 py-0.5 font-label text-[11px] tracking-[0.12em] text-[#f1eef6] uppercase">
                             <Clock className="h-3 w-3 text-[#b39de6]" />
                             {service.duration_label}
                           </span>
                         )}
                         {service.group_label && (
-                          <span className="font-label text-[11px] tracking-[0.14em] text-[#ababab] uppercase">
+                          <span className="font-label text-[11px] tracking-[0.14em] text-[#a7a1b3] uppercase">
                             {service.group_label}
                           </span>
                         )}
                       </div>
                     </div>
 
-                    {/* Title in Bodoni Moda uppercase + asymmetric silver sprig */}
-                    <h3 className="mt-5 text-center font-display text-[1.48rem] leading-snug tracking-[0.06em] text-[#efefef] uppercase sm:text-[1.58rem]">
+                    <h3 className="mt-5 text-center font-display text-[1.45rem] leading-snug tracking-[0.06em] text-[#f1eef6] uppercase sm:text-[1.56rem]">
                       {service.title}
                     </h3>
 
                     <div className="my-3.5">
-                      <LeafyBranchDivider compact />
+                      <LeafyBranchDivider compact tone="dark" />
                     </div>
 
-                    {/* Left-aligned book teaser (zero justify, zero hyphens) */}
                     {teaser && (
-                      <p className="prose-reading flex-1 text-[1.06rem] leading-[1.7] text-[#d4d4d4]">
+                      <p className="prose-reading flex-1 text-[1.06rem] leading-[1.7] text-[#d7d3de]">
                         {teaser}
                       </p>
                     )}
 
-                    {/* Crystal-clear lining tabular price in living silver */}
-                    <div className="mt-6 border-t border-[#c9c9c9]/20 pt-4 text-center">
-                      <p className="price-numerals text-[2.4rem] leading-none font-semibold tracking-tight text-[#efefef] sm:text-[2.55rem]">
+                    <div className="mt-6 border-t border-[rgba(215,211,222,0.18)] pt-4 text-center">
+                      <p className="price-numerals text-[2.4rem] leading-none font-semibold tracking-tight text-[#f1eef6] sm:text-[2.55rem]">
                         {formatPriceBRL(service.price_cents)}
                       </p>
                       {service.price_note && (
-                        <p className="mt-1.5 text-sm text-[#ababab]">
+                        <p className="mt-1.5 text-sm text-[#a7a1b3]">
                           {service.price_note}
                         </p>
                       )}
                     </div>
                   </div>
 
-                  {/* Card actions: understated underlined "Saiba mais +" & onyx/silver "Agendar" */}
                   <div className="relative z-10 mt-5 flex flex-col gap-3">
                     <button
                       type="button"
                       onClick={() => setSelectedService(service)}
-                      className="inline-flex min-h-10 cursor-pointer touch-manipulation items-center justify-center font-label text-xs font-medium tracking-[0.18em] text-[#d4d4d4] uppercase underline decoration-[#b39de6]/55 underline-offset-4 transition-colors duration-200 hover:text-[#efefef] hover:decoration-[#b39de6]"
+                      className="inline-flex min-h-12 cursor-pointer touch-manipulation items-center justify-center font-label text-xs font-medium tracking-[0.18em] text-[#e4e1ea] uppercase underline decoration-[#b39de6]/65 underline-offset-4 transition-colors duration-200 hover:text-[#f1eef6] hover:decoration-[#b39de6]"
                     >
                       Saiba mais +
                     </button>
@@ -329,7 +320,7 @@ export function ConsultationsSection({
                       href={waUrl}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex min-h-12 touch-manipulation items-center justify-center gap-2 rounded-[6px] border border-[#c9c9c9]/50 bg-[#0e0e0e] px-4 py-2.5 font-label text-xs font-medium tracking-[0.16em] text-[#efefef] uppercase transition-colors duration-200 hover:border-[#b39de6]/80 hover:bg-white/[0.06] active:scale-[0.99]"
+                      className="inline-flex min-h-12 touch-manipulation items-center justify-center gap-2 rounded-[6px] border border-[rgba(215,211,222,0.45)] bg-[#17151f] px-4 py-2.5 font-label text-xs font-medium tracking-[0.16em] text-[#f1eef6] uppercase transition-colors duration-200 hover:border-[#b39de6] hover:bg-[#211833] active:scale-[0.99]"
                     >
                       <MessageCircle className="h-4 w-4 text-[#b39de6]" />
                       <span>{service.cta_label || "Agendar"}</span>
@@ -342,21 +333,21 @@ export function ConsultationsSection({
             })}
           </div>
 
-          {/* Mobile arrows + thumb-friendly silver pagination dots + counter */}
+          {/* Mobile arrows + thumb-friendly pagination dots + counter */}
           <div className="mt-4 flex flex-col items-center gap-3">
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => scrollToIndex(activeIndex - 1)}
                 disabled={activeIndex === 0}
                 aria-label="Consulta anterior"
-                className="inline-flex h-11 w-11 cursor-pointer touch-manipulation items-center justify-center rounded-[6px] border border-[#c9c9c9]/35 bg-[#0e0e0e] text-[#efefef] transition-colors hover:border-[#b39de6]/75 hover:bg-white/[0.06] active:scale-95 disabled:opacity-30 lg:hidden"
+                className="inline-flex h-12 w-12 cursor-pointer touch-manipulation items-center justify-center rounded-[6px] border border-[rgba(215,211,222,0.3)] bg-[#111016] text-[#f1eef6] transition-colors hover:border-[#b39de6] active:scale-95 disabled:opacity-30 lg:hidden"
               >
                 <ChevronLeft className="h-4 w-4" />
               </button>
 
               <div
-                className="flex items-center gap-0.5 sm:gap-1"
+                className="flex flex-wrap items-center justify-center gap-0.5 sm:gap-1"
                 role="tablist"
                 aria-label="Posição no carrossel"
               >
@@ -370,14 +361,14 @@ export function ConsultationsSection({
                       aria-selected={isCurrent}
                       role="tab"
                       onClick={() => scrollToIndex(index)}
-                      className="inline-flex h-9 min-w-6 cursor-pointer touch-manipulation items-center justify-center px-1"
+                      className="inline-flex h-10 min-w-6 cursor-pointer touch-manipulation items-center justify-center px-1"
                     >
                       <span
                         aria-hidden="true"
                         className={`block h-2 rounded-full transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           isCurrent
-                            ? "w-7 bg-[#b39de6]"
-                            : "w-2 bg-[#c9c9c9]/32 hover:bg-[#c9c9c9]/65"
+                            ? "w-6 bg-[#b39de6]"
+                            : "w-2 bg-[rgba(215,211,222,0.3)] hover:bg-[rgba(215,211,222,0.6)]"
                         }`}
                       />
                     </button>
@@ -390,13 +381,13 @@ export function ConsultationsSection({
                 onClick={() => scrollToIndex(activeIndex + 1)}
                 disabled={activeIndex === services.length - 1}
                 aria-label="Próxima consulta"
-                className="inline-flex h-11 w-11 cursor-pointer touch-manipulation items-center justify-center rounded-[6px] border border-[#c9c9c9]/35 bg-[#0e0e0e] text-[#efefef] transition-colors hover:border-[#b39de6]/75 hover:bg-white/[0.06] active:scale-95 disabled:opacity-30 lg:hidden"
+                className="inline-flex h-12 w-12 cursor-pointer touch-manipulation items-center justify-center rounded-[6px] border border-[rgba(215,211,222,0.3)] bg-[#111016] text-[#f1eef6] transition-colors hover:border-[#b39de6] active:scale-95 disabled:opacity-30 lg:hidden"
               >
                 <ChevronRight className="h-4 w-4" />
               </button>
             </div>
 
-            <p className="font-label text-xs tracking-[0.22em] text-[#ababab] uppercase">
+            <p className="font-label text-xs tracking-[0.22em] text-[#a7a1b3] uppercase">
               {activeIndex + 1} de {services.length}
             </p>
           </div>

@@ -106,14 +106,14 @@ export function FeedbacksSection({
       data-hide-floating-wa="true"
       className="scroll-mt-[80px] px-4 py-16 sm:px-6 sm:py-22 lg:scroll-mt-[88px] lg:px-8"
     >
-      <div className="mx-auto max-w-5xl">
+      <div className="mx-auto max-w-5xl min-w-0">
         <Reveal className="mx-auto max-w-2xl text-center">
-          <LunarChapterMark roman={roman} />
-          <h2 className="font-display text-[1.95rem] leading-tight tracking-[0.08em] text-[#efefef] uppercase sm:text-[2.5rem]">
+          <LunarChapterMark roman={roman} tone="dark" />
+          <h2 className="font-display text-[1.95rem] leading-tight tracking-[0.08em] text-[#f1eef6] uppercase sm:text-[2.5rem]">
             Feedbacks
           </h2>
           {lede && (
-            <p className="mx-auto mt-4 max-w-[54ch] text-center text-[1.08rem] leading-[1.72] text-[#c4c4c4] sm:text-[1.14rem]">
+            <p className="mx-auto mt-4 max-w-[54ch] text-center text-[1.08rem] leading-[1.72] text-[#c6c1ce] sm:text-[1.14rem]">
               {lede}
             </p>
           )}
@@ -123,7 +123,7 @@ export function FeedbacksSection({
         <div className="mt-10 sm:mt-12">
           {feedbacks.length === 0 ? (
             <Reveal delayMs={60}>
-              <div className="mx-auto max-w-2xl rounded-[8px] border border-[#c9c9c9]/28 bg-[#090909] px-6 py-10 text-center">
+              <div className="mx-auto max-w-2xl rounded-[8px] border border-[rgba(215,211,222,0.24)] bg-[#111016] px-6 py-10 text-center">
                 <div className="mb-3.5 flex items-center justify-center gap-2 opacity-75">
                   {[1, 2, 3, 4, 5].map((star) => (
                     <PentagramStar
@@ -133,7 +133,7 @@ export function FeedbacksSection({
                     />
                   ))}
                 </div>
-                <p className="font-display text-[1.35rem] text-[#e4e4e4]">
+                <p className="font-display text-[1.35rem] text-[#e4e1ea]">
                   {emptyText}
                 </p>
               </div>
@@ -149,7 +149,7 @@ export function FeedbacksSection({
                     }
                     delayMs={(index % 3) * 60}
                   >
-                    <article className="flex h-full flex-col justify-between rounded-[8px] border border-[#c9c9c9]/28 bg-[#090909] p-6 outline outline-1 -outline-offset-[6px] outline-[#c9c9c9]/12 transition-colors duration-300 hover:border-[#b39de6]/50">
+                    <article className="flex h-full min-w-0 flex-col justify-between rounded-[8px] border border-[rgba(215,211,222,0.26)] bg-[#111016] p-6 outline outline-1 -outline-offset-[6px] outline-[rgba(215,211,222,0.12)] transition-colors duration-300 hover:border-[#b39de6]/55">
                       <div>
                         <div
                           className="flex items-center gap-1.5"
@@ -164,13 +164,13 @@ export function FeedbacksSection({
                           ))}
                         </div>
 
-                        <p className="prose-reading mt-4 text-[1.08rem] leading-[1.72] text-[#d4d4d4]">
+                        <p className="prose-reading mt-4 text-[1.08rem] leading-[1.72] text-[#d7d3de]">
                           “{fb.comment}”
                         </p>
                       </div>
 
                       {fb.service_tag && (
-                        <p className="mt-4 border-t border-[#c9c9c9]/16 pt-3 font-label text-xs tracking-[0.16em] text-[#ababab] uppercase">
+                        <p className="mt-4 border-t border-[rgba(215,211,222,0.16)] pt-3 font-label text-xs tracking-[0.16em] text-[#a7a1b3] uppercase">
                           {fb.service_tag}
                         </p>
                       )}
@@ -183,29 +183,29 @@ export function FeedbacksSection({
         </div>
 
         {/* Submission form plate */}
-        <Reveal delayMs={75}>
-          <div className="mx-auto mt-10 max-w-2xl rounded-[8px] border border-[#c9c9c9]/34 bg-[#090909] p-6 outline outline-1 -outline-offset-[6px] outline-[#c9c9c9]/12 sm:mt-12 sm:p-9">
-            <h3 className="text-center font-display text-[1.6rem] tracking-[0.06em] text-[#efefef] uppercase sm:text-[1.8rem]">
+        <Reveal delayMs={70}>
+          <div className="mx-auto mt-10 max-w-2xl rounded-[8px] border border-[rgba(215,211,222,0.3)] bg-[#111016] p-6 outline outline-1 -outline-offset-[6px] outline-[rgba(215,211,222,0.12)] sm:mt-12 sm:p-9">
+            <h3 className="text-center font-display text-[1.55rem] tracking-[0.06em] text-[#f1eef6] uppercase sm:text-[1.78rem]">
               Deixe seu feedback
             </h3>
 
             {submitted ? (
               <div
                 role="status"
-                className="mt-6 rounded-[6px] border border-[#b39de6]/45 bg-[#0e0e0e] p-6 text-center"
+                className="mt-6 rounded-[6px] border border-[#8a6ec4]/65 bg-[#17151f] p-6 text-center"
               >
-                <CheckCircle2 className="mx-auto h-10 w-10 text-[#cbbaf1]" />
-                <p className="mt-3 font-display text-2xl text-[#efefef]">
+                <CheckCircle2 className="mx-auto h-10 w-10 text-[#b39de6]" />
+                <p className="mt-3 font-display text-2xl text-[#f1eef6]">
                   Obrigada pelo seu feedback!
                 </p>
-                <p className="mx-auto mt-2.5 max-w-md text-center text-[1.08rem] leading-relaxed text-[#d4d4d4]">
+                <p className="mx-auto mt-2.5 max-w-md text-center text-[1.08rem] leading-relaxed text-[#d7d3de]">
                   Seu relato foi recebido com carinho e seguirá para a aprovação
                   da Maryana antes de aparecer anonimamente no site.
                 </p>
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
-                  className="mt-5 inline-flex min-h-11 cursor-pointer touch-manipulation items-center justify-center rounded-[6px] border border-[#c9c9c9]/45 bg-[#0e0e0e] px-5 py-2.5 font-label text-xs font-medium tracking-[0.16em] text-[#efefef] uppercase transition-colors hover:border-[#b39de6]/80 hover:bg-white/[0.06]"
+                  className="mt-5 inline-flex min-h-12 cursor-pointer touch-manipulation items-center justify-center rounded-[6px] border border-[rgba(215,211,222,0.45)] bg-[#111016] px-5 py-2.5 font-label text-xs font-medium tracking-[0.16em] text-[#f1eef6] uppercase transition-colors hover:border-[#b39de6] hover:bg-[#211833]"
                 >
                   Enviar outro feedback
                 </button>
@@ -216,15 +216,15 @@ export function FeedbacksSection({
                 className="prose-reading mt-6 space-y-6"
                 noValidate
               >
-                {/* Inverted pentagram rating selector (starts at 0, pure silver) */}
+                {/* Inverted pentagram rating selector (starts at 0) */}
                 <div>
-                  <span className="block font-label text-[13px] font-medium tracking-[0.16em] text-[#efefef] uppercase">
+                  <span className="block font-label text-[13px] font-medium tracking-[0.16em] text-[#f1eef6] uppercase">
                     Sua avaliação *
                   </span>
                   <div
                     role="radiogroup"
                     aria-label="Avaliação de 1 a 5 estrelas"
-                    className="mt-3 flex items-center gap-2"
+                    className="mt-3 flex flex-wrap items-center gap-2"
                     onPointerLeave={(e) => {
                       if (e.pointerType === "mouse") setHoverRating(null);
                     }}
@@ -251,8 +251,8 @@ export function FeedbacksSection({
                           }}
                           className={`inline-flex h-12 w-12 cursor-pointer touch-manipulation select-none items-center justify-center rounded-[6px] border transition-all duration-200 ease-[cubic-bezier(0.22,1,0.36,1)] hover:scale-105 active:scale-95 ${
                             isFilled
-                              ? "border-[#b39de6]/65 bg-[#b39de6]/10"
-                              : "border-[#c9c9c9]/25 bg-[#0c0c0c] hover:border-[#b39de6]/45"
+                              ? "border-[#b39de6] bg-[#211833]"
+                              : "border-[rgba(215,211,222,0.24)] bg-[#17151f] hover:border-[#8a6ec4]"
                           }`}
                         >
                           <PentagramStar
@@ -265,7 +265,7 @@ export function FeedbacksSection({
                   </div>
                   <p
                     className={`mt-2 text-sm transition-colors duration-200 ${
-                      displayRating > 0 ? "text-[#cbbaf1]" : "text-[#ababab]"
+                      displayRating > 0 ? "text-[#b39de6]" : "text-[#a7a1b3]"
                     }`}
                   >
                     {displayRating > 0
@@ -278,10 +278,10 @@ export function FeedbacksSection({
                 <div>
                   <label
                     htmlFor="feedback-author-private"
-                    className="block font-label text-[13px] font-medium tracking-[0.16em] text-[#efefef] uppercase"
+                    className="block font-label text-[13px] font-medium tracking-[0.16em] text-[#f1eef6] uppercase"
                   >
                     Seu nome{" "}
-                    <span className="font-body text-sm tracking-normal text-[#ababab] normal-case">
+                    <span className="font-body text-sm tracking-normal text-[#a7a1b3] normal-case">
                       (opcional e privado)
                     </span>
                   </label>
@@ -293,9 +293,9 @@ export function FeedbacksSection({
                     value={authorNamePrivate}
                     onChange={(e) => setAuthorNamePrivate(e.target.value)}
                     placeholder="Como você prefere ser identificada(o) apenas pela Maryana"
-                    className="mt-2 min-h-12 w-full rounded-[6px] border border-[#c9c9c9]/32 bg-[#050505] px-4 py-3 text-base text-[#efefef] placeholder:text-[#8f8f8f] transition-colors focus:border-[#b39de6]/80"
+                    className="mt-2 min-h-12 w-full rounded-[6px] border border-[rgba(215,211,222,0.28)] bg-[#08080a] px-4 py-3 text-base text-[#f1eef6] placeholder:text-[#8d8799] transition-colors focus:border-[#b39de6]"
                   />
-                  <p className="mt-2 text-sm leading-relaxed text-[#ababab]">
+                  <p className="mt-2 text-sm leading-relaxed text-[#a7a1b3]">
                     Visível somente para a Maryana na moderação interna — nunca
                     é exibido no site.
                   </p>
@@ -306,7 +306,7 @@ export function FeedbacksSection({
                   <div className="flex items-baseline justify-between gap-2">
                     <label
                       htmlFor="feedback-comment"
-                      className="block font-label text-[13px] font-medium tracking-[0.16em] text-[#efefef] uppercase"
+                      className="block font-label text-[13px] font-medium tracking-[0.16em] text-[#f1eef6] uppercase"
                     >
                       Seu comentário *
                     </label>
@@ -314,7 +314,7 @@ export function FeedbacksSection({
                       className={`text-sm ${
                         trimmedLength > 800
                           ? "text-rose-300"
-                          : "text-[#ababab]"
+                          : "text-[#a7a1b3]"
                       }`}
                     >
                       {trimmedLength}/800
@@ -329,7 +329,7 @@ export function FeedbacksSection({
                     value={comment}
                     onChange={(e) => setComment(e.target.value)}
                     placeholder="Conte como foi sua experiência na consulta..."
-                    className="mt-2 w-full resize-y rounded-[6px] border border-[#c9c9c9]/32 bg-[#050505] px-4 py-3 text-base leading-relaxed text-[#efefef] placeholder:text-[#8f8f8f] transition-colors focus:border-[#b39de6]/80"
+                    className="mt-2 w-full resize-y rounded-[6px] border border-[rgba(215,211,222,0.28)] bg-[#08080a] px-4 py-3 text-base leading-relaxed text-[#f1eef6] placeholder:text-[#8d8799] transition-colors focus:border-[#b39de6]"
                   />
                 </div>
 
@@ -362,7 +362,7 @@ export function FeedbacksSection({
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex min-h-12 w-full cursor-pointer touch-manipulation items-center justify-center gap-2.5 rounded-[6px] border border-[#c9c9c9]/55 bg-[#0e0e0e] px-6 py-3.5 font-label text-[13px] font-medium tracking-[0.18em] text-[#efefef] uppercase transition-all duration-200 hover:-translate-y-0.5 hover:border-[#b39de6]/85 hover:bg-white/[0.06] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex min-h-12 w-full cursor-pointer touch-manipulation items-center justify-center gap-2.5 rounded-[6px] border border-[rgba(215,211,222,0.5)] bg-[#17151f] px-6 py-3.5 font-label text-[13px] font-medium tracking-[0.18em] text-[#f1eef6] uppercase transition-all duration-200 hover:-translate-y-0.5 hover:border-[#b39de6] hover:bg-[#211833] active:translate-y-0 disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   {submitting ? (
                     <>
@@ -378,7 +378,7 @@ export function FeedbacksSection({
                 </button>
 
                 {helperText && (
-                  <p className="text-center text-sm leading-relaxed text-[#ababab]">
+                  <p className="text-center text-sm leading-relaxed text-[#a7a1b3]">
                     {helperText}
                   </p>
                 )}

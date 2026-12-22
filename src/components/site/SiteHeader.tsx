@@ -180,7 +180,6 @@ export function SiteHeader({
     };
   }, [navItems, clearNavLock]);
 
-  // Body scroll lock & Esc close tied to drawerVisible so scroll unlocks immediately on close
   useEffect(() => {
     if (!drawerVisible) return;
 
@@ -241,8 +240,8 @@ export function SiteHeader({
 
   return (
     <>
-      {/* Fixed header with classic double silver rule */}
-      <header className="fixed inset-x-0 top-0 z-50 border-b-4 border-double border-[#c9c9c9]/32 bg-[#050505]/94 backdrop-blur-md">
+      {/* Constant dark header with classic double silver border */}
+      <header className="fixed inset-x-0 top-0 z-50 border-b-4 border-double border-[rgba(215,211,222,0.28)] bg-[rgba(8,8,10,0.94)]">
         <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:h-[80px] lg:gap-4 lg:px-8">
           <a
             href="#inicio"
@@ -253,10 +252,10 @@ export function SiteHeader({
           >
             <MonogramMQ className="h-10 w-10 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 sm:h-11 sm:w-11" />
             <div className="min-w-0 leading-tight lg:shrink-0">
-              <span className="block truncate font-logo text-[1.15rem] tracking-[0.02em] text-[#efefef] sm:text-[1.28rem] lg:overflow-visible lg:whitespace-nowrap">
+              <span className="block truncate font-logo text-[1.12rem] tracking-[0.02em] text-[#f1eef6] sm:text-[1.28rem] lg:overflow-visible lg:whitespace-nowrap">
                 {brandName}
               </span>
-              <span className="block truncate font-cormorant text-[0.78rem] font-medium tracking-[0.18em] text-[#b8b8b8] uppercase sm:text-[0.82rem] lg:overflow-visible lg:whitespace-nowrap">
+              <span className="block truncate font-cormorant text-[0.76rem] font-medium tracking-[0.18em] text-[#a7a1b3] uppercase sm:text-[0.82rem] lg:overflow-visible lg:whitespace-nowrap">
                 {brandSubtitle}
               </span>
             </div>
@@ -277,18 +276,17 @@ export function SiteHeader({
                   aria-current={isActive ? "location" : undefined}
                   className={`group relative shrink-0 touch-manipulation whitespace-nowrap px-2 py-2.5 font-label text-[12px] font-medium tracking-[0.1em] uppercase transition-colors duration-200 xl:px-2.5 xl:text-[13px] xl:tracking-[0.12em] ${
                     isActive
-                      ? "text-[#efefef]"
-                      : "text-[#bababa] hover:text-[#efefef]"
+                      ? "text-[#f1eef6]"
+                      : "text-[#c6c1ce] hover:text-[#f1eef6]"
                   }`}
                 >
                   {item.label}
-                  {/* Permitted amethyst point #3: minimal 2px active marker line */}
                   <span
                     aria-hidden="true"
-                    className={`pointer-events-none absolute inset-x-2.5 bottom-1 h-[2px] origin-center transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    className={`pointer-events-none absolute inset-x-2 bottom-1 h-[2px] origin-center transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       isActive
                         ? "scale-x-100 bg-[#b39de6] opacity-100"
-                        : "scale-x-0 bg-[#c9c9c9]/70 opacity-0 group-hover:scale-x-75 group-hover:opacity-70"
+                        : "scale-x-0 bg-[#c6c1ce]/70 opacity-0 group-hover:scale-x-75 group-hover:opacity-70"
                     }`}
                   />
                 </a>
@@ -296,7 +294,7 @@ export function SiteHeader({
             })}
           </nav>
 
-          {/* Animated hamburger trigger (mobile — 48x48px touch target, onyx & silver) */}
+          {/* Animated hamburger trigger (mobile — 48x48px touch target) */}
           <button
             ref={menuButtonRef}
             type="button"
@@ -315,7 +313,7 @@ export function SiteHeader({
             }
             aria-expanded={drawerVisible}
             aria-controls="mobile-nav-drawer"
-            className="relative z-10 inline-flex h-12 w-12 shrink-0 cursor-pointer touch-manipulation select-none flex-col items-center justify-center gap-[5px] rounded-[6px] border border-[#c9c9c9]/40 bg-[#0e0e0e] text-[#efefef] transition-colors duration-200 hover:border-[#b39de6]/75 hover:bg-white/[0.06] active:scale-95 lg:hidden"
+            className="relative z-10 inline-flex h-12 w-12 shrink-0 cursor-pointer touch-manipulation select-none flex-col items-center justify-center gap-[5px] rounded-[6px] border border-[rgba(215,211,222,0.36)] bg-[#111016] text-[#f1eef6] transition-colors duration-200 hover:border-[#b39de6] hover:bg-[#17151f] active:scale-95 lg:hidden"
           >
             <span
               aria-hidden="true"
@@ -358,24 +356,24 @@ export function SiteHeader({
               tabIndex={-1}
               aria-label="Fechar menu ao tocar fora"
               onClick={() => closeDrawer(true)}
-              className={`fixed inset-0 cursor-pointer touch-manipulation bg-black/82 backdrop-blur-sm transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`fixed inset-0 cursor-pointer touch-manipulation bg-black/80 transition-opacity duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 drawerVisible ? "opacity-100" : "opacity-0"
               }`}
             />
 
             <div
-              className={`fixed inset-y-0 right-0 z-10 flex w-full max-w-[330px] flex-col border-l border-[#c9c9c9]/32 bg-[#080808] shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`fixed inset-y-0 right-0 z-10 flex w-full max-w-[min(330px,88vw)] flex-col border-l border-[rgba(215,211,222,0.28)] bg-[#08080a] shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 drawerVisible ? "translate-x-0" : "translate-x-full"
               }`}
             >
-              <div className="flex items-center justify-between border-b border-[#c9c9c9]/22 px-5 py-4">
-                <div className="flex items-center gap-3">
+              <div className="flex items-center justify-between border-b border-[rgba(215,211,222,0.2)] px-5 py-4">
+                <div className="flex min-w-0 items-center gap-3">
                   <MonogramMQ className="h-9 w-9 shrink-0" />
-                  <div className="leading-tight">
-                    <p className="font-logo text-[1.1rem] text-[#efefef]">
+                  <div className="min-w-0 leading-tight">
+                    <p className="truncate font-logo text-[1.1rem] text-[#f1eef6]">
                       {brandName}
                     </p>
-                    <p className="font-cormorant text-xs tracking-[0.2em] text-[#ababab] uppercase">
+                    <p className="font-cormorant text-xs tracking-[0.2em] text-[#a7a1b3] uppercase">
                       Índice do Grimório
                     </p>
                   </div>
@@ -385,7 +383,7 @@ export function SiteHeader({
                   type="button"
                   onClick={() => closeDrawer(true)}
                   aria-label="Fechar menu"
-                  className="inline-flex h-12 w-12 cursor-pointer touch-manipulation items-center justify-center rounded-[6px] border border-[#c9c9c9]/38 bg-[#0e0e0e] text-[#efefef] transition-colors hover:border-[#b39de6]/75 hover:bg-white/[0.06] active:scale-95"
+                  className="inline-flex h-12 w-12 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-[6px] border border-[rgba(215,211,222,0.34)] bg-[#111016] text-[#f1eef6] transition-colors hover:border-[#b39de6] hover:bg-[#17151f] active:scale-95"
                 >
                   <X className="h-5 w-5" />
                 </button>
@@ -395,7 +393,7 @@ export function SiteHeader({
                 aria-label="Seções do site"
                 className="flex-1 overflow-y-auto px-5 py-6"
               >
-                <ul className="divide-y divide-[#c9c9c9]/12">
+                <ul className="divide-y divide-[rgba(215,211,222,0.12)]">
                   {navItems.map((item, index) => {
                     const isActive = activeId === item.id;
                     return (
@@ -403,7 +401,7 @@ export function SiteHeader({
                         key={item.id}
                         style={{
                           transitionDelay: drawerVisible
-                            ? `${40 + index * 28}ms`
+                            ? `${35 + index * 25}ms`
                             : "0ms",
                         }}
                         className={`transition-[opacity,transform] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
@@ -418,15 +416,17 @@ export function SiteHeader({
                           aria-current={isActive ? "location" : undefined}
                           className={`flex min-h-12 touch-manipulation items-center justify-between rounded-[6px] px-3 py-3.5 font-label text-sm font-medium tracking-[0.16em] uppercase transition-colors ${
                             isActive
-                              ? "bg-white/[0.05] text-[#efefef]"
-                              : "text-[#c9c9c9] hover:bg-white/[0.04] hover:text-[#efefef]"
+                              ? "bg-[#211833]/75 text-[#f1eef6]"
+                              : "text-[#d7d3de] hover:bg-[#17151f] hover:text-[#f1eef6]"
                           }`}
                         >
                           <span className="flex items-center gap-3">
                             <span
                               aria-hidden="true"
                               className={`h-1.5 w-1.5 rounded-full transition-colors ${
-                                isActive ? "bg-[#b39de6]" : "bg-[#c9c9c9]/30"
+                                isActive
+                                  ? "bg-[#b39de6]"
+                                  : "bg-[rgba(215,211,222,0.3)]"
                               }`}
                             />
                             <span>{item.label}</span>
@@ -434,7 +434,7 @@ export function SiteHeader({
                           <span
                             aria-hidden="true"
                             className={`text-[10px] ${
-                              isActive ? "text-[#b39de6]" : "text-[#ababab]"
+                              isActive ? "text-[#b39de6]" : "text-[#a7a1b3]"
                             }`}
                           >
                             ✦
@@ -446,8 +446,8 @@ export function SiteHeader({
                 </ul>
               </nav>
 
-              <div className="border-t-4 border-double border-[#c9c9c9]/25 px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-center">
-                <p className="font-cormorant text-sm tracking-[0.2em] text-[#ababab] uppercase">
+              <div className="border-t-4 border-double border-[rgba(215,211,222,0.22)] px-5 py-4 pb-[max(1rem,env(safe-area-inset-bottom))] text-center">
+                <p className="font-cormorant text-sm tracking-[0.2em] text-[#a7a1b3] uppercase">
                   {brandSubtitle}
                 </p>
               </div>

@@ -32,12 +32,20 @@ export function splitParagraphs(text: string | null | undefined): string[] {
 /**
  * Safely renders **bold** segments without dangerouslySetInnerHTML.
  */
-export function renderInlineBold(text: string): ReactNode[] {
+export function renderInlineBold(
+  text: string,
+  tone: "light" | "dark" = "dark",
+): ReactNode[] {
   const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  const boldClass =
+    tone === "light"
+      ? "font-semibold text-[#16141a]"
+      : "font-semibold text-[#f1eef6]";
+
   return parts.map((part, index) => {
     if (part.startsWith("**") && part.endsWith("**") && part.length > 4) {
       return (
-        <strong key={index} className="font-semibold text-[#efefef]">
+        <strong key={index} className={boldClass}>
           {part.slice(2, -2)}
         </strong>
       );
@@ -106,22 +114,27 @@ function parseSimpleMarkdown(content: string): MarkdownBlock[] {
 export function RichMarkdownText({
   content,
   className = "",
-  justifyParagraphs = true,
+  tone = "dark",
+  justifyDesktop = true,
 }: {
   content: string;
   className?: string;
-  justifyParagraphs?: boolean;
+  tone?: "light" | "dark";
+  justifyDesktop?: boolean;
 }) {
   const blocks = parseSimpleMarkdown(content);
+  const headingColor = tone === "light" ? "text-[#16141a]" : "text-[#f1eef6]";
+  const textColor = tone === "light" ? "text-[#26232b]" : "text-[#d7d3de]";
+  const bulletColor = tone === "light" ? "text-[#664a91]" : "text-[#b39de6]";
 
   return (
-    <div className={`space-y-4 ${className}`}>
+    <div className={`min-w-0 space-y-4 ${className}`}>
       {blocks.map((block, index) => {
         if (block.type === "heading") {
           return (
             <h4
               key={index}
-              className="prose-reading pt-3 font-label text-sm font-semibold tracking-[0.18em] text-[#e4e4e4] uppercase"
+              className={`prose-reading pt-3 font-label text-sm font-semibold tracking-[0.18em] uppercase ${headingColor}`}
             >
               {block.text}
             </h4>
@@ -134,15 +147,15 @@ export function RichMarkdownText({
               {block.items.map((item, itemIndex) => (
                 <li
                   key={itemIndex}
-                  className="flex items-start gap-3 text-[1.08rem] leading-[1.72] text-[#d4d4d4] sm:text-[1.14rem]"
+                  className={`flex items-start gap-3 text-[1.08rem] leading-[1.72] sm:text-[1.14rem] ${textColor}`}
                 >
                   <span
                     aria-hidden="true"
-                    className="mt-1.5 shrink-0 text-[10px] text-[#b39de6]"
+                    className={`mt-1.5 shrink-0 text-[10px] ${bulletColor}`}
                   >
                     ✦
                   </span>
-                  <span>{renderInlineBold(item)}</span>
+                  <span className="min-w-0">{renderInlineBold(item, tone)}</span>
                 </li>
               ))}
             </ul>
@@ -153,10 +166,10 @@ export function RichMarkdownText({
           <p
             key={index}
             className={`${
-              justifyParagraphs ? "prose-book" : "prose-reading"
-            } max-w-[58ch] text-[1.125rem] leading-[1.76] text-[#d4d4d4] sm:text-[1.1875rem]`}
+              justifyDesktop ? "prose-book-desktop" : "prose-reading"
+            } max-w-[60ch] text-[1.125rem] leading-[1.74] sm:text-[1.1875rem] ${textColor}`}
           >
-            {renderInlineBold(block.text)}
+            {renderInlineBold(block.text, tone)}
           </p>
         );
       })}

@@ -142,8 +142,10 @@ values
   ('consultas', 'Consultas e valores', null, 'carousel', 'active', null, 1),
   ('jogo-anual', 'Jogo Anual', '2027', 'featured', 'active', null, 2),
   ('metodos-tematicos', 'Métodos temáticos', null, 'grid', 'active', null, 3),
-  ('perfumes', 'Perfumes', null, 'grid', 'coming_soon', 'Em breve, os perfumes autorais serão revelados neste capítulo do grimório.', 4),
-  ('banhos', 'Banhos', null, 'grid', 'coming_soon', 'Em breve, os banhos e preparos estarão disponíveis por aqui.', 5)
+  ('perfumes', 'Perfumes', null, 'grid', 'coming_soon', 'Preparos aromáticos autorais, reservados para abertura futura.', 4),
+  ('banhos', 'Banhos', null, 'grid', 'coming_soon', 'Banhos e combinações de ervas, reservados para abertura futura.', 5),
+  ('trabalhos-espirituais', 'Trabalhos Espirituais', null, 'grid', 'coming_soon', 'Atendimentos e rituais específicos, disponíveis quando este capítulo for aberto.', 6),
+  ('cursos', 'Cursos', null, 'grid', 'coming_soon', 'Estudos e formações em cartomancia, reservados para uma próxima etapa.', 7)
 on conflict (slug) do update set
   name = excluded.name,
   subtitle = excluded.subtitle,

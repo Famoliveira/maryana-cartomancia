@@ -76,7 +76,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#050505",
+  themeColor: "#08080a",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -93,10 +93,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         cinzel.variable,
         ebGaramond.variable,
         splash.variable,
-        "dark scroll-smooth",
+        "scroll-smooth",
       ].join(" ")}
     >
-      <body className="min-h-dvh bg-[#050505] font-body text-[#d4d4d4] antialiased selection:bg-white/20 selection:text-[#efefef]">
+      <body className="min-h-dvh bg-[#08080a] font-body text-[#d7d3de] antialiased selection:bg-[#664a91]/30 selection:text-[#f1eef6]">
         {children}
       </body>
     </html>
