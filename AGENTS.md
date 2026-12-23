@@ -60,7 +60,7 @@ Estética de livro antigo ilustrado e contemporâneo (grimório editorial), **pr
 ## Mobile First & Compatibilidade WebView (obrigatório)
 - O celular (320px, 360px, 375px a 430px, incluindo WebView do WhatsApp) é a tela principal, tanto no site público quanto no `/admin`.
 - Zero overflow horizontal (`scrollWidth <= innerWidth`), nunca usar `overflow-x: hidden` em `html`/`body` (usar `overflow-x: clip` apenas em wrappers internos), `min-w-0` em filhos de grid/flex, sem larguras fixas > 100%, sem `mask-image` complexo, sem altura fixa em cartões com texto, `pointer-events-none` em todo ornamento, `touch-action: manipulation` e alvos mínimos de `48px` em hambúrguer e botões.
-- `Reveal` com `threshold: 0.01`, `rootMargin: '0px 0px -24px 0px'` e fallback de `900ms`; Hero nasce imediatamente visível.
+- `Reveal` com `threshold: 0.01`, `rootMargin: '0px 0px -24px 0px'` (via `IntersectionObserver` + fallback passivo de scroll/resize e respeito a `prefers-reduced-motion`, sem timeout global); Hero nasce imediatamente visível.
 - O desktop (1280px+) deve ser uma expansão editorial própria (2 colunas assimétricas no Hero com texto+CTAs à esquerda e retrato oval à direita, 2 colunas equilibradas com filete vertical no Sobre, 2 colunas com xilogravura lateral emoldurada no Jogo Anual, 2x2 nas Páginas Seladas e Feedbacks em largura editorial sem vazios laterais).
 
 ## Problemas da referência antiga (PROIBIDO repetir)
@@ -78,7 +78,7 @@ Estética de livro antigo ilustrado e contemporâneo (grimório editorial), **pr
   - Envio direto ao banco via Route Handler (`/api/feedback`) com validação Zod, honeypot anti-bot e status inicial obrigatório `'pending'`.
   - Nunca liberar `SELECT` público direto na tabela `feedbacks` nem expor `author_name_private` fora do `/admin`. A página pública lê apenas da view `public_feedbacks` (`status = 'approved'`, sem o campo de nome privado).
 - Auth `/admin`: Supabase Auth com e-mail/senha, cadastro público desativado, autorização validada por `admin_users` + função SQL `public.is_admin()` em todas as políticas RLS.
-- Anti-pausa Supabase Free: rota `GET /api/keep-alive` (`force-dynamic`), protegida por `Authorization: Bearer <CRON_SECRET>`, gravando na tabela `keep_alive` via Cron Job da Vercel.
+- Anti-pausa Supabase Free: rota `GET /api/keep-alive` (dinâmica via `connection()` com `Cache-Control: no-store`), protegida por `Authorization: Bearer <CRON_SECRET>` com comparação em tempo constante, fazendo upsert na tabela `keep_alive` (`id = 1`) via Cron Job diário da Vercel (`vercel.json`, `"0 9 * * *"`).
 
 ## Painel Administrativo (`/admin` — Fase 3)
 - **Segurança em camadas:** `src/proxy.ts` (`matcher: ["/admin/:path*"]`) atualiza sessão SSR e bloqueia acesso sem sessão ou fora de `public.admin_users`; cada Server Component chama `requireAdmin()` e toda Server Action chama `requireAdminAction()` antes de gravar usando o client autenticado sob RLS (`public.is_admin()`). `SUPABASE_SERVICE_ROLE_KEY` é estritamente server-side (nunca em `NEXT_PUBLIC_*` nem no bundle cliente).
@@ -93,8 +93,12 @@ Estética de livro antigo ilustrado e contemporâneo (grimório editorial), **pr
   - `/admin/conta` — e-mail autenticado, troca de senha e logout.
 - **Cadastro de admin local:** `npm run admin:create` (`scripts/create-admin.mjs`) lê `.env.local` sem imprimir valores, pede e-mail e senha oculta no terminal e faz upsert idempotente em `public.admin_users`.
 - **Teste local:** rode `npm run dev`, crie a conta com `npm run admin:create` e acesse `http://localhost:3000/admin`.
-- **Export estático (GitHub Pages):** `.github/workflows/pages-preview.yml` isola `/admin`, `/api` e `src/proxy.ts` no ambiente de CI para manter a prévia estática funcionando sem vazar código administrativo.
-- **Fase 4 (pendente):** deploy na Vercel com variáveis de ambiente de produção, rota `GET /api/keep-alive` + Cron Job da Vercel, e conferência final ponta a ponta em produção.
+- **Export estático (GitHub Pages):** `.github/workflows/pages-preview.yml` isola `/admin`, `/api` e `src/proxy.ts` no ambiente de CI para manter a prévia estática funcionando sem vazar código administrativo (`https://famoliveira.github.io/maryana-cartomancia/`).
+- **Fase 4 (concluída — Produção na Vercel):**
+  - Projeto `maryana-cartomancia` publicado na Vercel (Hobby) vinculado ao repositório `Famoliveira/maryana-cartomancia` (branch `master`): `https://maryana-cartomancia.vercel.app`.
+  - Variáveis configuradas em Production e Preview na Vercel (`NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `CRON_SECRET` — segredos estritamente server-side).
+  - Rota `GET /api/keep-alive` + cron diário `0 9 * * *` em `vercel.json` validados em produção (`401` sem/com auth inválida, `200` com `CRON_SECRET` atualizando `keep_alive.last_ping_at`).
+  - Próximo passo operacional: criar a conta real da Maryana via `npm run admin:create` (com e-mail e senha definidos por ela).
 
 <!-- BEGIN:nextjs-agent-rules -->
 

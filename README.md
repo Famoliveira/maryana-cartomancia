@@ -12,8 +12,8 @@ Site oficial em página única com estética de **Grimório Editorial** (fólios
 Copie `.env.example` para `.env.local` e preencha no seu ambiente local (nunca commite `.env.local`):
 - `NEXT_PUBLIC_SUPABASE_URL` — URL pública do projeto Supabase
 - `NEXT_PUBLIC_SUPABASE_ANON_KEY` — chave pública (anon/publishable)
-- `SUPABASE_SERVICE_ROLE_KEY` — **somente servidor** (usada em `/api/feedback` e `scripts/create-admin.mjs`; nunca exposta no cliente)
-- `CRON_SECRET` — segredo para a rota `/api/keep-alive` (Fase 4)
+- `SUPABASE_SERVICE_ROLE_KEY` — **somente servidor** (usada em `/api/feedback`, `/api/keep-alive` e `scripts/create-admin.mjs`; nunca exposta no cliente)
+- `CRON_SECRET` — segredo de proteção `Authorization: Bearer <CRON_SECRET>` da rota `GET /api/keep-alive` (enviado automaticamente pelo Cron Job da Vercel)
 
 ## Criar ou atualizar conta administradora
 O cadastro público no Supabase Auth permanece desativado. Para criar a conta da administradora ou vincular um usuário existente em `public.admin_users`:
@@ -37,5 +37,5 @@ npm run dev
 - Painel administrativo: `http://localhost:3000/admin` (redireciona para `/admin/login` quando sem sessão)
 
 ## Prévia estática (GitHub Pages) vs Produção (Vercel)
-- **GitHub Pages** (`.github/workflows/pages-preview.yml`): exporta apenas a página pública estática (isolando `/admin`, `/api/*` e `src/proxy.ts` no runner de CI).
-- **Vercel (Fase 4)**: hospeda o app Next.js completo com `/admin`, `/api/feedback`, revalidação imediata (`updateTag` + `revalidatePath`) e `/api/keep-alive`.
+- **Produção oficial (Vercel):** `https://maryana-cartomancia.vercel.app` — hospeda o app Next.js completo com `/admin`, `/api/feedback`, revalidação imediata (`updateTag` + `revalidatePath`) e `GET /api/keep-alive` acionado diariamente pelo Cron Job em `vercel.json` (`0 9 * * *`, compatível com Vercel Hobby).
+- **Prévia estática (GitHub Pages):** `https://famoliveira.github.io/maryana-cartomancia/` (`.github/workflows/pages-preview.yml`) — exporta apenas a página pública estática (isolando `/admin`, `/api/*` e `src/proxy.ts` no runner de CI).
