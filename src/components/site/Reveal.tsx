@@ -9,10 +9,10 @@ type RevealProps = {
 };
 
 /**
- * WebView-safe scroll reveal:
- * - threshold 0.01, rootMargin "0px 0px -24px 0px"
- * - scroll fallback + 900ms hard safety fallback so nothing can ever stay at opacity: 0
- * - respects prefers-reduced-motion and never applies pointer-events-none
+ * Scroll-driven reveal via IntersectionObserver + passive scroll fallback:
+ * - No global 900ms timer so below-the-fold sections genuinely reveal on scroll.
+ * - Immediately visible when prefers-reduced-motion is active or element is in viewport.
+ * - Never applies pointer-events-none.
  */
 export function Reveal({
   children,
@@ -26,17 +26,23 @@ export function Reveal({
     const el = ref.current;
     if (!el) return;
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      typeof IntersectionObserver === "undefined"
+    ) {
       return;
     }
 
-    const rect = el.getBoundingClientRect();
-    if (rect.top < window.innerHeight) {
+    const isInOrAboveViewport = () => {
+      const rect = el.getBoundingClientRect();
+      return rect.top < window.innerHeight + 24;
+    };
+
+    if (isInOrAboveViewport()) {
       return;
     }
 
     let revealed = false;
-    let fallbackTimer: number | null = null;
 
     const reveal = () => {
       if (revealed) return;
@@ -44,10 +50,7 @@ export function Reveal({
       setState("visible");
       observer.disconnect();
       window.removeEventListener("scroll", onScrollFallback);
-      if (fallbackTimer !== null) {
-        window.clearTimeout(fallbackTimer);
-        fallbackTimer = null;
-      }
+      window.removeEventListener("resize", onScrollFallback);
     };
 
     const observer = new IntersectionObserver(
@@ -63,30 +66,26 @@ export function Reveal({
     );
 
     const onScrollFallback = () => {
-      const currentRect = el.getBoundingClientRect();
-      if (currentRect.top < window.innerHeight + 60) {
+      if (isInOrAboveViewport()) {
         reveal();
       }
     };
 
     const frame = requestAnimationFrame(() => {
-      if (el.getBoundingClientRect().top < window.innerHeight) {
+      if (isInOrAboveViewport()) {
         return;
       }
       setState("hidden");
       observer.observe(el);
       window.addEventListener("scroll", onScrollFallback, { passive: true });
-      // Hard 900ms safety fallback guarantees no block ever remains invisible in mobile WebViews
-      fallbackTimer = window.setTimeout(reveal, 900);
+      window.addEventListener("resize", onScrollFallback, { passive: true });
     });
 
     return () => {
       cancelAnimationFrame(frame);
       observer.disconnect();
       window.removeEventListener("scroll", onScrollFallback);
-      if (fallbackTimer !== null) {
-        window.clearTimeout(fallbackTimer);
-      }
+      window.removeEventListener("resize", onScrollFallback);
     };
   }, []);
 

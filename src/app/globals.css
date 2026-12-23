@@ -202,3 +202,40 @@ textarea:focus-visible {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* "Modo computador" on phones (coarse touch, no hover, portrait, wide virtual viewport >= 768px):
+ * Scales base typography cleanly (135%), ensures 56px touch controls, and stacks admin grids to 1 column
+ * without affecting desktop mouse users or normal mobile viewports (< 768px). */
+@media (pointer: coarse) and (hover: none) and (orientation: portrait) and (min-width: 768px) {
+  html {
+    font-size: 135%;
+  }
+
+  button,
+  a[role="button"],
+  input:not([type="checkbox"]),
+  select,
+  textarea {
+    min-height: 56px;
+  }
+
+  .admin-desktop-mode-stack {
+    grid-template-columns: minmax(0, 1fr) !important;
+  }
+
+  .admin-desktop-mode-sidebar {
+    display: none !important;
+  }
+
+  .admin-desktop-mode-bottomnav {
+    display: block !important;
+  }
+
+  .admin-desktop-mode-main {
+    padding-bottom: 7.5rem !important;
+  }
+
+  .admin-desktop-mode-unsaved {
+    bottom: calc(4.75rem + env(safe-area-inset-bottom)) !important;
+  }
+}

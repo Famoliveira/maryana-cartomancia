@@ -11,6 +11,7 @@ import {
 import { Reveal } from "@/components/site/Reveal";
 import { ServiceDetailModal } from "@/components/site/ServiceDetailModal";
 import type { NormalizedService } from "@/lib/queries/public-site";
+import { resolveServiceWhatsAppMessage } from "@/lib/normalize";
 import { splitParagraphs, toRoman } from "@/lib/text-format";
 import { buildWhatsAppUrl, formatPriceBRL } from "@/lib/whatsapp";
 
@@ -51,6 +52,8 @@ export function ConsultationsSection({
   const trackRef = useRef<HTMLDivElement>(null);
   const cardRefs = useRef<Array<HTMLElement | null>>([]);
   const [activeIndex, setActiveIndex] = useState(0);
+  const [canScrollPrev, setCanScrollPrev] = useState(false);
+  const [canScrollNext, setCanScrollNext] = useState(services.length > 1);
   const [selectedService, setSelectedService] =
     useState<NormalizedService | null>(null);
 
@@ -74,13 +77,15 @@ export function ConsultationsSection({
       const track = trackRef.current;
       if (!card || !track) return;
 
-      const isDesktop = window.innerWidth >= 1024;
-      const targetLeft = isDesktop
+      const isSnapStart = window.innerWidth >= 640;
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      const rawLeft = isSnapStart
         ? card.offsetLeft - 4
         : card.offsetLeft - Math.max(0, (track.clientWidth - card.clientWidth) / 2);
+      const targetLeft = Math.max(0, Math.min(maxScroll, rawLeft));
 
       track.scrollTo({
-        left: Math.max(0, targetLeft),
+        left: targetLeft,
         behavior: "smooth",
       });
       setActiveIndex(clamped);
@@ -93,37 +98,53 @@ export function ConsultationsSection({
     if (!track) return;
 
     let rafId = 0;
-    const handleScroll = () => {
-      cancelAnimationFrame(rafId);
-      rafId = requestAnimationFrame(() => {
-        const isDesktop = window.innerWidth >= 1024;
-        const anchorPoint = isDesktop
-          ? track.scrollLeft + 24
-          : track.scrollLeft + track.clientWidth / 2;
+    const syncScrollState = () => {
+      const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+      const atStart = track.scrollLeft <= 4;
+      const atEnd = maxScroll <= 4 || track.scrollLeft >= maxScroll - 4;
+      setCanScrollPrev(!atStart);
+      setCanScrollNext(!atEnd);
 
-        let closestIndex = 0;
-        let closestDistance = Number.POSITIVE_INFINITY;
+      if (atEnd && services.length > 0 && maxScroll > 4) {
+        setActiveIndex(services.length - 1);
+        return;
+      }
 
-        cardRefs.current.forEach((card, index) => {
-          if (!card) return;
-          const cardRefPoint = isDesktop
-            ? card.offsetLeft
-            : card.offsetLeft + card.clientWidth / 2;
-          const dist = Math.abs(cardRefPoint - anchorPoint);
-          if (dist < closestDistance) {
-            closestDistance = dist;
-            closestIndex = index;
-          }
-        });
+      const isSnapStart = window.innerWidth >= 640;
+      const anchorPoint = isSnapStart
+        ? track.scrollLeft + 24
+        : track.scrollLeft + track.clientWidth / 2;
 
-        setActiveIndex(closestIndex);
+      let closestIndex = 0;
+      let closestDistance = Number.POSITIVE_INFINITY;
+
+      cardRefs.current.forEach((card, index) => {
+        if (!card) return;
+        const cardRefPoint = isSnapStart
+          ? card.offsetLeft
+          : card.offsetLeft + card.clientWidth / 2;
+        const dist = Math.abs(cardRefPoint - anchorPoint);
+        if (dist < closestDistance) {
+          closestDistance = dist;
+          closestIndex = index;
+        }
       });
+
+      setActiveIndex(closestIndex);
     };
 
+    const handleScroll = () => {
+      cancelAnimationFrame(rafId);
+      rafId = requestAnimationFrame(syncScrollState);
+    };
+
+    syncScrollState();
     track.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll, { passive: true });
     return () => {
       cancelAnimationFrame(rafId);
       track.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
     };
   }, [services.length]);
 
@@ -207,21 +228,21 @@ export function ConsultationsSection({
           <button
             type="button"
             onClick={() => scrollToIndex(activeIndex - 1)}
-            disabled={activeIndex === 0}
+            disabled={!canScrollPrev || activeIndex === 0}
             aria-label="Consulta anterior"
             className="hidden lg:inline-flex absolute top-1/2 left-0 z-20 h-12 w-12 -translate-y-1/2 cursor-pointer touch-manipulation items-center justify-center rounded-[6px] border border-[rgba(215,211,222,0.34)] bg-[#111016] text-[#f1eef6] transition-colors duration-200 hover:border-[#b39de6] hover:bg-[#17151f] active:scale-95 disabled:pointer-events-none disabled:opacity-25"
           >
-            <ChevronLeft className="h-5 w-5" />
+            <ChevronLeft className="h-5 w-5 shrink-0" />
           </button>
 
           <button
             type="button"
             onClick={() => scrollToIndex(activeIndex + 1)}
-            disabled={activeIndex === services.length - 1}
+            disabled={!canScrollNext || activeIndex >= services.length - 1}
             aria-label="Próxima consulta"
             className="hidden lg:inline-flex absolute top-1/2 right-0 z-20 h-12 w-12 -translate-y-1/2 cursor-pointer touch-manipulation items-center justify-center rounded-[6px] border border-[rgba(215,211,222,0.34)] bg-[#111016] text-[#f1eef6] transition-colors duration-200 hover:border-[#b39de6] hover:bg-[#17151f] active:scale-95 disabled:pointer-events-none disabled:opacity-25"
           >
-            <ChevronRight className="h-5 w-5" />
+            <ChevronRight className="h-5 w-5 shrink-0" />
           </button>
 
           {/* Horizontal snap track — safe on 320/360/375px with zero overflow */}
@@ -232,8 +253,13 @@ export function ConsultationsSection({
             {services.map((service, index) => {
               const isFocused = index === activeIndex;
               const waUrl = buildWhatsAppUrl(
-                service.whatsapp_message ||
-                  `Oi! Vim pelo site e quero agendar: ${service.title}.`,
+                resolveServiceWhatsAppMessage({
+                  whatsappMessage: service.whatsapp_message,
+                  title: service.title,
+                  kind: "consulta",
+                  priceCents: service.price_cents,
+                  durationLabel: service.duration_label,
+                }),
                 whatsappWaMe,
               );
               const teaser = getCardTeaser(service);
@@ -335,19 +361,19 @@ export function ConsultationsSection({
 
           {/* Mobile arrows + thumb-friendly pagination dots + counter */}
           <div className="mt-4 flex flex-col items-center gap-3">
-            <div className="flex items-center gap-1.5">
+            <div className="flex items-center gap-1">
               <button
                 type="button"
                 onClick={() => scrollToIndex(activeIndex - 1)}
-                disabled={activeIndex === 0}
+                disabled={!canScrollPrev || activeIndex === 0}
                 aria-label="Consulta anterior"
-                className="inline-flex h-12 w-12 cursor-pointer touch-manipulation items-center justify-center rounded-[6px] border border-[rgba(215,211,222,0.3)] bg-[#111016] text-[#f1eef6] transition-colors hover:border-[#b39de6] active:scale-95 disabled:opacity-30 lg:hidden"
+                className="inline-flex h-12 w-12 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-[6px] border border-[rgba(215,211,222,0.3)] bg-[#111016] text-[#f1eef6] transition-colors hover:border-[#b39de6] active:scale-95 disabled:opacity-30 lg:hidden"
               >
-                <ChevronLeft className="h-4 w-4" />
+                <ChevronLeft className="h-4 w-4 shrink-0" />
               </button>
 
               <div
-                className="flex flex-wrap items-center justify-center gap-0.5 sm:gap-1"
+                className="flex flex-wrap items-center justify-center"
                 role="tablist"
                 aria-label="Posição no carrossel"
               >
@@ -361,14 +387,14 @@ export function ConsultationsSection({
                       aria-selected={isCurrent}
                       role="tab"
                       onClick={() => scrollToIndex(index)}
-                      className="inline-flex h-10 min-w-6 cursor-pointer touch-manipulation items-center justify-center px-1"
+                      className="inline-flex h-11 min-w-11 cursor-pointer touch-manipulation items-center justify-center"
                     >
                       <span
                         aria-hidden="true"
                         className={`block h-2 rounded-full transition-all duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           isCurrent
                             ? "w-6 bg-[#b39de6]"
-                            : "w-2 bg-[rgba(215,211,222,0.3)] hover:bg-[rgba(215,211,222,0.6)]"
+                            : "w-2 bg-[rgba(215,211,222,0.34)] hover:bg-[rgba(215,211,222,0.65)]"
                         }`}
                       />
                     </button>
@@ -379,11 +405,11 @@ export function ConsultationsSection({
               <button
                 type="button"
                 onClick={() => scrollToIndex(activeIndex + 1)}
-                disabled={activeIndex === services.length - 1}
+                disabled={!canScrollNext || activeIndex >= services.length - 1}
                 aria-label="Próxima consulta"
-                className="inline-flex h-12 w-12 cursor-pointer touch-manipulation items-center justify-center rounded-[6px] border border-[rgba(215,211,222,0.3)] bg-[#111016] text-[#f1eef6] transition-colors hover:border-[#b39de6] active:scale-95 disabled:opacity-30 lg:hidden"
+                className="inline-flex h-12 w-12 shrink-0 cursor-pointer touch-manipulation items-center justify-center rounded-[6px] border border-[rgba(215,211,222,0.3)] bg-[#111016] text-[#f1eef6] transition-colors hover:border-[#b39de6] active:scale-95 disabled:opacity-30 lg:hidden"
               >
-                <ChevronRight className="h-4 w-4" />
+                <ChevronRight className="h-4 w-4 shrink-0" />
               </button>
             </div>
 

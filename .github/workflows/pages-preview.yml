@@ -33,9 +33,9 @@ jobs:
       - name: Install dependencies
         run: npm ci
 
-      - name: Prepare static export (strip server-only API routes & cache directive in CI workspace only)
+      - name: Prepare static export (strip server-only API, admin & proxy in CI workspace only)
         run: |
-          rm -rf src/app/api
+          rm -rf src/app/api src/app/admin src/components/admin src/lib/admin src/proxy.ts
           sed -i '/next\/cache/d; /"use cache";/d; /cacheLife(/d; /cacheTag(/d' src/lib/queries/public-site.ts
 
       - name: Build static preview

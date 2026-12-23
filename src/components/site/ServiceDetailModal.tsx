@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { Clock, MessageCircle, X } from "lucide-react";
 import { LeafyBranchDivider } from "@/components/ornaments";
+import { resolveServiceWhatsAppMessage } from "@/lib/normalize";
 import type { NormalizedService } from "@/lib/queries/public-site";
 import { splitParagraphs } from "@/lib/text-format";
 import { buildWhatsAppUrl, formatPriceBRL } from "@/lib/whatsapp";
@@ -25,6 +26,7 @@ export function ServiceDetailModal({
     useState<NormalizedService | null>(service);
   const [visible, setVisible] = useState(false);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const modalPanelRef = useRef<HTMLDivElement>(null);
   const prevActiveRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -68,6 +70,24 @@ export function ServiceDetailModal({
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         onClose();
+        return;
+      }
+      if (event.key === "Tab" && modalPanelRef.current) {
+        const focusables = Array.from(
+          modalPanelRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          ),
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -88,8 +108,13 @@ export function ServiceDetailModal({
   );
   const exampleParagraphs = splitParagraphs(renderedService.example_text);
   const waUrl = buildWhatsAppUrl(
-    renderedService.whatsapp_message ||
-      `Oi! Vim pelo site e quero agendar: ${renderedService.title}.`,
+    resolveServiceWhatsAppMessage({
+      whatsappMessage: renderedService.whatsapp_message,
+      title: renderedService.title,
+      kind: "consulta",
+      priceCents: renderedService.price_cents,
+      durationLabel: renderedService.duration_label,
+    }),
     whatsappWaMe,
   );
 
@@ -111,7 +136,8 @@ export function ServiceDetailModal({
       />
 
       <div
-        className={`relative z-10 flex max-h-[86dvh] w-full flex-col overflow-hidden rounded-t-[10px] border border-[rgba(215,211,222,0.38)] bg-[#111016] shadow-[0_24px_70px_rgba(0,0,0,0.9)] outline outline-1 -outline-offset-[6px] outline-[rgba(215,211,222,0.14)] transition-[opacity,transform] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] sm:max-w-2xl sm:rounded-[8px] ${
+        ref={modalPanelRef}
+        className={`relative z-10 flex max-h-[86dvh] w-full flex-col overflow-hidden overscroll-contain rounded-t-[10px] border border-[rgba(215,211,222,0.38)] bg-[#111016] shadow-[0_24px_70px_rgba(0,0,0,0.9)] outline outline-1 -outline-offset-[6px] outline-[rgba(215,211,222,0.14)] transition-[opacity,transform] duration-250 ease-[cubic-bezier(0.22,1,0.36,1)] sm:max-w-2xl sm:rounded-[8px] ${
           visible
             ? "translate-y-0 scale-100 opacity-100"
             : "translate-y-8 opacity-0 sm:translate-y-2 sm:scale-[0.97]"
@@ -166,7 +192,7 @@ export function ServiceDetailModal({
           </div>
         </div>
 
-        <div className="flex-1 space-y-5 overflow-y-auto px-5 py-6 sm:px-8 sm:py-7">
+        <div className="flex-1 space-y-5 overflow-y-auto overscroll-contain px-5 py-6 sm:px-8 sm:py-7">
           {descriptionParagraphs.length > 0 && (
             <div className="mx-auto max-w-[58ch] space-y-4">
               {descriptionParagraphs.map((paragraph, index) => (

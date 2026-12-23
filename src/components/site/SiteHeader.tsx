@@ -35,6 +35,7 @@ export function SiteHeader({
 
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const drawerPanelRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<number | null>(null);
   const openRafRef = useRef<number | null>(null);
   const navLockRef = useRef<{
@@ -148,7 +149,7 @@ export function SiteHeader({
         return;
       }
 
-      const headerOffset = window.innerWidth >= 1024 ? 124 : 112;
+      const headerOffset = window.innerWidth >= 1280 ? 124 : 112;
       let current = ids[0];
 
       for (const id of ids) {
@@ -195,6 +196,24 @@ export function SiteHeader({
     const handleKeyDown = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         closeDrawer(true);
+        return;
+      }
+      if (event.key === "Tab" && drawerPanelRef.current) {
+        const focusables = Array.from(
+          drawerPanelRef.current.querySelectorAll<HTMLElement>(
+            'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+          ),
+        );
+        if (focusables.length === 0) return;
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
       }
     };
 
@@ -242,29 +261,29 @@ export function SiteHeader({
     <>
       {/* Constant dark header with classic double silver border */}
       <header className="fixed inset-x-0 top-0 z-50 border-b-4 border-double border-[rgba(215,211,222,0.28)] bg-[rgba(8,8,10,0.94)]">
-        <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:h-[80px] lg:gap-4 lg:px-8">
+        <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-2 px-3.5 sm:gap-3 sm:px-6 xl:h-[80px] xl:gap-4 xl:px-8">
           <a
             href="#inicio"
             onClick={(e) =>
               handleDesktopNavClick(e, navItems[0]?.id ?? "inicio")
             }
-            className="group flex min-w-0 touch-manipulation items-center gap-2.5 lg:shrink-0 lg:gap-3"
+            className="group flex min-w-0 touch-manipulation items-center gap-2 sm:gap-2.5 xl:shrink-0 xl:gap-3"
           >
-            <MonogramMQ className="h-10 w-10 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 sm:h-11 sm:w-11" />
-            <div className="min-w-0 leading-tight lg:shrink-0">
-              <span className="block truncate font-logo text-[1.12rem] tracking-[0.02em] text-[#f1eef6] sm:text-[1.28rem] lg:overflow-visible lg:whitespace-nowrap">
+            <MonogramMQ className="h-9 w-9 shrink-0 transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-105 sm:h-11 sm:w-11" />
+            <div className="min-w-0 leading-tight xl:shrink-0">
+              <span className="block whitespace-nowrap font-logo text-[1.06rem] tracking-[0.015em] text-[#f1eef6] sm:text-[1.28rem]">
                 {brandName}
               </span>
-              <span className="block truncate font-cormorant text-[0.76rem] font-medium tracking-[0.18em] text-[#a7a1b3] uppercase sm:text-[0.82rem] lg:overflow-visible lg:whitespace-nowrap">
+              <span className="block whitespace-nowrap font-cormorant text-[0.68rem] font-medium tracking-[0.11em] text-[#c6c1ce] uppercase sm:text-[0.82rem] sm:tracking-[0.18em]">
                 {brandSubtitle}
               </span>
             </div>
           </a>
 
-          {/* Desktop navigation */}
+          {/* Desktop horizontal navigation (xl+ so 980px/1024px use crisp drawer with zero squeeze) */}
           <nav
             aria-label="Navegação principal"
-            className="hidden items-center gap-0.5 lg:flex xl:gap-1"
+            className="hidden items-center gap-1 xl:flex"
           >
             {navItems.map((item) => {
               const isActive = activeId === item.id;
@@ -274,7 +293,7 @@ export function SiteHeader({
                   href={`#${item.id}`}
                   onClick={(e) => handleDesktopNavClick(e, item.id)}
                   aria-current={isActive ? "location" : undefined}
-                  className={`group relative shrink-0 touch-manipulation whitespace-nowrap px-2 py-2.5 font-label text-[12px] font-medium tracking-[0.1em] uppercase transition-colors duration-200 xl:px-2.5 xl:text-[13px] xl:tracking-[0.12em] ${
+                  className={`group relative shrink-0 touch-manipulation whitespace-nowrap px-2.5 py-2.5 font-label text-[13px] font-medium tracking-[0.12em] uppercase transition-colors duration-200 ${
                     isActive
                       ? "text-[#f1eef6]"
                       : "text-[#c6c1ce] hover:text-[#f1eef6]"
@@ -294,7 +313,7 @@ export function SiteHeader({
             })}
           </nav>
 
-          {/* Animated hamburger trigger (mobile — 48x48px touch target) */}
+          {/* Animated hamburger trigger (mobile + tablet up to xl — 48x48px touch target) */}
           <button
             ref={menuButtonRef}
             type="button"
@@ -313,7 +332,7 @@ export function SiteHeader({
             }
             aria-expanded={drawerVisible}
             aria-controls="mobile-nav-drawer"
-            className="relative z-10 inline-flex h-12 w-12 shrink-0 cursor-pointer touch-manipulation select-none flex-col items-center justify-center gap-[5px] rounded-[6px] border border-[rgba(215,211,222,0.36)] bg-[#111016] text-[#f1eef6] transition-colors duration-200 hover:border-[#b39de6] hover:bg-[#17151f] active:scale-95 lg:hidden"
+            className="relative z-10 inline-flex h-12 w-12 shrink-0 cursor-pointer touch-manipulation select-none flex-col items-center justify-center gap-[5px] rounded-[6px] border border-[rgba(215,211,222,0.36)] bg-[#111016] text-[#f1eef6] transition-colors duration-200 hover:border-[#b39de6] hover:bg-[#17151f] active:scale-95 xl:hidden"
           >
             <span
               aria-hidden="true"
@@ -338,14 +357,14 @@ export function SiteHeader({
       </header>
 
       {/* Fixed header spacer */}
-      <div aria-hidden="true" className="h-[76px] lg:h-[84px]" />
+      <div aria-hidden="true" className="h-[76px] xl:h-[84px]" />
 
-      {/* Mobile Drawer rendered in Portal above all stacking contexts */}
+      {/* Mobile/Tablet Drawer rendered in Portal above all stacking contexts */}
       {drawerMounted &&
         typeof document !== "undefined" &&
         createPortal(
           <div
-            className="fixed inset-0 z-[60] lg:hidden"
+            className="fixed inset-0 z-[60] xl:hidden"
             role="dialog"
             aria-modal="true"
             aria-label="Menu de navegação"
@@ -362,7 +381,8 @@ export function SiteHeader({
             />
 
             <div
-              className={`fixed inset-y-0 right-0 z-10 flex w-full max-w-[min(330px,88vw)] flex-col border-l border-[rgba(215,211,222,0.28)] bg-[#08080a] shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              ref={drawerPanelRef}
+              className={`fixed inset-y-0 right-0 z-10 flex w-full max-w-[min(330px,88vw)] flex-col overscroll-contain border-l border-[rgba(215,211,222,0.28)] bg-[#08080a] shadow-2xl transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 drawerVisible ? "translate-x-0" : "translate-x-full"
               }`}
             >
@@ -391,7 +411,7 @@ export function SiteHeader({
 
               <nav
                 aria-label="Seções do site"
-                className="flex-1 overflow-y-auto px-5 py-6"
+                className="flex-1 overflow-y-auto overscroll-contain px-5 py-6"
               >
                 <ul className="divide-y divide-[rgba(215,211,222,0.12)]">
                   {navItems.map((item, index) => {

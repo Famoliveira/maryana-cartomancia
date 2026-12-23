@@ -47,7 +47,6 @@ export function FaqSection({
   return (
     <section
       id="perguntas"
-      data-hide-floating-wa="true"
       className="relative scroll-mt-[80px] px-4 py-16 sm:px-6 sm:py-22 lg:scroll-mt-[88px] lg:px-10"
     >
       <div className="mx-auto max-w-4xl min-w-0">

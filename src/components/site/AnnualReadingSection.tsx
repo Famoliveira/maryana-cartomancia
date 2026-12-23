@@ -7,6 +7,7 @@ import {
 } from "@/components/ornaments";
 import { Reveal } from "@/components/site/Reveal";
 import type { NormalizedCategory } from "@/lib/queries/public-site";
+import { resolveServiceWhatsAppMessage } from "@/lib/normalize";
 import { renderInlineBold, splitParagraphs } from "@/lib/text-format";
 import { buildWhatsAppUrl, formatPriceBRL } from "@/lib/whatsapp";
 
@@ -30,8 +31,13 @@ export function AnnualReadingSection({
     featured.full_description || featured.short_description,
   );
   const waUrl = buildWhatsAppUrl(
-    featured.whatsapp_message ||
-      `Oi! Vim pelo site e quero agendar: ${featured.title}.`,
+    resolveServiceWhatsAppMessage({
+      whatsappMessage: featured.whatsapp_message,
+      title: featured.title,
+      kind: "jogo-anual",
+      priceCents: featured.price_cents,
+      durationLabel: featured.duration_label,
+    }),
     whatsappWaMe,
   );
 

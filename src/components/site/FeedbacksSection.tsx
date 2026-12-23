@@ -141,6 +141,8 @@ export function FeedbacksSection({
             <div
               role="radiogroup"
               aria-label="Avaliação de 1 a 5 estrelas"
+              aria-describedby="feedback-rating-hint"
+              aria-required="true"
               className="mt-3 flex flex-wrap items-center gap-2"
               onPointerLeave={(e) => {
                 if (e.pointerType === "mouse") setHoverRating(null);
@@ -149,19 +151,43 @@ export function FeedbacksSection({
               {[1, 2, 3, 4, 5].map((value) => {
                 const isFilled = value <= displayRating;
                 const isSelected = value === rating;
+                const tabStop =
+                  rating === 0 ? value === 1 : value === rating;
                 return (
                   <button
                     key={value}
                     type="button"
                     role="radio"
+                    tabIndex={tabStop ? 0 : -1}
                     aria-checked={isSelected}
                     aria-label={`${value} ${value === 1 ? "estrela" : "estrelas"}`}
                     onClick={() => {
                       setRating(value);
                       setHoverRating(null);
-                      setError((prev) =>
-                        prev?.includes("estrelas") ? null : prev,
-                      );
+                      setError(null);
+                    }}
+                    onKeyDown={(e) => {
+                      if (e.key === "ArrowRight" || e.key === "ArrowUp") {
+                        e.preventDefault();
+                        const next = Math.min(5, (rating || 0) + 1);
+                        setRating(next);
+                        setError(null);
+                        const radios =
+                          e.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(
+                            '[role="radio"]',
+                          );
+                        radios?.[next - 1]?.focus();
+                      } else if (e.key === "ArrowLeft" || e.key === "ArrowDown") {
+                        e.preventDefault();
+                        const next = Math.max(1, (rating || 2) - 1);
+                        setRating(next);
+                        setError(null);
+                        const radios =
+                          e.currentTarget.parentElement?.querySelectorAll<HTMLButtonElement>(
+                            '[role="radio"]',
+                          );
+                        radios?.[next - 1]?.focus();
+                      }
                     }}
                     onPointerEnter={(e) => {
                       if (e.pointerType === "mouse") setHoverRating(value);
@@ -181,13 +207,14 @@ export function FeedbacksSection({
               })}
             </div>
             <p
+              id="feedback-rating-hint"
               className={`mt-2.5 text-[0.98rem] leading-snug transition-colors duration-200 ${
                 displayRating > 0 ? "text-[#c8b6f2]" : "text-[#c6c1ce]"
               }`}
             >
               {displayRating > 0
                 ? RATING_LABELS[displayRating]
-                : "Toque nas estrelas para avaliar."}
+                : "Toque nas estrelas para avaliar (ou use as setas do teclado)."}
             </p>
           </div>
 
@@ -206,9 +233,13 @@ export function FeedbacksSection({
               id="feedback-author-private"
               name="author_name_private"
               type="text"
+              autoComplete="name"
               maxLength={120}
               value={authorNamePrivate}
-              onChange={(e) => setAuthorNamePrivate(e.target.value)}
+              onChange={(e) => {
+                setAuthorNamePrivate(e.target.value);
+                if (error) setError(null);
+              }}
               placeholder="Como você prefere ser identificada(o) apenas pela Maryana"
               className="mt-2 min-h-12 w-full rounded-[6px] border border-[rgba(215,211,222,0.32)] bg-[#08080a] px-4 py-3 text-[1.05rem] text-[#f1eef6] placeholder:text-[#a7a1b3] transition-colors focus:border-[#b39de6]"
             />
@@ -229,7 +260,11 @@ export function FeedbacksSection({
               </label>
               <span
                 className={`text-[0.95rem] font-medium ${
-                  trimmedLength > 800 ? "text-rose-300" : "text-[#c6c1ce]"
+                  trimmedLength > 800
+                    ? "text-rose-300"
+                    : trimmedLength >= 10
+                      ? "text-emerald-300"
+                      : "text-[#c6c1ce]"
                 }`}
               >
                 {trimmedLength}/800
@@ -241,11 +276,24 @@ export function FeedbacksSection({
               required
               rows={4}
               maxLength={800}
+              aria-describedby="feedback-comment-hint"
+              aria-invalid={Boolean(error && trimmedLength < 10)}
               value={comment}
-              onChange={(e) => setComment(e.target.value)}
+              onChange={(e) => {
+                setComment(e.target.value);
+                if (error) setError(null);
+              }}
               placeholder="Conte como foi sua experiência na consulta..."
               className="mt-2 w-full resize-y rounded-[6px] border border-[rgba(215,211,222,0.32)] bg-[#08080a] px-4 py-3 text-[1.05rem] leading-relaxed text-[#f1eef6] placeholder:text-[#a7a1b3] transition-colors focus:border-[#b39de6]"
             />
+            <p
+              id="feedback-comment-hint"
+              className="mt-1.5 text-sm text-[#c6c1ce]"
+            >
+              {trimmedLength < 10
+                ? `Mínimo de 10 caracteres (faltam ${10 - trimmedLength}).`
+                : "Tamanho adequado para envio."}
+            </p>
           </div>
 
           {/* Honeypot anti-bot field */}

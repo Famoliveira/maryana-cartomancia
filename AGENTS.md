@@ -80,6 +80,22 @@ Estética de livro antigo ilustrado e contemporâneo (grimório editorial), **pr
 - Auth `/admin`: Supabase Auth com e-mail/senha, cadastro público desativado, autorização validada por `admin_users` + função SQL `public.is_admin()` em todas as políticas RLS.
 - Anti-pausa Supabase Free: rota `GET /api/keep-alive` (`force-dynamic`), protegida por `Authorization: Bearer <CRON_SECRET>`, gravando na tabela `keep_alive` via Cron Job da Vercel.
 
+## Painel Administrativo (`/admin` — Fase 3)
+- **Segurança em camadas:** `src/proxy.ts` (`matcher: ["/admin/:path*"]`) atualiza sessão SSR e bloqueia acesso sem sessão ou fora de `public.admin_users`; cada Server Component chama `requireAdmin()` e toda Server Action chama `requireAdminAction()` antes de gravar usando o client autenticado sob RLS (`public.is_admin()`). `SUPABASE_SERVICE_ROLE_KEY` é estritamente server-side (nunca em `NEXT_PUBLIC_*` nem no bundle cliente).
+- **Rotas construídas:**
+  - `/admin/login` — login estilo grimório (sem cadastro; não-admin recebe tela de acesso negado com botão sair).
+  - `/admin` — visão geral com contadores ao vivo e atalhos.
+  - `/admin/consultas` — CRUD completo, preços em `R$` (`price_cents`), textos do "Saiba mais", reordenação e visibilidade de Consultas e Jogo Anual 2027.
+  - `/admin/metodos` — CRUD completo de Métodos Temáticos e posições (`✦`).
+  - `/admin/seladas` — gestão das 4 Páginas Seladas (`perfumes`, `banhos`, `trabalhos-espirituais`, `cursos`) com alternância entre `coming_soon` (selada), `active` (aberta) e `hidden` (oculta).
+  - `/admin/textos` — edição agrupada de `site_settings` (contatos, boas-vindas, blocos estruturados do Sobre e chamadas das seções), com campos protegidos somente leitura.
+  - `/admin/feedbacks` — moderação por abas (`pendentes`, `aprovados`, `rejeitados`), visualização do nome privado interno, aprovação/rejeição/exclusão com confirmação e reflexo imediato na home pública.
+  - `/admin/conta` — e-mail autenticado, troca de senha e logout.
+- **Cadastro de admin local:** `npm run admin:create` (`scripts/create-admin.mjs`) lê `.env.local` sem imprimir valores, pede e-mail e senha oculta no terminal e faz upsert idempotente em `public.admin_users`.
+- **Teste local:** rode `npm run dev`, crie a conta com `npm run admin:create` e acesse `http://localhost:3000/admin`.
+- **Export estático (GitHub Pages):** `.github/workflows/pages-preview.yml` isola `/admin`, `/api` e `src/proxy.ts` no ambiente de CI para manter a prévia estática funcionando sem vazar código administrativo.
+- **Fase 4 (pendente):** deploy na Vercel com variáveis de ambiente de produção, rota `GET /api/keep-alive` + Cron Job da Vercel, e conferência final ponta a ponta em produção.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

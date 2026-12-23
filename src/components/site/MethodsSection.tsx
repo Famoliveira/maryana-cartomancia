@@ -9,6 +9,7 @@ import {
 } from "@/components/ornaments";
 import { Reveal } from "@/components/site/Reveal";
 import { ServiceDetailModal } from "@/components/site/ServiceDetailModal";
+import { resolveServiceWhatsAppMessage } from "@/lib/normalize";
 import type { NormalizedService } from "@/lib/queries/public-site";
 import { buildWhatsAppUrl, formatPriceBRL } from "@/lib/whatsapp";
 
@@ -37,7 +38,7 @@ function renderLedeWithFaqLink(lede: string, onOpenFaq12: () => void) {
       <button
         type="button"
         onClick={onOpenFaq12}
-        className="inline cursor-pointer touch-manipulation border-b border-[#b39de6]/75 font-medium text-[#e4e1ea] transition-colors duration-200 hover:border-[#f1eef6] hover:text-[#f1eef6]"
+        className="inline-flex min-h-11 -my-2 cursor-pointer touch-manipulation items-center py-2 font-medium text-[#e4e1ea] underline decoration-[#b39de6]/80 underline-offset-4 transition-colors duration-200 hover:text-[#f1eef6] hover:decoration-[#f1eef6]"
       >
         {phrase}
       </button>
@@ -91,8 +92,13 @@ export function MethodsSection({
         <div className="mt-10 grid grid-cols-1 gap-6 sm:mt-13 md:grid-cols-2 lg:grid-cols-3 lg:gap-7">
           {services.map((service, index) => {
             const waUrl = buildWhatsAppUrl(
-              service.whatsapp_message ||
-                `Oi! Vim pelo site e quero agendar: ${service.title}.`,
+              resolveServiceWhatsAppMessage({
+                whatsappMessage: service.whatsapp_message,
+                title: service.title,
+                kind: "metodo",
+                priceCents: service.price_cents,
+                durationLabel: service.duration_label,
+              }),
               whatsappWaMe,
             );
             const hasExtraModalContent = Boolean(
