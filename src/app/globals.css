@@ -108,7 +108,7 @@ html {
   );
 }
 
-/* Mobile always left-aligned with hyphens: none; desktop wide columns (>=45ch) justify cleanly without hyphens */
+/* Short UI copy, lists, forms & cards stay crisp left-aligned */
 @utility prose-reading {
   text-align: left;
   hyphens: none;
@@ -118,20 +118,16 @@ html {
   overflow-wrap: break-word;
 }
 
+/* Editorial book prose: justified on both mobile & desktop with controlled pt-BR hyphenation */
 @utility prose-book-desktop {
-  text-align: left;
-  hyphens: none;
-  -webkit-hyphens: none;
+  text-align: justify;
+  text-justify: inter-word;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  hyphenate-limit-chars: 6 3 2;
   word-spacing: normal;
   text-wrap: pretty;
   overflow-wrap: break-word;
-
-  @media (min-width: 768px) {
-    text-align: justify;
-    text-justify: inter-word;
-    hyphens: none;
-    -webkit-hyphens: none;
-  }
 }
 
 @layer components {

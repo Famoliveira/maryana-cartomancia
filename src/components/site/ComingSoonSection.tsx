@@ -35,44 +35,44 @@ export function ComingSoonSection({
         </Reveal>
 
         <div
-          className={`mt-10 grid grid-cols-1 gap-6 sm:mt-12 sm:gap-7 ${
+          className={`mt-9 grid grid-cols-1 gap-5 sm:mt-11 sm:gap-6 ${
             categories.length === 1 ? "mx-auto max-w-xl" : "md:grid-cols-2"
           }`}
         >
           {categories.map((category, index) => (
             <Reveal key={category.id} delayMs={index * 70}>
-              <article className="sealed-hatch relative flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-[8px] border border-[rgba(215,211,222,0.28)] bg-[#111016] p-7 text-center outline outline-1 -outline-offset-[7px] outline-[rgba(215,211,222,0.12)] transition-colors duration-300 hover:border-[#8a6ec4]/75 sm:p-9">
+              <article className="sealed-hatch relative flex h-full min-w-0 flex-col justify-between overflow-hidden rounded-[8px] border border-[rgba(215,211,222,0.34)] bg-[#111016] p-6 text-center outline outline-1 -outline-offset-[7px] outline-[rgba(215,211,222,0.14)] transition-colors duration-300 hover:border-[#b39de6]/75 sm:p-7">
                 <BaroqueCorner position="tl" size="sm" tone="dark" />
                 <BaroqueCorner position="tr" size="sm" tone="dark" />
                 <BaroqueCorner position="bl" size="sm" tone="dark" />
                 <BaroqueCorner position="br" size="sm" tone="dark" />
 
                 <div className="relative z-10 flex flex-col items-center text-center">
-                  <GrimoireSealIcon className="h-15 w-15" />
+                  <GrimoireSealIcon className="h-14 w-14" />
 
-                  <span className="mt-4 inline-flex items-center gap-1.5 rounded-[6px] border border-[#8a6ec4]/60 bg-[#211833] px-4 py-1.5 pl-[calc(1rem+0.16em)] font-label text-xs font-medium tracking-[0.16em] text-[#e4e1ea] uppercase">
+                  <span className="mt-3.5 inline-flex items-center gap-1.5 rounded-[6px] border border-[#b39de6]/65 bg-[#211833] px-4 py-1.5 pl-[calc(1rem+0.14em)] font-label text-[13px] font-semibold tracking-[0.14em] text-[#f1eef6] uppercase">
                     <span
                       aria-hidden="true"
-                      className="text-[10px] text-[#b39de6]"
+                      className="text-[10px] text-[#c8b6f2]"
                     >
                       ✦
                     </span>
                     Capítulo selado
                   </span>
 
-                  <h3 className="mt-4 text-center font-display text-[1.5rem] tracking-[0.07em] text-[#f1eef6] uppercase sm:text-[1.7rem]">
+                  <h3 className="mt-3.5 text-center font-display text-[1.6rem] tracking-[0.07em] text-[#f1eef6] uppercase sm:text-[1.8rem]">
                     {category.name}
                   </h3>
 
                   {category.coming_soon_note && (
-                    <p className="mx-auto mt-3 max-w-[40ch] text-center text-[1.08rem] leading-[1.72] text-[#d7d3de]">
+                    <p className="mx-auto mt-2.5 max-w-[38ch] text-center text-[1.15rem] leading-[1.68] text-[#e4e1ea] sm:text-[1.2rem]">
                       {category.coming_soon_note}
                     </p>
                   )}
                 </div>
 
-                <div className="relative z-10 mt-7 border-t border-[rgba(215,211,222,0.16)] pt-3.5 text-center">
-                  <p className="font-label text-xs tracking-[0.22em] text-[#a7a1b3] uppercase">
+                <div className="relative z-10 mt-5 border-t border-[rgba(215,211,222,0.22)] pt-3.5 text-center">
+                  <p className="font-label text-[13px] font-medium tracking-[0.2em] text-[#c6c1ce] uppercase">
                     Abertura futura
                   </p>
                 </div>

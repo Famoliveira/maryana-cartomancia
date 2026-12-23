@@ -82,10 +82,10 @@ export function FaqSection({
                       aria-expanded={isOpen}
                       aria-controls={panelId}
                       onClick={() => setOpenId(isOpen ? null : item.id)}
-                      className="group flex min-h-14 w-full cursor-pointer touch-manipulation items-start justify-between gap-4 px-3 py-5 text-left transition-colors duration-200 hover:bg-[#eae4d8]/55 sm:px-5 sm:py-6"
+                      className="group flex min-h-14 w-full cursor-pointer touch-manipulation items-start justify-between gap-4 px-2 py-5 text-left transition-colors duration-200 hover:bg-[#eae4d8]/55 sm:px-5 sm:py-6"
                     >
-                      <span className="flex min-w-0 items-start gap-3.5 sm:gap-4">
-                        <span className="mt-1 shrink-0 font-label text-xs font-semibold tracking-[0.14em] text-[#664a91] sm:text-sm">
+                      <span className="flex min-w-0 items-start gap-3 sm:gap-4">
+                        <span className="mt-1 shrink-0 font-label text-sm font-bold tracking-[0.12em] text-[#4e3675] sm:text-[15px]">
                           {String(number).padStart(2, "0")}
                         </span>
                         <span className="min-w-0 font-display text-[1.24rem] leading-snug text-[#16141a] sm:text-[1.4rem]">
@@ -97,8 +97,8 @@ export function FaqSection({
                         aria-hidden="true"
                         className={`mt-0.5 inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] border transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                           isOpen
-                            ? "rotate-45 border-[#664a91] bg-[#664a91] text-[#f3efe7]"
-                            : "rotate-0 border-[#2a2630]/35 bg-[#eae4d8] text-[#664a91] group-hover:border-[#664a91]"
+                            ? "rotate-45 border-[#4e3675] bg-[#4e3675] text-[#f3efe7]"
+                            : "rotate-0 border-[#2a2630]/45 bg-[#eae4d8] text-[#4e3675] group-hover:border-[#4e3675]"
                         }`}
                       >
                         <Plus className="h-4 w-4" />
@@ -120,11 +120,11 @@ export function FaqSection({
                   >
                     <div className="overflow-hidden">
                       <div
-                        className={`px-3 pt-1 pb-6 transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-5 sm:pb-7 ${
+                        className={`px-2 pt-1 pb-6 transition-transform duration-350 ease-[cubic-bezier(0.22,1,0.36,1)] sm:px-5 sm:pb-7 ${
                           isOpen ? "translate-y-0" : "-translate-y-1.5"
                         }`}
                       >
-                        <div className="border-t border-[#2a2630]/16 pt-4.5 sm:pl-10">
+                        <div className="border-t border-[#2a2630]/18 pt-4.5 sm:pl-10">
                           <RichMarkdownText
                             content={item.answer}
                             tone="light"
@@ -143,16 +143,16 @@ export function FaqSection({
         {/* Full-width parchment epigraph box (double rules, balanced full width, no empty half) */}
         {(reminderTitle || reminderParagraphs.length > 0) && (
           <Reveal delayMs={70}>
-            <aside className="mt-12 rounded-[8px] border-x border-[#2a2630]/18 border-y-4 border-y-[#2a2630]/45 border-double bg-[#eae4d8] px-6 py-8 sm:mt-14 sm:px-10 sm:py-10">
+            <aside className="mt-12 rounded-[8px] border-x border-[#2a2630]/18 border-y-4 border-y-[#2a2630]/45 border-double bg-[#eae4d8] px-5 py-8 sm:mt-14 sm:px-10 sm:py-10">
               <div className="mx-auto max-w-[68ch] text-center">
                 <div className="flex items-center justify-center gap-2.5">
-                  <span aria-hidden="true" className="text-xs text-[#664a91]">
+                  <span aria-hidden="true" className="text-xs text-[#4e3675]">
                     ✦
                   </span>
-                  <h3 className="font-label text-sm font-semibold tracking-[0.2em] text-[#16141a] uppercase">
+                  <h3 className="font-label text-sm font-bold tracking-[0.2em] text-[#16141a] uppercase sm:text-[15px]">
                     {reminderTitle}
                   </h3>
-                  <span aria-hidden="true" className="text-xs text-[#664a91]">
+                  <span aria-hidden="true" className="text-xs text-[#4e3675]">
                     ✦
                   </span>
                 </div>
@@ -161,7 +161,7 @@ export function FaqSection({
                   {reminderParagraphs.map((paragraph, idx) => (
                     <p
                       key={idx}
-                      className="prose-book-desktop text-[1.125rem] leading-[1.74] text-[#26232b] sm:text-[1.1875rem]"
+                      className="prose-book-desktop text-[1.1rem] leading-[1.72] text-[#26232b] sm:text-[1.1875rem] sm:leading-[1.74]"
                     >
                       {paragraph}
                     </p>

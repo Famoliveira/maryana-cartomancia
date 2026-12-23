@@ -25,10 +25,10 @@ export function ContactFooter({ roman, settings }: ContactFooterProps) {
       <section
         id="contato"
         data-hide-floating-wa="true"
-        className="scroll-mt-[80px] border-t border-[rgba(215,211,222,0.14)] px-4 pt-16 pb-20 sm:px-6 sm:pt-22 sm:pb-24 lg:scroll-mt-[88px] lg:px-8"
+        className="scroll-mt-[80px] border-t border-[rgba(215,211,222,0.14)] px-4 pt-10 pb-10 sm:px-6 sm:pt-12 sm:pb-12 lg:scroll-mt-[88px] lg:px-8"
       >
         <Reveal>
-          <div className="relative mx-auto max-w-3xl rounded-[8px] border border-[rgba(215,211,222,0.34)] bg-[#111016] p-8 text-center outline outline-1 -outline-offset-[7px] outline-[rgba(215,211,222,0.12)] transition-colors duration-300 hover:border-[#b39de6]/55 sm:p-12">
+          <div className="relative mx-auto max-w-4xl rounded-[8px] border border-[rgba(215,211,222,0.34)] bg-[#111016] p-7 text-center outline outline-1 -outline-offset-[7px] outline-[rgba(215,211,222,0.12)] transition-colors duration-300 hover:border-[#b39de6]/55 sm:p-10">
             <BaroqueCorner position="tl" size="sm" tone="dark" />
             <BaroqueCorner position="tr" size="sm" tone="dark" />
             <BaroqueCorner position="bl" size="sm" tone="dark" />
@@ -80,7 +80,7 @@ export function ContactFooter({ roman, settings }: ContactFooterProps) {
       <footer
         id="site-footer"
         data-hide-floating-wa="true"
-        className="border-t-4 border-double border-[rgba(215,211,222,0.28)] bg-[#060608] px-4 py-11 sm:px-6 lg:px-8"
+        className="border-t-4 border-double border-[rgba(215,211,222,0.28)] bg-[#060608] px-4 py-8 sm:px-6 sm:py-9 lg:px-8"
       >
         <div className="mx-auto flex max-w-6xl flex-col items-center gap-6 text-center md:flex-row md:justify-between md:text-left">
           <div className="flex items-center gap-3">

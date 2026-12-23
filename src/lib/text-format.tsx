@@ -125,7 +125,7 @@ export function RichMarkdownText({
   const blocks = parseSimpleMarkdown(content);
   const headingColor = tone === "light" ? "text-[#16141a]" : "text-[#f1eef6]";
   const textColor = tone === "light" ? "text-[#26232b]" : "text-[#d7d3de]";
-  const bulletColor = tone === "light" ? "text-[#664a91]" : "text-[#b39de6]";
+  const bulletColor = tone === "light" ? "text-[#4e3675]" : "text-[#b39de6]";
 
   return (
     <div className={`min-w-0 space-y-4 ${className}`}>
@@ -134,7 +134,7 @@ export function RichMarkdownText({
           return (
             <h4
               key={index}
-              className={`prose-reading pt-3 font-label text-sm font-semibold tracking-[0.18em] uppercase ${headingColor}`}
+              className={`prose-reading pt-3 font-label text-sm font-bold tracking-[0.16em] uppercase ${headingColor}`}
             >
               {block.text}
             </h4>
@@ -167,7 +167,7 @@ export function RichMarkdownText({
             key={index}
             className={`${
               justifyDesktop ? "prose-book-desktop" : "prose-reading"
-            } max-w-[60ch] text-[1.125rem] leading-[1.74] sm:text-[1.1875rem] ${textColor}`}
+            } max-w-[62ch] text-[1.1rem] leading-[1.72] sm:text-[1.1875rem] sm:leading-[1.74] ${textColor}`}
           >
             {renderInlineBold(block.text, tone)}
           </p>

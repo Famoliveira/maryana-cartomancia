@@ -144,17 +144,15 @@ export function MethodsSection({
                     )}
                   </div>
 
-                  <div className="relative z-10 mt-6 border-t border-[rgba(215,211,222,0.18)] pt-4">
-                    <div className="flex items-baseline justify-between gap-3">
-                      <p className="price-numerals text-[2.25rem] leading-none font-semibold text-[#f1eef6]">
-                        {formatPriceBRL(service.price_cents)}
+                  <div className="relative z-10 mt-6 border-t border-[rgba(215,211,222,0.18)] pt-4 text-center">
+                    <p className="price-numerals text-[2.4rem] leading-none font-semibold tracking-tight text-[#f1eef6] sm:text-[2.5rem]">
+                      {formatPriceBRL(service.price_cents)}
+                    </p>
+                    {service.duration_label && (
+                      <p className="mt-1.5 font-label text-xs tracking-[0.14em] text-[#c6c1ce] uppercase">
+                        {service.duration_label}
                       </p>
-                      {service.duration_label && (
-                        <span className="font-label text-xs tracking-[0.14em] text-[#a7a1b3] uppercase">
-                          {service.duration_label}
-                        </span>
-                      )}
-                    </div>
+                    )}
 
                     <div
                       className={`mt-4 grid gap-2.5 ${

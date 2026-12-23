@@ -53,90 +53,94 @@ export function AnnualReadingSection({
             <BaroqueCorner position="bl" tone="dark" />
             <BaroqueCorner position="br" tone="dark" />
 
-            {/* Mobile: horizontal woodcut band on top; Desktop: text LEFT, woodcut engraving RIGHT */}
-            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1.12fr)_minmax(0,0.88fr)]">
-              {/* Nocturnal woodcut engraving panel (top on mobile, right on desktop) */}
-              <div className="order-1 h-48 border-b border-[rgba(215,211,222,0.2)] bg-[#0a090f] sm:h-56 lg:order-2 lg:h-auto lg:min-h-[380px] lg:border-b-0 lg:border-l">
-                <AnnualNightEngraving />
+            {/* Mobile: framed woodcut on top; Desktop: text+decision block LEFT, framed woodcut RIGHT */}
+            <div className="relative z-10 grid grid-cols-1 lg:grid-cols-[minmax(0,1.08fr)_minmax(0,0.92fr)]">
+              {/* Framed nocturnal woodcut plate with mat margin so zero artwork is ever clipped */}
+              <div className="order-1 flex items-center justify-center border-b border-[rgba(215,211,222,0.2)] bg-[#0a090f] p-4 sm:p-5 lg:order-2 lg:border-b-0 lg:border-l lg:p-7">
+                <div className="aspect-[460/310] w-full max-w-[460px]">
+                  <AnnualNightEngraving />
+                </div>
               </div>
 
               {/* Editorial content panel (below engraving on mobile, left on desktop) */}
-              <div className="order-2 min-w-0 p-7 sm:p-10 lg:order-1 lg:p-12">
-                <div className="text-center lg:text-left">
-                  <h2 className="font-display text-[2rem] leading-tight tracking-[0.08em] text-[#f1eef6] uppercase sm:text-[2.6rem]">
-                    {category.name}
-                  </h2>
+              <div className="order-2 flex min-w-0 flex-col justify-between p-6 sm:p-10 lg:order-1 lg:p-12">
+                <div>
+                  <div className="text-center lg:text-left">
+                    <h2 className="font-display text-[2rem] leading-tight tracking-[0.08em] text-[#f1eef6] uppercase sm:text-[2.6rem]">
+                      {category.name}
+                    </h2>
 
-                  {category.subtitle && (
-                    <p className="price-numerals mt-1.5 text-[2.6rem] leading-none font-semibold tracking-[0.16em] text-[#b39de6] sm:text-[3.15rem]">
-                      {category.subtitle}
-                    </p>
-                  )}
-                </div>
-
-                <div className="my-5 lg:hidden">
-                  <LeafyBranchDivider compact tone="dark" />
-                </div>
-
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none my-5 hidden items-center gap-2.5 lg:flex"
-                >
-                  <span className="h-px w-16 bg-[rgba(215,211,222,0.45)]" />
-                  <span className="text-[10px] text-[#b39de6]">✦</span>
-                  <span className="h-px w-10 bg-gradient-to-r from-[rgba(215,211,222,0.3)] to-transparent" />
-                </div>
-
-                {/* Price & note */}
-                <div className="mb-6 flex flex-col items-center lg:items-start">
-                  <p className="price-numerals text-[2.65rem] leading-none font-semibold text-[#f1eef6] sm:text-[3rem]">
-                    {formatPriceBRL(featured.price_cents)}
-                  </p>
-                  {featured.price_note && (
-                    <p className="mt-2 font-label text-xs font-medium tracking-[0.18em] text-[#b39de6] uppercase sm:text-[13px]">
-                      {featured.price_note}
-                    </p>
-                  )}
-                </div>
-
-                {paragraphs.length > 0 && (
-                  <div className="max-w-[52ch] space-y-4">
-                    {paragraphs.map((paragraph, index) => (
-                      <p
-                        key={index}
-                        className="prose-book-desktop text-[1.125rem] leading-[1.74] text-[#d7d3de] sm:text-[1.1875rem]"
-                      >
-                        {renderInlineBold(paragraph, "dark")}
+                    {category.subtitle && (
+                      <p className="price-numerals mt-1.5 text-[2.55rem] leading-none font-semibold tracking-[0.16em] text-[#b39de6] sm:text-[3.1rem]">
+                        {category.subtitle}
                       </p>
-                    ))}
+                    )}
                   </div>
-                )}
 
-                {featured.positions.length > 0 && (
-                  <ul className="prose-reading mt-5 max-w-[52ch] space-y-2.5">
-                    {featured.positions.map((item, idx) => (
-                      <li
-                        key={idx}
-                        className="flex items-start gap-2.5 text-[1.05rem] leading-relaxed text-[#d7d3de]"
-                      >
-                        <span
-                          aria-hidden="true"
-                          className="mt-1.5 shrink-0 text-[10px] text-[#b39de6]"
+                  <div className="my-5 lg:hidden">
+                    <LeafyBranchDivider compact tone="dark" />
+                  </div>
+
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none my-5 hidden items-center gap-2.5 lg:flex"
+                  >
+                    <span className="h-px w-16 bg-[rgba(215,211,222,0.45)]" />
+                    <span className="text-[10px] text-[#b39de6]">✦</span>
+                    <span className="h-px w-10 bg-gradient-to-r from-[rgba(215,211,222,0.3)] to-transparent" />
+                  </div>
+
+                  {paragraphs.length > 0 && (
+                    <div className="max-w-[54ch] space-y-4">
+                      {paragraphs.map((paragraph, index) => (
+                        <p
+                          key={index}
+                          className="prose-book-desktop text-[1.1rem] leading-[1.72] text-[#d7d3de] sm:text-[1.1875rem] sm:leading-[1.74]"
                         >
-                          ✦
-                        </span>
-                        <span className="min-w-0">{item}</span>
-                      </li>
-                    ))}
-                  </ul>
-                )}
+                          {renderInlineBold(paragraph, "dark")}
+                        </p>
+                      ))}
+                    </div>
+                  )}
 
-                <div className="mt-8 flex justify-center lg:justify-start">
+                  {featured.positions.length > 0 && (
+                    <ul className="prose-reading mt-5 max-w-[54ch] space-y-2.5">
+                      {featured.positions.map((item, idx) => (
+                        <li
+                          key={idx}
+                          className="flex items-start gap-2.5 text-[1.05rem] leading-relaxed text-[#d7d3de]"
+                        >
+                          <span
+                            aria-hidden="true"
+                            className="mt-1.5 shrink-0 text-[10px] text-[#b39de6]"
+                          >
+                            ✦
+                          </span>
+                          <span className="min-w-0">{item}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+
+                {/* Unified decision block: price R$ 77 + note grouped directly with CTA */}
+                <div className="mt-7 flex flex-col items-center gap-4 rounded-[8px] border border-[rgba(215,211,222,0.24)] bg-[#17151f]/85 p-5 text-center sm:p-6 lg:items-start lg:text-left">
+                  <div className="flex flex-col items-center gap-1.5 sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-4 lg:justify-start">
+                    <p className="price-numerals text-[2.55rem] leading-none font-semibold text-[#f1eef6] sm:text-[2.85rem]">
+                      {formatPriceBRL(featured.price_cents)}
+                    </p>
+                    {featured.price_note && (
+                      <p className="font-label text-xs font-medium tracking-[0.16em] text-[#c8b6f2] uppercase sm:text-[13px]">
+                        {featured.price_note}
+                      </p>
+                    )}
+                  </div>
+
                   <a
                     href={waUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-12 w-full touch-manipulation items-center justify-center gap-2.5 rounded-[6px] border border-[rgba(215,211,222,0.5)] bg-[#17151f] px-8 py-3.5 font-label text-[13px] font-medium tracking-[0.18em] text-[#f1eef6] uppercase transition-all duration-200 hover:-translate-y-0.5 hover:border-[#b39de6] hover:bg-[#211833] active:translate-y-0 sm:w-auto"
+                    className="inline-flex min-h-12 w-full touch-manipulation items-center justify-center gap-2.5 rounded-[6px] border border-[rgba(215,211,222,0.52)] bg-[#111016] px-7 py-3.5 font-label text-[13px] font-medium tracking-[0.16em] text-[#f1eef6] uppercase transition-all duration-200 hover:-translate-y-0.5 hover:border-[#b39de6] hover:bg-[#211833] active:translate-y-0"
                   >
                     <MessageCircle className="h-4 w-4 text-[#b39de6]" />
                     <span>{featured.cta_label || "Quero meu Jogo Anual"}</span>

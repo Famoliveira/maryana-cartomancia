@@ -567,27 +567,27 @@ export function LunarChapterMark({
         <span
           className={`block h-px w-10 sm:w-14 ${
             isLight
-              ? "bg-gradient-to-r from-transparent to-[#2a2630]/65"
-              : "bg-gradient-to-r from-transparent to-[#c6c1ce]/65"
+              ? "bg-gradient-to-r from-transparent to-[#2a2630]/80"
+              : "bg-gradient-to-r from-transparent to-[#c6c1ce]/70"
           }`}
         />
         <span
-          className={`text-[9px] ${isLight ? "text-[#664a91]" : "text-[#b39de6]"}`}
+          className={`text-[10px] ${isLight ? "text-[#4e3675]" : "text-[#b39de6]"}`}
           aria-hidden="true"
         >
           ✦
         </span>
       </div>
       <span
-        className={`pl-[0.34em] font-label text-xs font-semibold tracking-[0.34em] uppercase sm:text-sm ${
-          isLight ? "text-[#664a91]" : "text-[#b39de6]"
+        className={`pl-[0.32em] font-label text-[13px] font-bold tracking-[0.32em] uppercase sm:text-[15px] ${
+          isLight ? "text-[#4e3675]" : "text-[#b39de6]"
         }`}
       >
         {roman}
       </span>
       <div className="flex items-center gap-2">
         <span
-          className={`text-[9px] ${isLight ? "text-[#664a91]" : "text-[#b39de6]"}`}
+          className={`text-[10px] ${isLight ? "text-[#4e3675]" : "text-[#b39de6]"}`}
           aria-hidden="true"
         >
           ✦
@@ -595,8 +595,8 @@ export function LunarChapterMark({
         <span
           className={`block h-px w-10 sm:w-14 ${
             isLight
-              ? "bg-gradient-to-l from-transparent to-[#2a2630]/65"
-              : "bg-gradient-to-l from-transparent to-[#c6c1ce]/65"
+              ? "bg-gradient-to-l from-transparent to-[#2a2630]/80"
+              : "bg-gradient-to-l from-transparent to-[#c6c1ce]/70"
           }`}
         />
       </div>
@@ -693,22 +693,45 @@ export function PlateCrest({ className = "h-3.5 w-28" }: SvgProps) {
 export function AnnualNightEngraving({ className = "" }: SvgProps) {
   return (
     <svg
-      viewBox="0 0 460 280"
+      viewBox="0 0 460 310"
       fill="none"
-      preserveAspectRatio="xMidYMax slice"
+      preserveAspectRatio="xMidYMid meet"
       className={`pointer-events-none h-full w-full select-none ${className}`}
       aria-hidden="true"
     >
+      {/* Framed bookplate canvas so zero artwork elements are ever clipped */}
+      <rect
+        x="2"
+        y="2"
+        width="456"
+        height="306"
+        rx="4"
+        fill="#0b0a10"
+        stroke="#c6c1ce"
+        strokeOpacity="0.28"
+        strokeWidth="1"
+      />
+      <rect
+        x="8"
+        y="8"
+        width="444"
+        height="294"
+        rx="2"
+        stroke="#c6c1ce"
+        strokeOpacity="0.14"
+        strokeWidth="0.85"
+      />
+
       {/* Subtle night sky hatching lines */}
       <g stroke="#d7d3de" strokeOpacity="0.06" strokeWidth="0.7">
-        <path d="M0 32H460M0 56H460M0 80H460M0 104H460M0 128H460M0 152H460" />
+        <path d="M12 42H448M12 68H448M12 94H448M12 120H448M12 146H448M12 172H448" />
       </g>
 
       {/* Celestial astrolabe arcs */}
       <circle
         cx="230"
-        cy="108"
-        r="92"
+        cy="122"
+        r="88"
         stroke="#e4e1ea"
         strokeOpacity="0.18"
         strokeWidth="0.9"
@@ -716,38 +739,38 @@ export function AnnualNightEngraving({ className = "" }: SvgProps) {
       />
       <circle
         cx="230"
-        cy="108"
-        r="128"
+        cy="122"
+        r="116"
         stroke="#b39de6"
-        strokeOpacity="0.16"
+        strokeOpacity="0.18"
         strokeWidth="0.85"
       />
 
-      {/* Luminous engraved crescent moon (fully framed on both mobile band & desktop panel) */}
+      {/* Luminous engraved crescent moon */}
       <path
-        d="M250 42C228 47 214 67 218 89C221 111 241 124 263 121C247 114 237 98 238 81C239 64 243 51 250 42Z"
+        d="M250 48C228 53 214 73 218 95C221 117 241 130 263 127C247 120 237 104 238 87C239 70 243 57 250 48Z"
         fill="#e4e1ea"
-        fillOpacity="0.9"
+        fillOpacity="0.92"
       />
       <path
-        d="M245 49C229 56 222 72 224 89C227 104 239 114 253 117"
+        d="M245 55C229 62 222 78 224 95C227 110 239 120 253 123"
         stroke="#08080a"
         strokeOpacity="0.35"
         strokeWidth="1"
       />
 
       {/* Constellation threads & 4-point woodcut stars */}
-      <g stroke="#c6c1ce" strokeOpacity="0.3" strokeWidth="0.75">
-        <path d="M72 64L118 90L162 72" />
-        <path d="M308 82L350 58L394 86" />
+      <g stroke="#c6c1ce" strokeOpacity="0.32" strokeWidth="0.75">
+        <path d="M68 74L116 100L160 80" />
+        <path d="M306 90L348 64L392 92" />
       </g>
       {[
-        [72, 64, "#e4e1ea"],
-        [162, 72, "#b39de6"],
-        [350, 58, "#e4e1ea"],
-        [394, 86, "#b39de6"],
-        [136, 46, "#e4e1ea"],
-        [314, 114, "#e4e1ea"],
+        [68, 74, "#e4e1ea"],
+        [160, 80, "#b39de6"],
+        [348, 64, "#e4e1ea"],
+        [392, 92, "#b39de6"],
+        [136, 48, "#e4e1ea"],
+        [312, 126, "#e4e1ea"],
       ].map(([x, y, fill], i) => {
         const nx = Number(x);
         const ny = Number(y);
@@ -756,55 +779,55 @@ export function AnnualNightEngraving({ className = "" }: SvgProps) {
             key={i}
             d={`M${nx} ${ny - 6}L${nx + 1.5} ${ny - 1.5}L${nx + 6} ${ny}L${nx + 1.5} ${ny + 1.5}L${nx} ${ny + 6}L${nx - 1.5} ${ny + 1.5}L${nx - 6} ${ny}L${nx - 1.5} ${ny - 1.5}Z`}
             fill={String(fill)}
-            fillOpacity="0.84"
+            fillOpacity="0.86"
           />
         );
       })}
       {[
-        [118, 90, 1.8],
-        [308, 82, 1.7],
-        [184, 116, 1.5],
-        [92, 122, 1.6],
-        [378, 126, 1.5],
+        [116, 100, 1.8],
+        [306, 90, 1.7],
+        [184, 124, 1.5],
+        [90, 134, 1.6],
+        [374, 136, 1.5],
       ].map(([cx, cy, r], i) => (
-        <circle key={i} cx={cx} cy={cy} r={r} fill="#d7d3de" fillOpacity="0.65" />
+        <circle key={i} cx={cx} cy={cy} r={r} fill="#d7d3de" fillOpacity="0.68" />
       ))}
 
-      {/* Back mountain range with diagonal woodcut hatching */}
+      {/* Back mountain range with diagonal woodcut hatching (bounded inside plate) */}
       <path
-        d="M0 226L86 146L164 188L244 132L326 186L402 142L460 182V280H0V226Z"
+        d="M10 242L90 162L166 204L244 146L324 202L396 158L450 198V300H10V242Z"
         fill="#17151f"
         stroke="#c6c1ce"
-        strokeOpacity="0.58"
+        strokeOpacity="0.6"
         strokeWidth="1.2"
       />
       <g stroke="#c6c1ce" strokeOpacity="0.34" strokeWidth="0.9">
-        <path d="M86 146L66 206M98 156L80 210M110 166L94 212M244 132L218 206M258 144L236 208M272 154L254 210M402 142L378 208M416 152L396 210" />
+        <path d="M90 162L70 222M102 172L84 226M114 182L98 228M244 146L218 220M258 158L236 222M272 168L254 224M396 158L372 222M410 168L390 224" />
       </g>
 
       {/* Foreground mountain ridge */}
       <path
-        d="M0 248L112 184L216 226L324 176L460 230V280H0V248Z"
+        d="M10 264L114 202L216 244L322 194L450 246V300H10V264Z"
         fill="#0b0a0f"
         stroke="#e4e1ea"
-        strokeOpacity="0.65"
+        strokeOpacity="0.66"
         strokeWidth="1.25"
       />
 
-      {/* Silhouetted pine forest along lower ridge */}
-      <g fill="#d7d3de" fillOpacity="0.74">
+      {/* Silhouetted pine forest seated cleanly above lower frame border */}
+      <g fill="#d7d3de" fillOpacity="0.76">
         {[
-          [32, 250, 0.85],
-          [58, 240, 1.05],
-          [86, 248, 0.78],
-          [138, 242, 0.96],
-          [166, 252, 0.74],
-          [246, 248, 0.86],
-          [278, 238, 1.05],
-          [310, 248, 0.84],
-          [364, 240, 1.0],
-          [396, 248, 0.86],
-          [428, 244, 0.95],
+          [38, 274, 0.85],
+          [64, 266, 1.0],
+          [92, 274, 0.78],
+          [140, 268, 0.94],
+          [168, 276, 0.74],
+          [246, 272, 0.86],
+          [278, 264, 1.0],
+          [310, 274, 0.84],
+          [362, 266, 0.98],
+          [394, 274, 0.86],
+          [422, 270, 0.9],
         ].map(([x, y, s], idx) => (
           <path
             key={idx}

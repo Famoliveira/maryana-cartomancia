@@ -43,11 +43,11 @@ Estética de livro antigo ilustrado e contemporâneo (grimório editorial), **pr
   - Logo subtítulo e preços: `Cormorant Garamond` (preços com peso `600`, `lining-nums tabular-nums`)
   - Títulos de seção e pranchas: `Bodoni Moda` (caixa alta com tracking elegante)
   - Rótulos, menu, capítulos em numerais romanos e botões: `Cinzel`
-  - Texto corrido / livro: `EB Garamond` (`17.5px+` e `line-height` ~`1.72` no mobile; `18.5px–19px` no desktop). **Mobile:** sempre alinhado à esquerda e `hyphens: none`. **Desktop:** justificado com `hyphens: none` apenas em colunas editoriais largas (`>= 45ch`); recuo de `1.6em` a partir do 2º parágrafo nos blocos narrativos do `#sobre`. Cartões, modal, listas e formulários sempre alinhados à esquerda.
+  - Texto corrido / livro: `EB Garamond` (`17.5px+` e `line-height` ~`1.72` no mobile; `18.5px–19px` no desktop). **Texto editorial (desktop e mobile):** justificado com `lang="pt-BR"`, `text-align: justify`, `text-justify: inter-word`, `hyphens: auto`, `-webkit-hyphens: auto`, `hyphenate-limit-chars: 6 3 2`, `word-spacing: normal` e `text-wrap: pretty` (Hero, Sobre, Jogo Anual, Modal "Saiba mais", respostas do FAQ e epígrafe "Um último lembrete"). Recuo de `1.6em` a partir do 2º parágrafo nos blocos narrativos do `#sobre`. Cartões curtos, listas com marcadores, rótulos e formulários permanecem alinhados à esquerda.
   - Assinatura manuscrita sob o retrato e capitular `S` do Hero: `Splash`
 - **Elementos icônicos:**
   - Monograma MQ em SVG prata/ametista.
-  - Retrato oval em P&B fotográfico puro no Fólio Claro 1 com moldura barroca preta pesada em SVG, assinatura `Splash` `#664a91` e `@maryanacartomancia`.
+  - Retrato oval em P&B fotográfico puro no Fólio Claro 1 (coluna direita no desktop, destaque calibrado no topo no mobile) com moldura barroca preta pesada em SVG, assinatura `Splash` `#664a91` e `@maryanacartomancia`.
   - Divisor de adaga em SVG grafite entre Hero e Sobre; capitulares em caixa xilográfica no Sobre; Lua Tripla em gravura escura no fecho do Fólio Claro 1; pranchas filigranadas prata nas Consultas; xilogravura noturna (montanhas, pinheiros, lua e estrelas) no Jogo Anual; pentagramas invertidos nos Feedbacks.
 
 ## Categorias seladas ("Páginas Seladas")
@@ -61,13 +61,13 @@ Estética de livro antigo ilustrado e contemporâneo (grimório editorial), **pr
 - O celular (320px, 360px, 375px a 430px, incluindo WebView do WhatsApp) é a tela principal, tanto no site público quanto no `/admin`.
 - Zero overflow horizontal (`scrollWidth <= innerWidth`), nunca usar `overflow-x: hidden` em `html`/`body` (usar `overflow-x: clip` apenas em wrappers internos), `min-w-0` em filhos de grid/flex, sem larguras fixas > 100%, sem `mask-image` complexo, sem altura fixa em cartões com texto, `pointer-events-none` em todo ornamento, `touch-action: manipulation` e alvos mínimos de `48px` em hambúrguer e botões.
 - `Reveal` com `threshold: 0.01`, `rootMargin: '0px 0px -24px 0px'` e fallback de `900ms`; Hero nasce imediatamente visível.
-- O desktop (1280px+) deve ser uma expansão editorial própria (2 colunas assimétricas no Hero, 2 colunas com filete vertical no Sobre, 2 colunas com xilogravura lateral no Jogo Anual, 2x2 nas Páginas Seladas).
+- O desktop (1280px+) deve ser uma expansão editorial própria (2 colunas assimétricas no Hero com texto+CTAs à esquerda e retrato oval à direita, 2 colunas equilibradas com filete vertical no Sobre, 2 colunas com xilogravura lateral emoldurada no Jogo Anual, 2x2 nas Páginas Seladas e Feedbacks em largura editorial sem vazios laterais).
 
 ## Problemas da referência antiga (PROIBIDO repetir)
 1. Modal "Saiba mais" estreito e difícil de ler dentro do card (usar modal/sheet amplo, confortável e com boa rolagem interna).
 2. Botão flutuante de WhatsApp cobrindo texto, botões `Agendar`, formulários, drawer, modal ou rodapé no celular.
 3. Menu mobile cortado ou em rolagem horizontal sem indicação (usar drawer limpo, acessível e em Portal).
-4. Texto justificado no mobile gerando rios de espaço ou hifenização agressiva (mobile sempre à esquerda com `hyphens: none`; justificado só no desktop em colunas `>= 45ch`, sempre `hyphens: none`).
+4. Texto justificado sem controle gerando rios de espaço ou hifenização quebrada (usar `lang="pt-BR"`, `hyphens: auto`, `hyphenate-limit-chars: 6 3 2` e medida calibrada no mobile e desktop).
 5. Contraste baixo em textos pequenos.
 6. Fonte/estilização dos preços confusa ou difícil de ler.
 
